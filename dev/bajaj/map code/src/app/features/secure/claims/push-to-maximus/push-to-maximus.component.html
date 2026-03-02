@@ -1,0 +1,43 @@
+<button class="primaryBtn floatRight py-1 px-2 me-2 border-0 " type="button"
+    [ngClass]="{'disabled':isButtonDisable  ||  !(shareClaimdataService.isUserPerform && claimData &&
+      claimData?.status !== 'UNDER_REVIEW' && claimData?.status !== 'ADJUDICATION_IN_PROGRESS' )}"
+    (click)="pushToMaximus($event)">Push to Maximus
+</button>
+
+<!-- Modal start -->
+<!-- <div class="modal show overLayOpacity" *ngIf="maximusPopUp" id="exampleModal" tabindex="-1"
+     aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body pb-0">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="w-100 floatLeft m-auto f20 fw-bold text-center pb-1 pt-2">
+                        Sending claim to niva...
+                      </span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                    <img src="assets/images/sending_req.png" alt="" class="img-fluid ">
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+<!-- Modal End -->
+
+<div class="modal show overLayOpacity" *ngIf="retryPopUp" id="retryPopUpModal" tabindex="-1"
+    aria-labelledby="retryPopUpModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="w-100 floatLeft m-auto f20 fw-bold text-center pb-1 pt-2">
+                    {{pushToMaximusresponse?.message}}
+                    </span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 text-center py-2">
+                    Retry in <span class="fw-bold">{{ countdown }}</span> seconds...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

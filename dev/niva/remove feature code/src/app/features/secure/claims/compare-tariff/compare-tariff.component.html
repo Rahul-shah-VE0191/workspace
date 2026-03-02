@@ -1,0 +1,624 @@
+<div class="float-start w-100 position-relative" #fullscreenDiv>
+    <div class="row gx-2" *ngIf="tariffDataList && tariffDataList.length > 0; else noRecord">
+        <div class=" compareDeleteBox animateLeft overflow-auto" id="deleteBox">
+            <div class="row row-cols-auto gx-2 gy-2">
+                <div class="col" *ngFor="let masterCategory of masterCategoryList">
+                    <div class="deleteBoxHover whiteBox shadow w-100 float-start Ad_fildBox py-1 ps-2"
+                         id="deleteBoxHover" (dragover)="onDragOver($event, masterCategory)"
+                         (dragleave)="onDragLeave($event, masterCategory)" (drop)="onDrop($event, masterCategory)">{{
+                            masterCategory
+                        }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-12 col-md-12 col-lg-12 ">
+            <div class="row justify-content-between mt-1 mb-1">
+                <div class="col-sm-12 col-md-auto">
+                    <a class="float-start mt-1 mr-2 highlighted-back-btn" (click)="backBtnClicked($event)"
+                       style="cursor: pointer">Back</a>
+                </div>
+                <div class="col-sm-12 col-md-auto">
+                    <nav aria-label="Page navigation example " class="table_pageing">
+                        <ul class="pagination justify-content-end mb-0">
+                            <li>
+                                <a id="fullscreen-toggle" class="float-start mt-1 mx-2"
+                                   (click)="toggleFullScreen()">Full Screen</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="row justify-content-between ps-1 pe-1 g-2 mb-2">
+                <div id="container" class="position-relative" [ngClass]="{'SocBillBoxFix': addTopFixedSoc}">
+                    <!-- Left side -->
+                    <div id="left" [style.width]="'50%'">
+                        <button class="SetLeftFullBox" id="setLeftFullWidth" (click)="setLeftFullWidth()"
+                                *ngIf="socAnhDocUrl">
+                            <img src="assets/images/next.svg" alt="" width="12px">
+                        </button>
+                        <div class="BillBox w-100 floatLeft p-2">
+                            <div class="w-100 floatLeft">
+                                <div class="col-sm-12 col-md-auto mb-2">
+                                    <div class="title text-black">Bill Document</div>
+                                </div>
+                                <app-pdf [annotationTrigger]="billLineItemClickEvent"
+                                         [coordinates]="coordinates" [pdfUrl]="pdfurl" [width]="'100%'"
+                                         [height]="'326px'" [docAvailable]="docAvailable">
+                                </app-pdf>
+                            </div>
+                        </div>
+                    </div>
+                  <div id="right">
+                    <div class="align-content-center" id="handle" (mousedown)="startResizing($event)"></div>
+
+                    <div class="position-relative">
+                      <button class="SetRightFullBox" id="setBothFullWidth" (click)="setBothFullWidth()">
+                        <img src="assets/images/prev.svg" alt="" width="12px">
+                      </button>
+
+                      <div class="BillBox w-100 floatLeft p-2">
+                        <div class="w-100 floatLeft">
+                          <div class="col-sm-12 col-md-auto mb-2 position-relative d-flex align-items-center justify-content-between">
+                            <div class="title text-black mb-0">{{ getDocumentStatus() }}</div>
+                            <select
+                              *ngIf="isSocANHDocExist()"
+                              class="form-select form-select-sm w-auto ms-2"
+                              [(ngModel)]="selectedDoc"
+                              (change)="onDocSelect()"
+                            >
+                              <option *ngIf="claimData?.documentsNameWithLocation?.soc" value="SOC">SOC Document</option>
+                              <option *ngIf="claimData?.documentsNameWithLocation?.anh" value="ANH">ANH Document</option>
+                            </select>
+                          </div>
+                          <app-pdf *ngIf="isSocANHDocExist()"
+                            [annotationTrigger]="lineItemClickEvent"
+                            [coordinates]="selectedDoc === 'SOC' ? socCoordinates : anhCoordinates"
+                            [pdfUrl]="selectedPdfUrl"
+                            [width]="'100%'"
+                            [height]="'326px'"
+                          ></app-pdf>
+                        </div>
+                      </div>
+                      <div class="clearfix"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <div class="col-sm-7 col-md-12 col-lg-12 mb-2" [ngClass]="{'fullScreenScrool': addTopFixedSoc}">
+            <div class="row gx-2 ps-1 pe-1">
+                <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                    <div class="whiteBox shadow w-100 py-2 px-2 position-relative">
+                        <div class="float-start Advanced_Search w-50">
+                            <div class="form-group " style="position: relative;">
+                                <input type="text" class="form-control withIcon" placeholder="Search..."
+                                       [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange($event)">
+                            </div>
+                        </div>
+                        <div class="addRowButtonBox"
+                             [ngClass]="{'addRowButtonBottomFix': addTopFixedClass, 'hide': !claimData || !claimData.tariffData || claimData.tariffData.length === 0 || isRowDragging }">
+                            <div class="col-sm-12 col-lg-12 floatLeft">
+                                <button class="second_button floatRight py-1 px-2" type="button"
+                                        *ngIf="showSaveTariffBtn" (click)="saveTariff()"
+                                        [ngClass]="{'disabled': isSaving || isEditing}"
+                                        [disabled]="isSaving || isEditing"
+                                        [title]="isEditing ? 'Please save or cancel the current edit before saving tariff' : 'Save Tariff'">Save Tariff
+                                </button>
+                                <a class="primaryBtn floatRight py-1 px-2 me-2" type="button" data-bs-toggle="modal"
+                                   data-bs-target="#exampleModal">Add Bill line</a>
+                                <span *ngIf="checkedElem.length > 0" class=" floatRight py-1 px-2 me-2 delete_button"
+                                      (click)="deleteSelectedRows()"><a>Delete Row </a> </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Line Item Display container -->
+            <form [formGroup]="billTariffDataForm" class="scroll-table">
+                <ng-container formArrayName="billLineItemsList">
+                    <ng-container
+                            *ngFor="let billLineItemsObj of billLineItemsList.controls; let categoryIndex = index;"
+                            [formGroupName]="categoryIndex">
+                        <div class="row gx-2 ps-1 pe-1">
+                            <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                                <div class="whiteBox shadow w-100 py-2 px-2"
+                                     *ngIf="getLineItemArray(categoryIndex).length > 0 ">
+                                    <div class="row justify-content-between  cursorPointer" data-bs-toggle="collapse"
+                                         [attr.aria-expanded]="activeSections.includes(categoryIndex) ? 'true' : 'false'"
+                                         (click)="toggleCollapse(categoryIndex)">
+                                        <div class="col-sm-12 col-md-auto">
+                                            <div class="title text-black">{{ billLineItemsObj.value.category }}</div>
+                                        </div>
+                                        <div class="col-sm-12 col-md-auto">
+                                            <nav aria-label="Page navigation example " class="table_pageing">
+                                                <ul class="pagination justify-content-end mb-0">
+                                                    <li>
+                                                        <div class="rowCountContainer float-end">
+                                                            Total Rows in Table:
+                                                            <span>{{ getLineItemArray(categoryIndex).length }}</span>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <a class="floatRight detailsBtn detailsBtnTextNone ms-2">
+                                                            <i class="ms-1 fa fa-chevron-down"></i>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </nav>
+                                        </div>
+                                    </div>
+
+                                    <div class="float-start w-100 position-relative collapse mt-1"
+                                         [ngClass]="{'collapse': !activeSections.includes(categoryIndex), 'show': activeSections.includes(categoryIndex)}"
+                                         id="collapseTariff{{ categoryIndex }}">
+                                        <div class="clearfix"></div>
+                                        <div class="table-responsive">
+                                            <table
+                                                    class="table tableBox table-fixed mb-0  text-nowrap text-nowrap border-0"
+                                                    id="myTable1">
+                                                <thead class="thead-dark">
+                                                <tr>
+                                                    <th></th>
+                                                    <th>Bill Line Item</th>
+                                                    <th>IRDAI</th>
+                                                    <th>Unit</th>
+                                                    <th>Unit Amt.</th>
+                                                    <th>Total Bill</th>
+                                                    <th>Tariff Rate</th>
+                                                    <th>Tariff Amt.</th>
+                                                    <th>Savings</th>
+                                                    <th style="min-width: 100px">Remarks</th>
+                                                    <th style="min-width: 100px">Insurer Remarks</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <ng-container formArrayName="lineItems">
+                                                    <ng-container
+                                                            *ngFor="let lineItemObj of getLineItemArray(categoryIndex).controls; let lineItemIndex = index;"
+                                                            [formGroupName]="lineItemIndex">
+                                                        <tr *ngIf="!isEditing || editingRow.row_id !== lineItemObj.value.row_id"
+                                                            [attr.id]="'row-' + lineItemObj.value.row_id"
+                                                            [draggable]="true"
+                                                            [ngStyle]="{'background': 'linear-gradient(274deg, rgba(255,255,255,0.40) 0%, ' + lineItemObj.value.color + ' 70%)'}"
+                                                            (dragstart)="onDragStart($event, lineItemObj.value)"
+                                                            (dragend)="onDragEnd($event)">
+                                                            <td style=" width: 20px; padding-right:0px!important; ">
+                                                                <input type="checkbox" class="row-selector"
+                                                                       style="margin-top: 2px;"
+                                                                       (change)="selectRow($event, lineItemObj.value)">
+                                                            </td>
+                                                            <td>
+                                                                @if (lineItemObj.value.bill_line_item_coordinates) {
+                                                                    <span class="fw-bold cursorPointer hyperlink"
+                                                                          (click)="focusOnBillLineItem(lineItemObj.value, true);">{{
+                                                                            lineItemObj.value.bill_line_item
+                                                                        }}</span>
+                                                                } @else {
+                                                                    <span class="fw-bold">
+                                                                        {{ lineItemObj.value.bill_line_item }}
+                                                                    </span>
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                <div
+                                                                        class="PayableBgBox me-2 form-check form-switch PayableButton_compare">
+                                                                        <span class="w-100 float-start">IRDAI
+                                                                            <input class="form-check-input"
+                                                                                   [attr.aria-valuenow]="lineItemObj.value.irdai_payable"
+                                                                                   [checked]="lineItemObj.value.irdai_payable"
+                                                                                   type="checkbox" role="switch"
+                                                                                   id="IRDAIPayable" disabled>
+                                                                        </span>
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                @if (lineItemObj.value.insurer_unit != null &&
+                                                                lineItemObj.value.insurer_unit > 0
+                                                                && lineItemObj.value.insurer_unit !==
+                                                                lineItemObj.value.unit) {
+                                                                    <span class="w-100 float-start">
+                                                                        {{ lineItemObj.value.insurer_unit }}
+                                                                    </span><br>
+                                                                    <span class="cutPrice text-strike">
+                                                                        {{ lineItemObj.value.unit }}
+                                                                    </span>
+                                                                } @else {
+                                                                    <span class="w-100 float-start">
+                                                                        {{ lineItemObj.value.unit }}
+                                                                    </span>
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                @if (lineItemObj.value.insurer_unit_amount != null
+                                                                && lineItemObj.value.insurer_unit_amount !==
+                                                                lineItemObj.value.unit_amount) {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.insurer_unit_amount).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span><br>
+                                                                    <span class="cutPrice text-strike">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.unit_amount).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                } @else {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.unit_amount).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                @if (lineItemObj.value.insurer_bill_amount != null
+                                                                && lineItemObj.value.insurer_bill_amount !==
+                                                                lineItemObj.value.total_bill_amount) {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.insurer_bill_amount).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span><br>
+                                                                    <span class="cutPrice text-strike">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.total_bill_amount).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                } @else {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.total_bill_amount).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                @if (lineItemObj.value.insurer_tariff_rate != null
+                                                                && lineItemObj.value.insurer_tariff_rate !==
+                                                                lineItemObj.value.tariff_rate) {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.insurer_tariff_rate).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span><br>
+                                                                    <span class="cutPrice text-strike">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.tariff_rate).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                } @else if (lineItemObj.value.line_item_coordinates
+                                                                && lineItemObj.value.line_item_coordinates.width) {
+                                                                    <a class="f12" href="javascript:void(0)"
+                                                                       (click)="focusOnBillLineItem(lineItemObj.value, false)">
+                                                                        <span class="w-100 float-start savings-cell">
+                                                                            ₹ {{
+                                                                                roundAmount(lineItemObj.value.tariff_rate).toLocaleString('en-IN')
+                                                                            }}
+                                                                        </span>
+                                                                    </a>
+                                                                } @else {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.tariff_rate).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                @if (lineItemObj.value.insurer_tariff_amount != null
+                                                                && lineItemObj.value.insurer_tariff_amount !==
+                                                                lineItemObj.value.tariff_amount) {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.insurer_tariff_amount).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span><br>
+                                                                    <span class="cutPrice text-strike">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.tariff_amount).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                } @else {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.tariff_amount).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                @if (lineItemObj.value.insurer_savings != null &&
+                                                                lineItemObj.value.insurer_savings !==
+                                                                lineItemObj.value.savings) {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.insurer_savings).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span><br>
+                                                                    <span class="cutPrice text-strike">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.savings).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                } @else {
+                                                                    <span class="w-100 float-start">
+                                                                        ₹ {{
+                                                                            roundAmount(lineItemObj.value.savings).toLocaleString('en-IN')
+                                                                        }}
+                                                                    </span>
+                                                                }
+                                                            </td>
+                                                            <td class="text-normal" style=" max-width: 250px;">
+                                                                    <span class="w-100 float-start">{{
+                                                                            lineItemObj.value.remarks
+                                                                        }}</span>
+                                                            </td>
+                                                            <td class="text-normal" style=" max-width: 250px;">
+                                                                    <span class="w-100 float-start">{{
+                                                                            lineItemObj.value.insurer_remarks
+                                                                        }}</span>
+                                                            </td>
+                                                            <td>
+                                                                <a href="javascript:void(0)"
+                                                                   (click)="onEdit(categoryIndex, lineItemIndex)">
+                                                                    <img src="assets/images/edit.svg">
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr
+                                                                *ngIf="isEditing && editingRow.row_id === lineItemObj.value.row_id">
+                                                            <td style="width: 20px; padding-right: 0px!important;">
+
+                                                            </td>
+                                                            <td>
+                                                                @if (lineItemObj.value.bill_line_item_coordinates) {
+                                                                    <span class="fw-bold cursorPointer"
+                                                                          (click)="focusOnBillLineItem(lineItemObj.value, true);">
+                                                                        {{ lineItemObj.value.bill_line_item }}
+                                                                    </span>
+                                                                } @else {
+                                                                    <span class="fw-bold cursorPointer">
+                                                                        {{ lineItemObj.value.bill_line_item }}
+                                                                    </span>
+                                                                }
+                                                                <!-- <span class="fw-bold curso
+                                                                 rPointer"
+                                                                    (click)="billitem(lineItemObj.value);">
+                                                                    {{ lineItemObj.value.bill_line_item }}
+                                                                </span> -->
+                                                            </td>
+                                                            <td>
+                                                                <div
+                                                                        class="PayableBgBox me-2 form-check form-switch PayableButton_compare">
+                                                                        <span class="w-100 float-start">IRDAI
+                                                                            <input class="form-check-input"
+                                                                                   [attr.aria-valuenow]="lineItemObj.value.irdai_payable"
+                                                                                   [checked]="lineItemObj.value.irdai_payable"
+                                                                                   type="checkbox" role="switch"
+                                                                                   formControlName="insurer_irdai_payable"
+                                                                                   (change)="onIrdaiChange(lineItemObj.value)">
+                                                                        </span>
+                                                                    <!--<span class="w-100 float-start">Procedure
+                                                                    <input class="form-check-input"
+                                                                           type="checkbox"
+                                                                           [attr.aria-valuenow]="lineItemObj.value.procedure_construct_payable"
+                                                                           [checked]="lineItemObj.value.procedure_construct_payable"
+                                                                           role="switch"
+                                                                           formControlName="insurer_procedure_construct_payable">
+                                                                </span>-->
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <input class="form-control f12 tariffInput"
+                                                                       placeholder="Unit" type="number"
+                                                                       formControlName="insurer_unit"
+                                                                       (keyup)="updateBillTariffAmount(categoryIndex, lineItemIndex)"
+                                                                       (change)="updateBillTariffAmount(categoryIndex, lineItemIndex)">
+                                                            </td>
+                                                            <td>
+                                                                <input class="form-control f12 tariffInput"
+                                                                       placeholder="Unit Amount" type="number"
+                                                                       [appMaxAmount]=MAX_AMOUNT
+                                                                       formControlName="insurer_unit_amount"
+                                                                       (keyup)="updateBillTariffAmount(categoryIndex, lineItemIndex)"
+                                                                       (change)="updateBillTariffAmount(categoryIndex, lineItemIndex)">
+                                                            </td>
+                                                            <td>
+                                                                <input class="form-control f12 tariffInput"
+                                                                       placeholder="Bill Amount" type="number"
+                                                                       formControlName="insurer_bill_amount" readonly>
+                                                            </td>
+                                                            <td>
+                                                                <input class="form-control f12 tariffInput"
+                                                                       placeholder="Tariff Rate" type="number"
+                                                                       [appMaxAmount]=MAX_AMOUNT
+                                                                       formControlName="insurer_tariff_rate"
+                                                                       (keyup)="updateBillTariffAmount(categoryIndex, lineItemIndex)"
+                                                                       (change)="updateBillTariffAmount(categoryIndex, lineItemIndex)">
+                                                            </td>
+                                                            <td>
+                                                                <input
+                                                                        class="form-control f12 tariffInput {{ lineItemObj.value.insurer_tariff_amount > lineItemObj.value.insurer_bill_amount ? 'text-danger RedBorder' : '' }}"
+                                                                        placeholder="Tariff Amount" type="number"
+                                                                        [appMaxAmount]=MAX_AMOUNT
+                                                                        formControlName="insurer_tariff_amount">
+                                                            </td>
+                                                            <td>
+                                                                <input class="form-control f12 tariffInput"
+                                                                       placeholder="Saving" type="number"
+                                                                       formControlName="insurer_savings" readonly>
+                                                            </td>
+                                                            <td class="text-normal" style=" max-width: 250px;">
+                                                                    <textarea class="form-control f12 tariffInput"
+                                                                              type="text" value=""
+                                                                              placeholder="Edit Remark"
+                                                                              required
+                                                                              formControlName="remarks"></textarea>
+                                                            </td>
+                                                            <td class="text-normal">
+                                                                <select class="form-control f12 tariffInput"
+                                                                        formControlName="insurer_remarks" required>
+                                                                    <option *ngFor="let remark of insurerRemarkList"
+                                                                            [value]="remark"
+                                                                            [selected]="remark === lineItemObj.value.insurer_remarks">
+                                                                        {{ remark }}
+                                                                    </option>
+                                                                </select>
+                                                            </td>
+                                                            <!-- More table data columns as input fields -->
+                                                            <td>
+                                                                <button
+                                                                        class="primaryBtn border-0 floatRight mb-2 py-1 px-2 me-2 ms-3"
+                                                                        (click)="saveEditedLine(categoryIndex, lineItemIndex)">
+                                                                    Save
+                                                                </button>
+                                                                <button
+                                                                        class="btn-secondary border-0 floatRight mb-2 py-1 px-2 me-2 ms-3"
+                                                                        (click)="cancelRowEdit()">
+                                                                    Cancel
+                                                                </button>
+                                                            </td>
+                                                        </tr>
+                                                    </ng-container>
+                                                </ng-container>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </ng-container>
+            </form>
+            <!-- Line Item Display container End -->
+        </div>
+
+    </div>
+
+    <!-- Add Tariff Item Modal start -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header py-2">
+                    <h5 class="modal-title f14 " id="exampleModalLabel">Add New Row</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                            #closeModal></button>
+                </div>
+                <div class="modal-body">
+                    <form [formGroup]="addRowForm" (ngSubmit)="addRowMethod($event)">
+                        <div class="row gy-1 overflow-hidden">
+                            <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                                <label class="gray-text f12 mb-0">Master Category</label>
+                                <select class="form-control fildbg_popup  gray-text f12"
+                                        formControlName="masterCategory">
+                                    <option selected disabled value="">Select Master Category</option>
+                                    <option *ngFor="let masterCategory of masterCategoryList" [value]="masterCategory">
+                                        {{ masterCategory }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                                <label class="gray-text f12 mb-0">Bill Line Item</label>
+                                <input type="text" class="form-control gray-text f12 fildbg_popup"
+                                       formControlName="billLineItem" placeholder="Enter Bill Line Item Description">
+                            </div>
+                            <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                                <label class="gray-text f12 mb-0">Unit</label>
+                                <input type="number" class="form-control gray-text f12 fildbg_popup"
+                                       formControlName="unit" placeholder="Enter No. of Units">
+                            </div>
+                            <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                                <label class="gray-text f12 mb-0">Unit Amount</label>
+                                <input type="number" [appMaxAmount]=MAX_AMOUNT
+                                       class="form-control gray-text f12 fildbg_popup"
+                                       formControlName="unitAmount" placeholder="0">
+                            </div>
+                            <div class="col-sm-12 col-lg-12 mb-3 loginfilds">
+                                <div class="floatRight">
+                                    <input type="checkbox" class="form-check-input floatLeft mt-1 me-1 "
+                                           formControlName="irdaiNonPayable">
+                                    <label class="form-check-label f12 gray-text ">IRDAI Non
+                                        Payable</label>
+                                </div>
+                                <label class="gray-text f12 mb-0">Change Remarks</label>
+                                <select class="form-control f12 fildbg_popup" formControlName="changeRemarks">
+                                    <option value="" disabled>Select Remark...</option>
+                                    <option *ngFor="let insurerRemark of insurerRemarkList" [value]="insurerRemark">
+                                        {{ insurerRemark }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class=" col-sm-12 col-lg-12">
+                                <button type="submit" class="btn f12 primaryBtn floatRight px-4"
+                                        [disabled]="addRowForm.invalid">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="noteShow py-1 px-2 rounded-bottom">
+                    Note: <span class="gray-text">IRDAI Payable is default selected.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal End -->
+
+    <ng-template #noRecord>
+        <div class="row gx-2 ps-1 pe-1">
+            <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                <div class="whiteBox shadow w-100 py-2 px-3">
+                    <div class="float-start w-100 py-5 text-center">
+                        <img src="assets/images/no_data.gif" width="456px" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+    <ng-template #noBillFound>
+        <div class="row gx-2 ps-1 pe-1">
+            <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                <div class="whiteBox shadow w-100 py-2 px-3">
+                    <div class="float-start w-100 py-5 text-center">
+                        <img src="assets/images/no_data.gif" width="456px" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+</div>
+
+<div class="modal show overLayOpacity" *ngIf="showAlertForInsurer" id="alertPopUpModal" tabindex="-1"
+     aria-labelledby="alertPopUpModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="w-100 floatLeft m-auto f20 fw-bold text-center pb-1 pt-2">
+                        Entered amount {{ insurerLineItemAmount }}
+                        is more than the requested claim amount {{ requestedLineItemAmount }}.
+                    </span>
+                    <span class="w-100 floatLeft m-auto f20 text-center pb-1 pt-2">
+                        Do you want to continue?
+                    </span>
+                </div>
+                <div class="text-center py-2">
+                    <button class="primaryBtn border-0  mb-2 py-1 px-2 me-2"
+                            (click)="saveEdit(categoryIndex, lineItemIndex)">Yes
+                    </button>
+                    <button class="primaryBtn border-0  mb-2 py-1 px-2 me-2" (click)="cancelEdit()">No
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

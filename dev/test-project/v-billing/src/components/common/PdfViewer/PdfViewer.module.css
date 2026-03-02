@@ -1,0 +1,232 @@
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 8px);
+  border: 1px solid var(--border-color, #e5e7eb);
+  background-color: var(--bg-color, #ffffff);
+}
+
+/* Theme Variants */
+.themeLight {
+  --pdf-bg: #f9fafb;
+  --pdf-toolbar-bg: #ffffff;
+  --pdf-text: #1f2937;
+  --pdf-border: #e5e7eb;
+}
+
+.themeDark {
+  --pdf-bg: #1f2937;
+  --pdf-toolbar-bg: #111827;
+  --pdf-text: #f9fafb;
+  --pdf-border: #374151;
+}
+
+.themeAuto {
+  --pdf-bg: #f9fafb;
+  --pdf-toolbar-bg: #ffffff;
+  --pdf-text: #1f2937;
+  --pdf-border: #e5e7eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  .themeAuto {
+    --pdf-bg: #1f2937;
+    --pdf-toolbar-bg: #111827;
+    --pdf-text: #f9fafb;
+    --pdf-border: #374151;
+  }
+}
+
+/* Toolbar Styles */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background-color: var(--pdf-toolbar-bg);
+  border-bottom: 1px solid var(--pdf-border);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbarLeft,
+.toolbarCenter,
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbarLeft {
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.toolbarCenter {
+  flex: 1;
+  justify-content: center;
+}
+
+.toolbarRight {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 40px;
+  background-color: var(--pdf-bg);
+}
+
+.loadingSpinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--pdf-border);
+  border-top-color: var(--primary-color, #4f46e5);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loadingText {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--pdf-text);
+  opacity: 0.7;
+}
+
+/* Error State */
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 40px;
+  text-align: center;
+  background-color: var(--pdf-bg);
+}
+
+.errorIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.errorTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--error-color, #dc2626);
+  margin-bottom: 8px;
+}
+
+.errorMessage {
+  font-size: 14px;
+  color: var(--pdf-text);
+  opacity: 0.7;
+  max-width: 400px;
+}
+
+/* PDF Viewer Overrides */
+.container :global(.rpv-core__viewer) {
+  background-color: var(--pdf-bg);
+}
+
+.container :global(.rpv-core__page-layer) {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.container :global(.rpv-core__inner-page) {
+  margin: 8px auto;
+}
+
+/* Sidebar Overrides */
+.container :global(.rpv-default-layout__sidebar) {
+  background-color: var(--pdf-toolbar-bg);
+  border-right: 1px solid var(--pdf-border);
+}
+
+.container :global(.rpv-default-layout__toolbar) {
+  background-color: var(--pdf-toolbar-bg);
+  border-bottom: 1px solid var(--pdf-border);
+}
+
+/* Scrollbar Styling */
+.container :global(.rpv-core__inner-pages)::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.container :global(.rpv-core__inner-pages)::-webkit-scrollbar-track {
+  background: var(--pdf-bg);
+}
+
+.container :global(.rpv-core__inner-pages)::-webkit-scrollbar-thumb {
+  background: var(--pdf-border);
+  border-radius: 4px;
+}
+
+.container :global(.rpv-core__inner-pages)::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Button Hover States */
+.container :global(.rpv-core__minimal-button):hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.themeDark .container :global(.rpv-core__minimal-button):hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .toolbar {
+    padding: 8px;
+  }
+
+  .toolbarLeft,
+  .toolbarCenter,
+  .toolbarRight {
+    flex: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .toolbarLeft {
+    order: 2;
+  }
+
+  .toolbarCenter {
+    order: 1;
+  }
+
+  .toolbarRight {
+    order: 3;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .toolbar,
+  .container :global(.rpv-default-layout__sidebar),
+  .container :global(.rpv-default-layout__toolbar) {
+    display: none !important;
+  }
+
+  .container {
+    border: none;
+    box-shadow: none;
+  }
+}

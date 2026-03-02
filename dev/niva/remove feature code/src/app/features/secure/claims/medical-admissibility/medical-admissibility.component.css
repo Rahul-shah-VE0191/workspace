@@ -1,0 +1,24 @@
+.iframe-container {
+    position: relative;
+    width   : 100%;
+    height  : 1000px;
+}
+
+.iframeurlrest {
+ 
+  border: none;
+ overflow-y: auto;
+}
+
+.annotation-name-display {
+    margin-top : 10px;
+    font-size  : 18px;
+    font-weight: bold;
+}
+
+/* Highlight Effect */
+.highlight-effect {
+    background-color: yellow;
+    border          : 2px solid red;
+    transition      : background-color 0.5s ease-in-out;
+}

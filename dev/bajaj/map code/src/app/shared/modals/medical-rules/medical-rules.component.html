@@ -1,0 +1,74 @@
+<div class="protocols-container">
+  <h2 class="protocols-title">Protocols</h2>
+  <!-- Loop through each rule -->
+  <div *ngFor="let rule of ruleData; let ruleIndex = index" class="rule-container">
+    <h6>{{rule.title == "Clinical Terms Rule" ? "Evidence Rule": rule.title }}</h6>
+    <!-- Rule without nested statements (simple rule) -->
+
+    <div *ngIf="!rule.hasNestedRules " class="rule-box" [style.border]="getBorderColor(rule.conditionResult)">
+      <button class="toggle-btn mb-1" (click)="toggleExpand(rule)">
+        {{ rule.expanded ? '−' : '+' }}
+      </button>
+      <div *ngIf="rule.expanded" class="border-rule">
+
+        <div class="rule-content">
+          <!-- Nested icon (if protocol view) -->
+          <div *ngIf="rule.isProtocolView" class="nested-indicator">
+          </div>
+
+          <div class="content-wrapper" [innerHTML]="rule.content"></div>
+        </div>
+
+        <!-- Nested statements for simple rules -->
+        <div *ngIf="rule.statements && rule.statements.length > 0" class="nested-statements">
+          <div *ngFor="let stmt of rule.statements" class="statement-box"
+            [style.background]="getStatementBackground(stmt.conditionResult)">
+            <div class="nested-indicator">
+            </div>
+            <div class="statement-content" [innerHTML]="stmt.content"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Rule with nested statements (Evidence Rule style) -->
+    <div *ngIf="rule.hasNestedRules" class="evidence-rule-container">
+
+      <!-- Main title box -->
+      <div class="evidence-title-box">
+        <div class="evidence-title-content">
+          {{ rule.content }}
+
+        </div>
+      </div>
+
+      <!-- Statements with OR separator -->
+      <div class="evidence-statements">
+        <div *ngFor="let stmt of rule.statements; let last = last" class="evidence-statement-wrapper">
+          <button class="toggle-btn small" (click)="toggleExpand(stmt)">
+            {{ stmt.expanded ? '−' : '+' }}
+          </button>
+          <!-- Statement number -->
+          <div class="statement-number">{{ stmt.id }}</div>
+          <div *ngIf="stmt.expanded" class="border-rule" [style.border]="getBorderColor(rule.conditionResult)">
+
+            <div class="statement-box" [style.border]="getBorderColor(stmt.conditionResult)"
+              [style.background]="getStatementBackground(stmt.conditionResult)">
+              <div class="nested-indicator">
+              </div>
+              <div class="statement-content" [innerHTML]="stmt.content"></div>
+            </div>
+          </div>
+          <!-- Statement box -->
+
+
+          <!-- OR separator -->
+          <div *ngIf="!last && rule.operator" class="operator-separator">
+            {{rule.operator}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

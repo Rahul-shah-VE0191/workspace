@@ -1,0 +1,194 @@
+<div class="table-container">
+  <!-- Header Section -->
+  <div class="table-header">
+    <div class="header-left">
+      <h2 class="table-title">Data Table</h2>
+      <span class="record-count">{{ filteredData.length }} records</span>
+    </div>
+    
+    <div class="header-right">
+      <!-- Global Search -->
+      <div class="search-box" *ngIf="config.showSearch !== false">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="Search across all columns..."
+          [(ngModel)]="globalSearch"
+          (ngModelChange)="onGlobalSearchChange()"
+        />
+        <button 
+          *ngIf="globalSearch" 
+          class="clear-search"
+          (click)="globalSearch = ''; onGlobalSearchChange()"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Column Filter Toggle -->
+      <button 
+        class="btn-filter"
+        [class.active]="showColumnFiltersRow"
+        (click)="toggleColumnFilters()"
+        *ngIf="config.showColumnFilters !== false"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        Column Filters
+      </button>
+
+      <!-- Clear Filters -->
+      <button 
+        class="btn-clear"
+        (click)="clearAllFilters()"
+        *ngIf="globalSearch || hasColumnFilters()"
+      >
+        Clear All
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Wrapper -->
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <!-- Column Headers -->
+        <tr class="header-row">
+          <th 
+            *ngFor="let column of config.columns"
+            [class.sortable]="column.sortable !== false"
+            (click)="sortBy(column)"
+          >
+            <div class="header-content">
+              <span class="header-label">{{ column.label }}</span>
+              <span class="sort-icon" *ngIf="column.sortable !== false">
+                {{ getSortIcon(column) }}
+              </span>
+            </div>
+          </th>
+        </tr>
+
+        <!-- Column Filters Row -->
+        <tr class="filter-row" *ngIf="showColumnFiltersRow && config.showColumnFilters !== false">
+          <th *ngFor="let column of config.columns">
+            <input 
+              *ngIf="column.filterable !== false"
+              type="text" 
+              class="column-filter-input"
+              placeholder="Filter {{ column.label }}..."
+              [(ngModel)]="columnFilters[column.key]"
+              (ngModelChange)="onColumnFilterChange(column.key)"
+            />
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr 
+          *ngFor="let row of displayedData; let i = index"
+          class="data-row"
+          (click)="onRowClick(row)"
+          [class.even]="i % 2 === 0"
+        >
+          <td *ngFor="let column of config.columns">
+            <div class="cell-content">
+              {{ getNestedValue(row, column.key) }}
+            </div>
+          </td>
+        </tr>
+
+        <!-- Empty State -->
+        <tr *ngIf="displayedData.length === 0" class="empty-row">
+          <td [attr.colspan]="config.columns.length">
+            <div class="empty-state">
+              <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <p class="empty-message">No data found</p>
+              <p class="empty-hint">Try adjusting your filters or search terms</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer Section -->
+  <div class="table-footer">
+    <div class="footer-left">
+      <!-- Page Size Selector -->
+      <div class="page-size-selector">
+        <label>Rows per page:</label>
+        <select 
+          [(ngModel)]="pageSize" 
+          (ngModelChange)="onPageSizeChange()"
+          class="page-size-select"
+        >
+          <option 
+            *ngFor="let size of config.pageSizeOptions || [5, 10, 25, 50, 100]" 
+            [value]="size"
+          >
+            {{ size }}
+          </option>
+        </select>
+      </div>
+
+      <div class="showing-text">
+        Showing {{ (currentPage - 1) * pageSize + 1 }} - 
+        {{ getMinValue(currentPage * pageSize, filteredData.length) }} 
+        of {{ filteredData.length }}
+      </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="pagination">
+      <button 
+        class="page-btn"
+        [disabled]="currentPage === 1"
+        (click)="goToPage(1)"
+      >
+        ⟪
+      </button>
+      
+      <button 
+        class="page-btn"
+        [disabled]="currentPage === 1"
+        (click)="goToPage(currentPage - 1)"
+      >
+        ‹
+      </button>
+
+      <button 
+        *ngFor="let page of getPaginationArray()"
+        class="page-btn"
+        [class.active]="page === currentPage"
+        (click)="goToPage(page)"
+      >
+        {{ page }}
+      </button>
+
+      <button 
+        class="page-btn"
+        [disabled]="currentPage === totalPages"
+        (click)="goToPage(currentPage + 1)"
+      >
+        ›
+      </button>
+
+      <button 
+        class="page-btn"
+        [disabled]="currentPage === totalPages"
+        (click)="goToPage(totalPages)"
+      >
+        ⟫
+      </button>
+    </div>
+  </div>
+</div>

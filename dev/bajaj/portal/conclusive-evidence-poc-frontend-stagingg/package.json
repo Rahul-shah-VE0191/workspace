@@ -1,0 +1,82 @@
+{
+  "name": "ab-proto-fe",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@date-io/date-fns": "^1.3.13",
+    "@emotion/react": "^11.10.4",
+    "@emotion/styled": "^11.10.4",
+    "@material-ui/core": "^4.11.0",
+    "@material-ui/icons": "^4.9.1",
+    "@material-ui/lab": "^4.0.0-alpha.57",
+    "@material-ui/pickers": "^3.2.10",
+    "@mui/icons-material": "^5.10.6",
+    "@mui/lab": "^5.0.0-alpha.129",
+    "@mui/material": "^5.10.10",
+    "@react-pdf-viewer/core": "^3.8.0",
+    "@react-pdf-viewer/page-navigation": "^3.9.0",
+    "@react-pdf-viewer/rotate": "^3.9.0",
+    "@react-pdf-viewer/zoom": "^3.9.0",
+    "@testing-library/jest-dom": "^4.2.4",
+    "@testing-library/react": "^9.5.0",
+    "@testing-library/user-event": "^7.2.1",
+    "date-fns": "^2.16.1",
+    "dotenv": "^8.2.0",
+    "env-cmd": "^10.1.0",
+    "lodash": "^4.17.21",
+    "lodash.clonedeep": "^4.5.0",
+    "material-table": "^1.68.0",
+    "moment": "^2.29.1",
+    "multiselect-react-dropdown": "^1.6.3",
+    "pdfjs-dist": "2.6.347",
+    "react": "^16.13.1",
+    "react-beautiful-dnd": "^13.1.0",
+    "react-dom": "^16.13.1",
+    "react-icons": "^4.2.0",
+    "react-pdf": "^4.2.0",
+    "react-player": "^2.9.0",
+    "react-router": "^5.2.0",
+    "react-router-dom": "^5.2.0",
+    "react-scripts": "3.4.3"
+  },
+  "scripts": {
+    "start": "env-cmd -f .env.staging react-scripts  start",
+    "build:dev": " env-cmd -f .env.development react-scripts  build",
+    "build:staging": "env-cmd -f .env.staging react-scripts  build",
+    "build:sandbox": "env-cmd -f .env.sandbox react-scripts  build",
+    "build:production": "env-cmd -f .env.production react-scripts  build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "deploy": "aws s3 sync build/ s3://conclusive-evidence --acl public-read",
+    "build:deploy:dev": "npm run build:dev && npm run scp:dev && npm run ssh:dev",
+    "scp:dev": "scp -r -i C:/Users/Vitraya2/vitraya/pem/stagingcev.pem build/ stagingcev@34.93.211.181:/home/stagingcev/cev-frontend/static",
+    "ssh:dev": "ssh -i C:/Users/Vitraya2/vitraya/pem/stagingcev.pem stagingcev@34.93.211.181",
+    "build:deploy:staging": "npm run build:staging && npm run scp:staging && npm run ssh:staging",
+    "scp:staging": "sudo scp -r -i /home/varshath/vitraya/pemFiles/stagingcev.pem build/ stagingcev@34.100.128.235:/home/stagingcev/cev-frontend/static",
+    "ssh:staging": "sudo ssh -i /home/varshath/vitraya/pemFiles/stagingcev.pem stagingcev@34.100.128.235",
+    "build:deploy:sandbox": "npm run build:sandbox && npm run scp:sandbox && npm run ssh:sandbox",
+    "scp:sandbox": "scp -r -i C:/Users/Vitraya2/vitraya/pem/sandbox.pem build/ sandbox@34.93.244.188:/home/sandbox/cev-frontend/static",
+    "ssh:sandbox": "ssh -i C:/Users/Vitraya2/vitraya/pem/sandbox.pem sandbox@34.93.244.188",
+    "build:deploy:production": "npm run build:production && npm run scp:production && npm run ssh:production",
+    "scp:production": "scp -r -i C:/Users/Vitraya2/vitraya/pem/production.pem build/ production@34.93.244.188:/home/production/cev-frontend/static",
+    "ssh:production": "ssh -i C:/Users/Vitraya2/vitraya/pem/production.pem production@34.93.244.188"
+  },
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.4"
+  }
+}

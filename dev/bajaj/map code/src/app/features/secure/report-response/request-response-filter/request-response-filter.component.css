@@ -1,0 +1,27 @@
+.card {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.form-label , .form-check-label{
+ font-weight: 600;
+    font-size: medium;
+}
+.table th {
+  cursor: pointer;
+}
+
+.table th:hover {
+  text-decoration: underline;
+}
+
+.form-check {
+  display: flex;
+    align-items: flex-end;
+  gap: 8px;
+  .form-check-input{
+    cursor: pointer;
+    width: 30px;
+    height: 32px;
+  }
+}

@@ -1,0 +1,35 @@
+<div class="dropdown-container" (clickOutside)="isOpen = false">
+  <div class="dropdown-header" (click)="toggleDropdown()">
+    <span>{{ selectedDisplayText }}</span>
+    <i class="bi" [ngClass]="isOpen ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+  </div>
+
+  <div class="dropdown-list" *ngIf="isOpen">
+    <!-- 🔍 Search box -->
+    <div class="dropdown-search">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="filterOptions()"
+        placeholder="Search..."
+      />
+    </div>
+
+    <!-- Filtered list -->
+    <div *ngFor="let option of filteredOptions" class="dropdown-item">
+      <label>
+        <input
+          type="checkbox"
+          [checked]="isChecked(option.value)"
+          (change)="onCheckboxChange(option, $event)"
+        />
+        {{ option.label }}
+      </label>
+    </div>
+
+    <!-- No match -->
+    <div *ngIf="filteredOptions.length === 0" class="no-results">
+      No options found
+    </div>
+  </div>
+</div>

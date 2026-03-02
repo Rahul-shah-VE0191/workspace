@@ -1,0 +1,72 @@
+.dashboard-container {
+  padding: 20px;
+  padding-top: 0;
+  font-family: Arial, sans-serif;
+}
+
+.title {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters input {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  flex: 1;
+}
+
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* default first row: 3 columns */
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+
+
+
+.tables-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.tables-row > * {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+}
+
+
+.row-flex {
+  display: flex;
+  gap: 12px;               /* optional gutter */
+  align-items: stretch;
+}
+
+/* default: all columns equal */
+.row-flex .col3 {
+  flex: 1 1 0;             /* grow/shrink; start from 0 basis */
+  min-width: 0;            /* prevent overflow of flex items */
+  transition: flex 300ms ease, min-width 300ms ease;
+  padding: 12px;
+  background: #f3f6fb;
+  border-radius: 6px;
+  
+}
+
+/* hovered column becomes wider, others shrink automatically */
+.row-flex .col3.active {
+  flex: 5 1 0;
+  background: #cfe2ff;
+  z-index: 5;
+}

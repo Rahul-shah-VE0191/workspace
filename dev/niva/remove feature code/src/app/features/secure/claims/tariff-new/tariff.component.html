@@ -1,0 +1,930 @@
+<div class="float-start w-100 position-relative" id="fullscreen-container">
+    <div class="row gx-2" *ngIf="tariffDataList && tariffDataList.length > 0; else noRecord">
+        <div
+            class="{{isRestPdfMode ? 'col-sm-5 col-md-5 col-lg-5' : (isFullPdfMode ? 'col-sm-10 col-md-10 col-lg-10' : 'col-sm-2 col-md-2 col-lg-2')}} position-relative">
+            <div class="float-start w-100 pb-2" [ngClass]="{ topFixed_bill: addTopFixedClass }">
+                <div class="SocBox shadow animateLeft" [ngClass]="{ show: isSocBoxVisible }">
+                    <div class="col-sm-12 col-md-auto mb-2 position-relative">
+                        <button class="CloseSocBox" (click)="closeSocBox()">
+                            <img src="assets/images/close.svg" alt="" width="12px;" />
+                        </button>
+                        <div class="title text-black">SOC Document</div>
+                    </div>
+                    <span class="clearfix"></span>
+                    <div class="w-100 floatLeft">
+                        <span class="iframe-soc">
+                            <app-pdf [annotationTrigger]="lineItemClickEvent" [fileName]="socAnhFileName"
+                                [coordinates]="socCoordinates" [pdfUrl]="socpdfurl" [width]="'100%'" [height]="'790px'">
+                            </app-pdf>
+                        </span>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="whiteBox w-100 floatLeft shadow p-2">
+                    <div class="iframe-holder position-relative w-100 float-start">
+                        <div class="col-sm-12 col-md-auto mb-2">
+                            <ul class="nav nav-pills tabsNav mb-0 mt-1">
+                                <li class="nav-item me-2">
+                                    <a href="javascript:void(0)" class="nav-link active"
+                                        (click)="selectTabDoc($event, 'Bill')"
+                                        [ngClass]="{active: selectedTabDoc === 'Bill' }">
+                                        Bill
+                                    </a>
+                                </li>
+                                <li class="nav-item me-2">
+                                    <a href="javascript:void(0)" class="nav-link " (click)="selectTabDoc($event, 'SOC')"
+                                        [ngClass]="{
+                      active: selectedTabDoc === 'SOC',
+                      TabDisabled:!this.claimData.documentsNameWithLocation
+                    }">
+                                        SOC
+                                    </a>
+                                </li>
+                                <li class="nav-item me-2">
+                                    <a href="javascript:void(0)" class="nav-link " (click)="selectTabDoc($event, 'ANH')"
+                                        [ngClass]="{
+                      active: selectedTabDoc === 'ANH',
+                       TabDisabled:!this.claimData.documentsNameWithLocation
+                    }">
+                                        ANH
+                                    </a>
+                                </li>
+                            </ul>
+                            <!-- <div class="title text-black">Bill Document</div> -->
+                        </div>
+                        <div class="iframe-holder position-relative w-100 float-start">
+                            @if(selectedTabDoc === 'Bill'){
+                            <app-pdf [annotationTrigger]="lineItemClickEvent" [fileName]="billFileName"
+                                [coordinates]="coordinates" [pdfUrl]="pdfurl" [width]="'100%'" [height]="'842px'"
+                                [docAvailable]="docAvailable" [doublePageWidth]="isFullPdfMode" [resetPageWith]="isRestPdfMode">
+                            </app-pdf>
+                            }
+                            @else if(this.claimData.documentsNameWithLocation && selectedTabDoc === 'SOC'){
+                            <app-pdf [fileName]="claimData.documentsNameWithLocation.socFileName"
+                                [docAvailable]="!!claimData.documentsNameWithLocation.soc" [resetPageWith]="isRestPdfMode"
+                                [docAvailableText]="claimData.documentsNameWithLocation.soc ? '':'SOC Document is not available'"
+                                [pdfUrl]="claimData.documentsNameWithLocation.soc" [width]="'100%'" [height]="'842px'"
+                                [doublePageWidth]="isFullPdfMode">
+                            </app-pdf>
+                            } @else if(this.claimData.documentsNameWithLocation && selectedTabDoc === 'ANH'){
+                            <app-pdf [fileName]="claimData.documentsNameWithLocation.anhFileName"
+                                [docAvailable]="!!claimData.documentsNameWithLocation.anh" [resetPageWith]="isRestPdfMode"
+                                [docAvailableText]="claimData.documentsNameWithLocation.anh ? '':'ANH Document is not available'"
+                                [pdfUrl]="claimData.documentsNameWithLocation.anh" [width]="'100%'" [height]="'842px'"
+                                [doublePageWidth]="isFullPdfMode">
+                            </app-pdf>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="divider" (mousedown)="startDrag($event)"></div> -->
+        <div class="{{isRestPdfMode ? 'col-sm-7 col-md-7 col-lg-7' : (isFullPdfMode ? 'col-sm-2 col-md-2 col-lg-2' : 'col-sm-10 col-md-10 col-lg-10')}} mb-2 tariffOverflow"
+            #scrollDiv>
+            <div class="row gx-2 ps-1 pe-1 positionOnTop" *ngIf="claimData.tariffPmlDataMerged">
+                <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                    <div class="whiteBox shadow w-100 py-2 px-2 position-relative">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <strong>Requested Bill Amount:</strong>
+                                ₹{{ roundAmount(claimData.billRequestedAmount) }}
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <strong>Bill Amount Approved:</strong>
+                                ₹{{ roundAmount(claimData.billApprovedAmount) }}
+                            </div>
+                            <div class="col-sm-12 col-md-4 col-lg-4">
+                                <strong>Bill Savings:</strong>
+                                ₹{{ roundAmount(claimData.billSavedAmount) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row gx-2 ps-1 pe-1 positionOnsecondTop">
+                <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                    <div class="whiteBox shadow w-100 py-2 px-2 position-relative">
+
+                        <div class="float-start Advanced_Search w-40 py-2">
+                            <div class="form-group" style="position: relative">
+                                <input type="text" class="form-control withIcon" placeholder="Search..."
+                                    [(ngModel)]="searchQuery" (input)="searchData($event)" />
+                            </div>
+                        </div>
+                        <div class="addRowButtonBox mt-2 gap-2">
+                            <!-- <button [ngClass]="{'disabled':shareClaimdataService.isButtonDisabled()}"
+                                    class="second_button floatRight py-1 px-2 mx-3" type="button" (click)="reAssinment()">
+                                <img src="assets/images/clipboard-check.svg" alt="Edit" />
+                            </button> -->
+                            <div class="btn-group">
+                                <!-- @if(authService.hasRole([APP_CONSTANT.IFRAME_USER])){
+                                <button [class.active]="reassignementactive" (click)="updategroup('reAssigned')">
+                                    {{!reassignementactive ? 'Reassign': 'Reset Reassign' }}
+                                </button>
+                            } -->
+
+                                <button class="second_button floatRight py-1 px-2" type="button"
+                                    *ngIf="showSaveTariffBtn" (click)="saveTariffpage()">
+                                    Save Tariff
+                                </button>
+
+                                @if(checkValueRow(tariffDataList)){
+                                <button type="button" class=" btn-delete" (click)="deletedLineItem(tariffDataList)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="red"
+                                        class="bi bi-trash" viewBox="0 0 16 16">
+                                        <path
+                                            d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />
+                                        <path
+                                            d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />
+                                    </svg> Delete Line Item
+                                </button>
+                                }
+
+                                <button class="second_button py-1 px-2 me-2 mr-4" type="button" data-bs-toggle="modal"
+                                    #addTariffBtn data-bs-target="#exampleModal">+ Add Line Item</button>
+                                <button class="second_button floatRight py-1 px-2" type="button"
+                                    (click)="toggleViewLayout(false)">
+                                    Version Alpha
+                                </button>
+                                <!-- <button [class.active]="medicalactive" (click)="updategroup('procedure_construct_payable')">
+                              Medical
+                            </button>
+
+                            <button [class.active]="irdaiactive" (click)="updategroup('insurer_irdai_payable')">
+                              IRDAI
+                            </button> -->
+                                <!-- <app-toggle-switch [toggleName]="'Medical'"
+                                               (toggleClick)="updategroup('procedure_construct_payable', $event)"></app-toggle-switch> -->
+                                @if(checkValueRow(tariffDataList)){
+                                <div class="sepPipe"></div>
+                                }
+                                @if(checkValueRow(tariffDataList)){
+                                <app-toggle-switch [toggleName]="'IRDAI'"
+                                    (toggleClick)="updategroup('insurer_irdai_payable', $event)"></app-toggle-switch>
+                                }
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            @if(shareClaimdataService.isShowDargMasterCatgoryData ){
+            <ul class="color-list">
+                <li *ngFor="let item of itemCategory" id="specialBox"
+                    [ngStyle]="activeItems == item.name ? {'background-color': item.color, 'color': '#000',  'border-radius': '6px'} : {'--base-color': '#f7f7f7'}"
+                    [class.active]="activeItems == item.name" (dragover)="onDragOver($event, item.name)"
+                    (dragleave)="onDragLeave($event)" (drop)="onDrop($event, item.name)">{{ item.name }}</li>
+            </ul>
+            }
+
+            <div class="whiteBox-section w-100 ">
+                <div class="d-flex justify-content-between align-items-center ">
+                    <h5 class="mx-3 my-2">
+                        @if(!toggleView){
+                        <input type="checkbox" [id]="'tariffDetails'"
+                            [checked]="allObjectsAndValuesReAssignedTrue(filteredDataList)" [attr.tabindex]="-1"
+                            (change)="onTariffSummaryreassignement($event , filteredDataList)" class="row-selector" />
+                        }
+                        Tariff Details
+                    </h5>
+
+
+
+
+
+
+                </div>
+                <!-- Line Item Display container -->
+                <ng-container *ngFor="let groupDataObj of filteredDataList; let i = index">
+                    <div *ngIf="groupDataObj.values && groupDataObj.values.length > 0" class="row gx-2 ps-1 pe-1">
+                        <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                            <div class="whiteBox shadow w-100 py-2 px-2" *ngIf="groupDataObj.values.length > 0">
+                                <div class="row justify-content-between cursorPointer" data-bs-toggle="collapse"
+                                    [attr.aria-expanded]="
+                    activeSections.includes(i) ? 'true' : 'false'
+                  " (click)="toggleCollapse(i);$event.stopPropagation()">
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto wrapText">
+                                        <div class="title text-black">
+                                            @if(!toggleView){
+                                            <input type="checkbox" [id]="groupDataObj.category + i"
+                                                [checked]="allValuesReAssignedTrue(groupDataObj)" [attr.tabindex]="-1"
+                                                (change)="onCheckboxChange($event, groupDataObj)"
+                                                (click)="$event.stopPropagation()" class="row-selector" />
+                                            } {{ groupDataObj.category }}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto">
+                                        <div>
+                                            Total Category Amount :{{
+                                            roundAmount(groupDataObj.totalBillAmount).toLocaleString('en-IN')
+                                            }}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto">
+                                        <div class="d-flex justify-content-end ">
+                                            @if(authService.hasRole([APP_CONSTANT.USER_ROLE_EDITOR])){
+                                            @if(hasReassigned(groupDataObj)){
+
+                                            <label class="circle-checkbox"
+                                                [class.checked]="!hasReassigned(groupDataObj)"
+                                                (click)="$event.stopPropagation()"
+                                                [title]="'Click to ReAssignement Resolve'">
+                                                <input type="checkbox" [checked]="!hasReassigned(groupDataObj)"
+                                                    (click)="checkReAssignmentSolved(groupDataObj, true)" />
+                                                <span class="icon">
+                                                    <ng-container
+                                                        *ngIf="!hasReassigned(groupDataObj); else cross">✔</ng-container>
+                                                    <ng-template #cross>✖</ng-template>
+                                                </span>
+                                            </label>
+                                            }
+
+                                            @if(hasReassignedsolved(groupDataObj)){
+                                            <label class="circle-checkbox"
+                                                [class.checked]="hasReassignedsolved(groupDataObj)"
+                                                (click)="$event.stopPropagation()" [title]="'ReAssignement Resolved'">
+                                                <input type="checkbox" [checked]="hasReassignedsolved(groupDataObj)"
+                                                    (click)="checkReAssignmentSolved(groupDataObj, false)" />
+                                                <span class="icon">
+                                                    <ng-container
+                                                        *ngIf="hasReassignedsolved(groupDataObj); else cross">✔</ng-container>
+                                                    <ng-template #cross>✖</ng-template>
+                                                </span>
+                                            </label>
+                                            }
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto">
+                                        <nav aria-label="Page navigation example " class="table_pageing">
+                                            <ul class="pagination justify-content-end mb-0">
+                                                <li>
+                                                    <div class="rowCountContainer float-end">
+                                                        Total Rows in Table:
+                                                        <span>{{ groupDataObj.values.length }}</span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <a class="floatRight detailsBtn detailsBtnTextNone ms-2">
+                                                        <i class="ms-1 fa fa-chevron-down"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                                <div class="float-start w-100 position-relative collapse mt-1" [ngClass]="{
+                    collapse: !activeSections.includes(i),
+                    show: activeSections.includes(i)
+                  }" id="collapseTariff{{ i }}">
+                                    <div class="clearfix"></div>
+                                    <div class="table-responsive" style="overflow-x: visible">
+                                        @if(toggleView){
+                                        <table class="table tableBox table-fixed mb-0 tariffTable border-0"
+                                            id="myTable1">
+                                            <thead class="thead-dark">
+                                                <tr>
+                                                    <th colspan="2" style="padding-left: 7px !important; width: 24%">
+                                                        Bill Line Item
+                                                    </th>
+                                                    <th style="width: 24%" class="">Bill</th>
+                                                    <th style="width: 24%" class="">SOC/ANH Package</th>
+                                                    <th style="width: 24%" class="">Insurers Edit</th>
+                                                    <th style="width: 4%" class="">&nbsp;</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <ng-container *ngFor="
+                            let row of groupDataObj.values;
+                            let idx = index
+                          ">
+                                                    <tr [attr.id]="'row-' + row.row_id" [draggable]="false" [ngStyle]="{
+                              background:
+                                'linear-gradient(274deg, rgba(255,255,255,0.40) 0%, ' +
+                                row.color +
+                                ' 70%)'
+                            }" class="border_x border_bottom_0 billLintItem">
+                                                        <td colspan="6">
+                                                            @if (row.bill_line_item_coordinates) {
+                                                            <a class="f12" href="javascript:void(0)">
+                                                                <span class="fw-bold"
+                                                                    (click)="focusOnBillLineItem(row, true)">
+                                                                    {{ row.bill_line_item }}
+                                                                </span>
+                                                            </a>
+                                                            } @else {
+                                                            <span class="fw-bold">
+                                                                {{ row.bill_line_item }}
+                                                            </span>
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                    <tr [attr.id]="'row-' + row.row_id" [draggable]="false" [ngStyle]="{
+                              background:
+                                'linear-gradient(274deg, rgba(255,255,255,0.40) 0%, ' +
+                                row.color +
+                                ' 70%)'
+                            }" class="border_x border_bottom border_top_0">
+                                                        <td colspan="2">
+                                                            <div
+                                                                class="form-check form-switch ps-0 float-start PayableButton">
+                                                                <div class="row gx-0 px-1 mt-0">
+                                                                    <div class="col-lg-12 mb-1">
+                                                                        <div class="PayableBgBox me-2">
+                                                                            <span class="w-100 float-start">IRDAI
+                                                                                <input class="form-check-input"
+                                                                                    [attr.aria-valuenow]="
+                                            row.irdai_payable
+                                          " [checked]="row.irdai_payable" type="checkbox" role="switch"
+                                                                                    id="IRDAIPayable" (change)="
+                                            onIrdaiChange($event, row, idx)
+                                          " disabled />
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-12"></div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <span>
+                                                                <span class="w-100 float-start">Unit:
+                                                                    <span class="cursorPointer">{{
+                                                                        row.unit
+                                                                        }}</span>
+                                                                </span>
+                                                            </span>
+                                                            <span class="w-100 float-start">Unit Amount: ₹
+                                                                {{
+                                                                row.unit_amount.toLocaleString("en-IN")
+                                                                }}</span>
+                                                            <span class="w-100 float-start">Bill Amount: ₹
+                                                                {{
+                                                                row.total_bill_amount.toLocaleString("en-IN")
+                                                                }}</span>
+                                                        </td>
+
+                                                        <td>
+                                                            @if
+                                                            (checkTariffLineItemCoordinates(row.line_item_coordinates)
+                                                            && !isInsurerTariffRate(row)) {
+                                                            <a class="f12" href="javascript:void(0)">
+                                                                <span class="w-100 float-start savings-cell"
+                                                                    (click)="focusOnBillLineItem(row, false)">
+                                                                    Rate: ₹ {{ getTariffRate(row) }}
+                                                                </span>
+                                                            </a>
+                                                            } @else {
+                                                            <span class="w-100 float-start">
+                                                                Rate: ₹ {{ getTariffRate(row) }}
+                                                            </span>
+                                                            }
+                                                            <span class="w-100 float-start">
+                                                                Tariff Amount: ₹ {{ getTariffAmount(row) }}
+                                                            </span>
+                                                            <span class="w-100 float-start">
+                                                                Savings: ₹ {{ getSavings(row) }}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <div class="row gx-1 gy-1">
+                                                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                                                    <span class="w-100 float-start">Unit:
+                                                                        {{
+                                                                        row.insurer_unit
+                                                                        ? row.insurer_unit.toLocaleString(
+                                                                        "en-IN"
+                                                                        )
+                                                                        : "-"
+                                                                        }}
+                                                                    </span>
+                                                                </div>
+                                                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                                                    <span class="w-100 float-start">Unit Amount: ₹
+                                                                        {{
+                                                                        row.insurer_tariff_rate &&
+                                                                        isFinite(row.insurer_tariff_rate)
+                                                                        ? row.insurer_tariff_rate.toLocaleString(
+                                                                        "en-IN"
+                                                                        )
+                                                                        : "-"
+                                                                        }}
+                                                                    </span>
+                                                                </div>
+                                                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                                                    <span class="w-100 float-start">Tariff Amount: ₹
+                                                                        {{
+                                                                        row.insurer_tariff_amount
+                                                                        ? row.insurer_tariff_amount.toLocaleString(
+                                                                        "en-IN"
+                                                                        )
+                                                                        : "-"
+                                                                        }}
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <img src="assets/images/edit.svg" alt="Edit"
+                                                                (click)="fireSplitViewEvent()" />
+
+                                                            <!-- <img src="assets/images/clipboard-check.svg" alt="Edit" (click)="reAssinment(row)" /> -->
+                                                        </td>
+                                                    </tr>
+                                                    <tr [attr.id]="'row-' + row.row_id" [draggable]="false" [ngStyle]="{
+                              background:
+                                'linear-gradient(274deg, rgba(255,255,255,0.40) 0%, ' +
+                                row.color +
+                                ' 70%)'
+                            }" class="border_x border_bottom border_top_0">
+                                                        <td colspan="5">
+                                                            <span class="fw-bold" (click)="billitem(row)">Remarks:
+                                                            </span>
+                                                            {{ row.remarks }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr [attr.id]="'row-' + row.row_id" [ngStyle]="{
+                              background:
+                                'linear-gradient(274deg, rgba(255,255,255,0.40) 0%, ' +
+                                row.color +
+                                ' 70%)'
+                            }" class="border_x border_bottom border_top_0">
+                                                        <td colspan="5">
+                                                            <span class="fw-bold">Insurer Remark: </span>
+                                                            {{ row.insurer_remarks }}
+                                                        </td>
+                                                    </tr>
+                                                </ng-container>
+                                            </tbody>
+                                        </table>
+                                        } @else {
+                                        <app-editable-table #editableRefA [data]="groupDataObj?.values"
+                                            [editType]="groupDataObj" [maxRowId]="maxRowId"
+                                            (updatemodifytariff)="updatemodifytariff($event)"
+                                            (dataChange)="onDataChange($event)" [getCheckTableRow]="getCheckTableRow()"
+                                            (focusOnBillLineItem)="focusOnBillEvent($event)"
+                                            (addedAfterDelete)="addedAfterDelete($event)"
+                                            (dataChangepayable)="onDataChangepayable($event)"
+                                            (addLineItemData)="addLineItemData($event)">
+                                        </app-editable-table>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+                <!-- Line Item Display container End -->
+            </div>
+
+            <div class="whiteBox-section w-100 mt-3">
+                <!-- separete view  start-->
+                <h5 class="mx-3 my-2">
+                    @if(!toggleView){
+
+                    <input type="checkbox" [id]="'tariffSummary'"
+                        [checked]="allObjectsAndValuesReAssignedTrue(otherFilterData)"
+                        (change)="onTariffSummaryreassignement($event , otherFilterData)" class="row-selector" />
+                    }
+                    Tariff Summary
+                </h5>
+                <ng-container *ngFor="let groupDataObj of otherFilterData; let i = index">
+                    <div *ngIf="groupDataObj.values && groupDataObj.values.length > 0" class="row gx-2 ps-1 pe-1">
+                        <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                            <div class="whiteBox shadow w-100 py-2 px-2" *ngIf="groupDataObj.values.length > 0">
+                                <div class="row justify-content-between cursorPointer" data-bs-toggle="collapse"
+                                    [attr.aria-expanded]="
+                    activeSectionsOther.includes(i) ? 'true' : 'false'
+                  " (click)="toggleCollapseother(i)">
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto wrapText">
+                                        <div class="title text-black">
+                                            @if(!toggleView){
+                                            <input type="checkbox" [id]="groupDataObj.category + i"
+                                                [checked]="allValuesReAssignedTrue(groupDataObj)"
+                                                (change)="onCheckboxChange($event, groupDataObj)"
+                                                class="row-selector" />
+                                            } {{ groupDataObj.category }}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto">
+                                        <div>
+                                            Total saving Amount :{{
+                                            roundAmount(groupDataObj.totalSaving).toLocaleString('en-IN')
+                                            }}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto">
+                                        <div class="d-flex justify-content-end ">
+                                            @if(authService.hasRole([APP_CONSTANT.USER_ROLE_EDITOR])){
+                                            @if(hasReassigned(groupDataObj)){
+                                            <label class="circle-checkbox"
+                                                [class.checked]="!hasReassigned(groupDataObj)">
+                                                <input type="checkbox" [checked]="!hasReassigned(groupDataObj)"
+                                                    [title]="'Click to ReAssignement Resolve'"
+                                                    (click)="checkReAssignmentSolved(groupDataObj, true);$event.stopPropagation()" />
+                                                <span class="icon">
+                                                    <ng-container
+                                                        *ngIf="!hasReassigned(groupDataObj); else cross">✔</ng-container>
+                                                    <ng-template #cross>✖</ng-template>
+                                                </span>
+                                            </label>
+                                            }
+                                            @if(hasReassignedsolved(groupDataObj)){
+                                            <label class="circle-checkbox"
+                                                [class.checked]="hasReassignedsolved(groupDataObj)"
+                                                [title]="'ReAssignement Resolved'">
+                                                <input type="checkbox" [checked]="hasReassignedsolved(groupDataObj)"
+                                                    (click)="checkReAssignmentSolved(groupDataObj, false);$event.stopPropagation()" />
+                                                <span class="icon">
+                                                    <ng-container
+                                                        *ngIf="hasReassignedsolved(groupDataObj); else cross">✔</ng-container>
+                                                    <ng-template #cross>✖</ng-template>
+                                                </span>
+                                            </label>
+                                            }
+                                            }
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto">
+                                        <nav aria-label="Page navigation example " class="table_pageing">
+                                            <ul class="pagination justify-content-end mb-0">
+                                                <li>
+                                                    <div class="rowCountContainer float-end">
+                                                        Total Rows in Table:
+                                                        <span>{{ groupDataObj.values.length }}</span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <a class="floatRight detailsBtn detailsBtnTextNone ms-2">
+                                                        <i class="ms-1 fa fa-chevron-down"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                                <div class="float-start w-100 position-relative collapse mt-1" [ngClass]="{
+                    collapse: !activeSectionsOther.includes(i),
+                    show: activeSectionsOther.includes(i)
+                  }" id="collapseTariff{{ i }}">
+                                    <div class="clearfix"></div>
+                                    <div class="table-responsive" style="overflow-x: visible">
+                                        @if(toggleView){
+                                        <table class="table tableBox table-fixed mb-0 tariffTable border-0"
+                                            id="myTable1">
+                                            <thead class="thead-dark">
+                                                <tr>
+                                                    <th colspan="2" style="padding-left: 7px !important; width: 24%">
+                                                        Bill Line Item
+                                                    </th>
+                                                    <th style="width: 24%" class="">Bill</th>
+                                                    <th style="width: 24%" class="">SOC/ANH Package</th>
+                                                    <th style="width: 24%" class="">Insurers Edit</th>
+                                                    <th style="width: 4%" class="">&nbsp;</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <ng-container *ngFor="
+                            let row of groupDataObj.values;
+                            let idx = index
+                          ">
+                                                    <tr [attr.id]="'row-' + row.row_id" [draggable]="false" [ngStyle]="{
+                              background:
+                                'linear-gradient(274deg, rgba(255,255,255,0.40) 0%, ' +
+                                row.color +
+                                ' 70%)'
+                            }" class="border_x border_bottom_0 billLintItem">
+                                                        <td colspan="6">
+                                                            @if (row.bill_line_item_coordinates) {
+                                                            <a class="f12" href="javascript:void(0)">
+                                                                <span class="fw-bold"
+                                                                    (click)="focusOnBillLineItem(row, true)">
+                                                                    {{ row.bill_line_item }}
+                                                                </span>
+                                                            </a>
+                                                            } @else {
+                                                            <span class="fw-bold">
+                                                                {{ row.bill_line_item }}
+                                                            </span>
+                                                            }
+                                                        </td>
+                                                    </tr>
+                                                    <tr [attr.id]="'row-' + row.row_id" [draggable]="false" [ngStyle]="{
+                              background:
+                                'linear-gradient(274deg, rgba(255,255,255,0.40) 0%, ' +
+                                row.color +
+                                ' 70%)'
+                            }" class="border_x border_bottom border_top_0">
+                                                        <td colspan="2">
+                                                            <div
+                                                                class="form-check form-switch ps-0 float-start PayableButton">
+                                                                <div class="row gx-0 px-1 mt-0">
+                                                                    <div class="col-lg-12 mb-1">
+                                                                        <div class="PayableBgBox me-2">
+                                                                            <span class="w-100 float-start">IRDAI
+                                                                                <input class="form-check-input"
+                                                                                    [attr.aria-valuenow]="
+                                            row.irdai_payable
+                                          " [checked]="row.irdai_payable" type="checkbox" role="switch"
+                                                                                    id="IRDAIPayable1" (change)="
+                                            onIrdaiChange($event, row, idx)
+                                          " disabled />
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-lg-12"></div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <span>
+                                                                <span class="w-100 float-start">Unit:
+                                                                    <span class="cursorPointer">{{
+                                                                        row.unit
+                                                                        }}</span>
+                                                                </span>
+                                                            </span>
+                                                            <span class="w-100 float-start">Unit Amount: ₹
+                                                                {{
+                                                                row.unit_amount.toLocaleString("en-IN")
+                                                                }}</span>
+                                                            <span class="w-100 float-start">Bill Amount: ₹
+                                                                {{
+                                                                row.total_bill_amount.toLocaleString("en-IN")
+                                                                }}</span>
+                                                        </td>
+
+                                                        <td>
+                                                            @if
+                                                            (checkTariffLineItemCoordinates(row.line_item_coordinates)
+                                                            && !isInsurerTariffRate(row)) {
+                                                            <a class="f12" href="javascript:void(0)">
+                                                                <span class="w-100 float-start savings-cell"
+                                                                    (click)="focusOnBillLineItem(row, false)">
+                                                                    Rate: ₹ {{ getTariffRate(row) }}
+                                                                </span>
+                                                            </a>
+                                                            } @else {
+                                                            <span class="w-100 float-start">
+                                                                Rate: ₹ {{ getTariffRate(row) }}
+                                                            </span>
+                                                            }
+                                                            <span class="w-100 float-start">
+                                                                Tariff Amount: ₹ {{ getTariffAmount(row) }}
+                                                            </span>
+                                                            <span class="w-100 float-start">
+                                                                Savings: ₹ {{ getSavings(row) }}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <div class="row gx-1 gy-1">
+                                                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                                                    <span class="w-100 float-start">Unit:
+                                                                        {{
+                                                                        row.insurer_unit
+                                                                        ? row.insurer_unit.toLocaleString(
+                                                                        "en-IN"
+                                                                        )
+                                                                        : "-"
+                                                                        }}
+                                                                    </span>
+                                                                </div>
+                                                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                                                    <span class="w-100 float-start">Unit Amount: ₹
+                                                                        {{
+                                                                        row.insurer_tariff_rate &&
+                                                                        isFinite(row.insurer_tariff_rate)
+                                                                        ? row.insurer_tariff_rate.toLocaleString(
+                                                                        "en-IN"
+                                                                        )
+                                                                        : "-"
+                                                                        }}
+                                                                    </span>
+                                                                </div>
+                                                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                                                    <span class="w-100 float-start">Tariff Amount: ₹
+                                                                        {{
+                                                                        row.insurer_tariff_amount
+                                                                        ? row.insurer_tariff_amount.toLocaleString(
+                                                                        "en-IN"
+                                                                        )
+                                                                        : "-"
+                                                                        }}
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <img src="assets/images/edit.svg" alt="Edit"
+                                                                (click)="fireSplitViewEvent()" />
+
+                                                            <!-- <img src="assets/images/clipboard-check.svg" alt="Edit" (click)="reAssinment(row)" /> -->
+                                                        </td>
+                                                    </tr>
+                                                    <tr [attr.id]="'row-' + row.row_id" [draggable]="false" [ngStyle]="{
+                              background:
+                                'linear-gradient(274deg, rgba(255,255,255,0.40) 0%, ' +
+                                row.color +
+                                ' 70%)'
+                            }" class="border_x border_bottom border_top_0">
+                                                        <td colspan="5">
+                                                            <span class="fw-bold" (click)="billitem(row)">Remarks:
+                                                            </span>
+                                                            {{ row.remarks }}
+                                                        </td>
+                                                    </tr>
+                                                    <tr [attr.id]="'row-' + row.row_id" [ngStyle]="{
+                              background:
+                                'linear-gradient(274deg, rgba(255,255,255,0.40) 0%, ' +
+                                row.color +
+                                ' 70%)'
+                            }" class="border_x border_bottom border_top_0">
+                                                        <td colspan="5">
+                                                            <span class="fw-bold">Insurer Remark: </span>
+                                                            {{ row.insurer_remarks }}
+                                                        </td>
+                                                    </tr>
+                                                </ng-container>
+                                            </tbody>
+                                        </table>
+                                        } @else {
+                                        <app-editable-table #editableRefB [data]="groupDataObj?.values"
+                                            [editType]="groupDataObj" [maxRowId]="maxRowId"
+                                            (updatemodifytariff)="updatemodifytariff($event)"
+                                            (dataChange)="onDataChange($event)" [getCheckTableRow]="getCheckTableRow()"
+                                            (focusOnBillLineItem)="focusOnBillEvent($event)"
+                                            (addedAfterDelete)="addedAfterDelete($event)"
+                                            (dataChangepayable)="onDataChangepayable($event)"
+                                            (addLineItemData)="addLineItemData($event)">
+                                        </app-editable-table>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- null array value start -->
+                    <div *ngIf="groupDataObj.category && groupDataObj.values.length <= 0" class="row gx-2 ps-1 pe-1">
+                        <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                            <div class="whiteBox shadow w-100 py-2 px-2">
+                                <div class="row justify-content-between cursorPointer" data-bs-toggle="collapse"
+                                    [attr.aria-expanded]="
+                    activeSectionsOther.includes(i) ? 'true' : 'false'
+                  " (click)="toggleCollapseother(i)">
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto wrapText">
+                                        <div class="title text-black">
+                                            {{ groupDataObj.category }}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto">
+                                        <div>
+                                            Total saving Amount :{{
+                                            roundAmount(groupDataObj.totalSaving).toLocaleString('en-IN')
+                                            }}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto">
+                                        <div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-3 col-lg-3 col-md-auto">
+                                        <nav aria-label="Page navigation example " class="table_pageing">
+                                            <ul class="pagination justify-content-end mb-0">
+                                                <li>
+                                                    <div class="rowCountContainer float-end">
+                                                        Total Rows in Table:
+                                                        <span>{{ groupDataObj.values.length }}</span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <a class="floatRight detailsBtn detailsBtnTextNone ms-2">
+                                                        <i class="ms-1 fa fa-chevron-down"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                                <div class="float-start w-100 position-relative collapse mt-1" [ngClass]="{
+                    collapse: !activeSectionsOther.includes(i),
+                    show: activeSectionsOther.includes(i)
+                  }" id="collapseTariff{{ i }}">
+                                    <h5 class="text-center p-2 fa-border">No Line Item</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- null array value end -->
+                </ng-container>
+                <!-- separete view  end-->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Tariff Item Modal start -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+        data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header py-2">
+                    <h5 class="modal-title f14" id="exampleModalLabel">Add New Row</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                        (click)="resetAddRowForm()" #closeModal></button>
+                </div>
+                <div class="modal-body">
+                    <form [formGroup]="addRowForm" (ngSubmit)="addRowMethod($event)">
+                        <div class="row gy-1 overflow-hidden">
+                            <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                                <label class="gray-text f12 mb-0">Master Category</label>
+                                <select class="form-control fildbg_popup gray-text f12" formControlName="masterCategory"
+                                    #teams (change)="onMasterCategoryChange(teams.value)">
+                                    <option selected disabled value="">
+                                        Select Master Category
+                                    </option>
+                                    <option *ngFor="let masterCategory of masterCategoryList" [value]="masterCategory">
+                                        {{ masterCategory }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                                <label class="gray-text f12 mb-0">Bill Line Item</label>
+                                <input type="text" class="form-control gray-text f12 fildbg_popup"
+                                    formControlName="billLineItem" placeholder="Enter Bill Line Item Description" />
+                            </div>
+                            <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                                <label class="gray-text f12 mb-0">Unit</label>
+                                <input type="number" class="form-control gray-text f12 fildbg_popup"
+                                    formControlName="unit" placeholder="Enter No. of Units" min="0" />
+                            </div>
+                            <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                                <label class="gray-text f12 mb-0">Unit Amount</label>
+                                <input type="number" class="form-control gray-text f12 fildbg_popup"
+                                    formControlName="unitAmount" placeholder="0" min="0" />
+                            </div>
+                            <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                                <label class="gray-text f12 mb-0">Tariff Rate</label>
+                                <input type="number" class="form-control gray-text f12 fildbg_popup"
+                                    formControlName="tariffRate" placeholder="Enter tariff amount per unit by tariff"
+                                    min="0" />
+                            </div>
+                            <div class="col-sm-12 col-lg-12 mb-3 loginfilds">
+                                <div class="floatRight">
+                                    <input type="checkbox" id="18" class="form-check-input floatLeft mt-1 me-1"
+                                        formControlName="irdaiNonPayable" />
+                                    <label class="form-check-label f12 gray-text">IRDAI Non Payable</label>
+                                </div>
+                                <label class="gray-text f12 mb-0">Remarks</label>
+                                <select class="form-control f12 fildbg_popup" formControlName="remarks">
+                                    <option selected disabled value="">
+                                        Select Remarks
+                                    </option>
+                                    <option *ngFor="let remark of remarksList" [value]="remark">
+                                        {{ remark }}
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-sm-12 col-lg-12">
+                                <button type="submit" class="btn f12 primaryBtn floatRight px-4"
+                                    [disabled]="addRowForm.invalid">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="noteShow py-1 px-2 rounded-bottom">
+                    Note:
+                    <span class="gray-text">IRDAI Payable is default selected.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal End -->
+
+    <ng-template #noRecord>
+        <div class="row gx-2">
+            <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                <div class="whiteBox shadow w-100 py-2 px-3">
+                    <div class="float-start w-100 py-5 text-center">
+                        <span class="f14">Claim is under process.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-template>
+
+</div>
+@if(isShowConfirm) {
+<app-modal-popup [show]="isShowConfirm" (close)="closeModalBox()">
+    <app-confirm-modal [isVisible]="isShowConfirm" [config]="modalConfig" [buttons]="buttons"
+        (modalClosed)="closeModalBox()" (buttonClicked)="confirmClicked($event)">
+    </app-confirm-modal>
+</app-modal-popup>
+}

@@ -1,0 +1,59 @@
+<div class="row ColP_less ps-2 pe-2">
+    <div class="col col-sm-12 col-md-12 col-lg-12 mb-2">
+        <div class="whiteBox shadow w-100 row Advanced_Search ms-0 ps-2">
+            <div class="row gx-2 p-2">
+                <div class="col col-md-1 align-content-center">
+                    <span class="f12">{{ 'ADVANCED_SEARCH.CLAIM_SEARCH' | translate }}</span>
+                </div>
+                <div class="col-md-2">
+                    <div class="input-group dataCal multiDate">
+                        <mat-form-field>
+                            <mat-date-range-input [rangePicker]="picker" [formGroup]="claimDataRange" (click)="picker.open()">
+                                <!-- Dynamically set the placeholder -->
+                                <input matStartDate formControlName="start" [placeholder]="claimStartDate" class="f10">
+                                <input matEndDate formControlName="end" [placeholder]="claimEndDate" class="f10">
+                            </mat-date-range-input>
+                            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-date-range-picker #picker></mat-date-range-picker>
+                        </mat-form-field>
+
+                    </div>
+                </div>
+                <div class="col col-md-5">
+                    <form [formGroup]="claimSearchForm" (ngSubmit)="getClaimDataList()">
+                        <div class="row gx-2">
+                            <div class="col col-md-5">
+                                <div class="form-group">
+                                    <select class="form-control" formControlName="searchType" (change)="onSearchTypeFilterChange($event)">
+                                        <option value="all">{{ 'COMMON.ALL' | translate }}</option>
+                                        <option value="patientName">{{ 'CREATE_CLAIM.PATIENT_NAME' | translate }}</option>
+                                        <!--<option value="hospitalName">{{'ADVANCED_SEARCH.HOSPITAL_NAME' | translate}}</option>-->
+                                        <option value="intimationNumber">{{ 'CLAIM_DETAILS.INTIMATION' | translate }}</option>
+                                        <!--<option value="adjudicationStatus">{{'CLAIM_DETAILS.ADJUDICATION' | translate}}</option>-->
+                                        <!--<option value="reverseFeedStatus">{{'CLAIM_DETAILS.REVERSE_FEED' | translate}}</option>-->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col col-md-6">
+                                <div class="form-group" style="position: relative;">
+                                    <input type="text" class="form-control withIcon"
+                                           placeholder="{{'COMMON.SEARCH' | translate}}" formControlName="searchTerm">
+                                </div>
+                            </div>
+                            <div class="col col-md-1">
+                                <button type="submit" class="btn primaryBtn py-1 px-2 input-group-text f14">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="col m-auto">
+                    <!--                    <button class="f12 second_button floatRight py-1">-->
+                    <!--                        <i class="fa fa-file-excel"></i> {{'BUTTON.BUTTON_EXPORT_EXCEL' | translate}}-->
+                    <!--                    </button>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

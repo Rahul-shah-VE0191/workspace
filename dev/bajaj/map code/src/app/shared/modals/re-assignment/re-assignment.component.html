@@ -1,0 +1,133 @@
+<div class="container-re-assignment">
+  <div class="row">
+    <div class="col-12 ">
+      <div class="mt-4 p-4 pb-0">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="title text-black mb-0 f16">Re-Assignment</h4>
+        </div>
+        <form [formGroup]="reAssignmentForm" (ngSubmit)="onSubmit()" >
+          <div class="row ">
+            <!-- First Dropdown -->
+            <div class="col-md-12 mb-3">
+              <div class="form-group">
+                <label for="assignTo" class="form-label f14 text-black mb-2">
+                  Re-Assignment Type<span class="redText">*</span>
+                </label>
+                <select id="assignTo" formControlName="assignTo" class="form-control"
+                  [class.is-invalid]="hasFieldError('assignTo')" [class.is-valid]="isFieldValid('assignTo')">
+                  <option value="" disabled>Select Assignee</option>
+                  <option *ngFor="let option of assignToOptions" [value]="option.value" [disabled]="option.isDisble">
+                    {{ option.label }}
+                  </option>
+                </select>
+                <div class="invalid-feedback" *ngIf="hasFieldError('assignTo')">
+                  <div class="msg error">{{ getFieldError('assignTo') }}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Second Dropdown -->
+            @if(!isReasonsDropdownShow){
+            <!-- <div class="col-md-12 mb-3">
+              <div class="form-group">
+                <label for="reasons2" class="form-label f14 text-black mb-2">
+                 Re-Assignment Reasons <span class="redText">*</span>
+                </label>
+                <select id="reasons2" formControlName="reasons2"
+                  class="form-control" [class.is-invalid]="hasFieldError('reasons2')"
+                  [class.is-valid]="isFieldValid('reasons2')">
+                  <option value="" disabled>Select Reasons</option>
+                  <option *ngFor="let option of priorityOptions" [value]="option.value">
+                    {{ option.label }}
+                  </option>
+                </select>
+                <div class="invalid-feedback" *ngIf="hasFieldError('reasons2')">
+                  <div class="msg error">{{ getFieldError('reasons2') }}</div>
+                </div>
+              </div>
+            </div> -->
+
+            <div class="col-12 mb-3">
+              <div class="form-group">
+                <label class="form-label f14 text-black mb-2">
+                  Re-Assignment Reasons <span class="redText">*</span>
+                </label>
+                <div class="form-control d-flex justify-content-between align-items-center cursorPointer"
+                  (click)="toggleReasonsPanel()" [class.is-invalid]="hasFieldError('reasons')"
+                  [class.is-valid]="isFieldValid('reasons')">
+                  <span class="text-ellipsis">{{ getSelectedReasonsLabel('reasons') }}</span>
+                  <span class="ms-2">&#9662;</span>
+                </div>
+                <div class="invalid-feedback" *ngIf="hasFieldError('reasons')">
+                  <div class="msg error">{{ getFieldError('reasons') }}</div>
+                </div>
+                <div class="reasons-panel whiteBox shadow p-2" *ngIf="reasonsPanelOpen">
+                  <div class="form-check mb-1" *ngFor="let opt of priorityOptions">
+                    <input class="form-check-input" type="checkbox" [id]="'reason1_'+opt.value"
+                      [checked]="isReasonSelected('reasons',opt.value)"
+                      (change)="onReasonToggle('reasons',opt.value, $any($event.target).checked)">
+                    <label class="form-check-label ms-1" [for]="'reason1_'+opt.value">{{ opt.label }}</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            }
+            @else {
+            <!-- Multi-select Checkbox Dropdown -->
+            <div class="col-12 mb-3">
+              <div class="form-group">
+                <label class="form-label f14 text-black mb-2">
+                  Re-Assignment Reasons <span class="redText">*</span>
+                </label>
+                <div class="form-control d-flex justify-content-between align-items-center cursorPointer"
+                  (click)="toggleReasonsPanel()" [class.is-invalid]="hasFieldError('reasons')"
+                  [class.is-valid]="isFieldValid('reasons')">
+                  <span class="text-ellipsis">{{ getSelectedReasonsLabel('reasons') }}</span>
+                  <span class="ms-2">&#9662;</span>
+                </div>
+                <div class="invalid-feedback" *ngIf="hasFieldError('reasons')">
+                  <div class="msg error">{{ getFieldError('reasons') }}</div>
+                </div>
+                <div class="reasons-panel whiteBox shadow p-2" *ngIf="reasonsPanelOpen">
+                  <div class="form-check mb-1" *ngFor="let opt of reasonsOptions">
+                    <input class="form-check-input" type="checkbox" [id]="'reason_'+opt.value"
+                      [checked]="isReasonSelected('reasons',opt.value)"
+                      (change)="onReasonToggle('reasons',opt.value, $any($event.target).checked)">
+                    <label class="form-check-label ms-1" [for]="'reason_'+opt.value">{{ opt.label }}</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            }
+            <!-- Textarea -->
+            <div class="col-12 mb-3">
+              <div class="form-group">
+                <label for="remarks" class="form-label f14 text-black mb-2">
+                  Remarks <span class="redText">*</span>
+                </label>
+                <textarea id="remarks" formControlName="remarks" rows="4" class="form-control textarea-input"
+                  [class.is-invalid]="hasFieldError('remarks')" [class.is-valid]="isFieldValid('remarks')"
+                  placeholder="Enter remarks for re-assignment..."></textarea>
+                <div class="invalid-feedback" *ngIf="hasFieldError('remarks')">
+                  <div class="msg error">{{ getFieldError('remarks') }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="d-flex justify-content-end gap-3 mt-4">
+            <button type="button" class="btn second_button" (click)="onCancel()">
+              Cancel
+            </button>     
+            <button type="submit" class="btn primaryBtn" [disabled]="reAssignmentForm.invalid || isLoading">
+              <span *ngIf="isLoading" class="fa fa-spinner fa-spin me-2"></span>
+              Update
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

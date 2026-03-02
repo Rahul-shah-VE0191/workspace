@@ -1,0 +1,32 @@
+.pdf-wrapper {
+    display: flex;
+    gap: 20px;
+}
+
+.annotations {
+    width: 200px;
+    border-right: 1px solid #ccc;
+    padding: 10px;
+}
+
+.annotations ul {
+    list-style: none;
+    padding: 0;
+}
+
+.annotations li {
+    cursor: pointer;
+    padding: 5px;
+    border-bottom: 1px solid #eee;
+}
+
+.annotations li:hover {
+    background-color: #f0f0f0;
+}
+
+.pdf-container {
+    width: 50%;
+    height: 350px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+}

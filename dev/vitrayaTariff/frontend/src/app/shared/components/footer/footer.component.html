@@ -1,0 +1,117 @@
+<!-- Footer Component Template -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Main Footer Content -->
+    <div class="footer-main">
+      
+      <!-- Company Info Section -->
+      <div class="footer-section company-info">
+        <div class="company-logo">
+          <img src="assets/images/logo.png" alt="{{companyName}}" class="footer-logo">
+          <h3 class="company-name">{{companyName}}</h3>
+        </div>
+        <p class="company-description">
+          Advanced tariff management system designed to streamline 
+          your pricing strategies and optimize revenue generation.
+        </p>
+        <div class="company-details">
+          <div class="detail-item">
+            <span class="detail-icon">📍</span>
+            <span class="detail-text">123 Business Street, Tech City, TC 12345</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">📞</span>
+            <span class="detail-text">+1 (555) 123-4567</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-icon">✉️</span>
+            <span class="detail-text">contact@vitraya.com</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links Section -->
+      <div class="footer-section">
+        <h4 class="section-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li *ngFor="let link of quickLinks">
+            <a [routerLink]="link.route" class="footer-link">
+              {{link.name}}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Legal Section -->
+      <div class="footer-section">
+        <h4 class="section-title">Legal</h4>
+        <ul class="footer-links">
+          <li *ngFor="let link of legalLinks">
+            <a [routerLink]="link.route" class="footer-link">
+              {{link.name}}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- System Status Section -->
+      <div class="footer-section">
+        <h4 class="section-title">System Status</h4>
+        <div class="status-info">
+          <div class="status-item">
+            <div class="status-indicator" [style.background-color]="getStatusColor()"></div>
+            <span class="status-text">{{getStatusText()}}</span>
+          </div>
+          <div class="status-details">
+            <div class="status-detail">
+              <span class="status-label">Uptime:</span>
+              <span class="status-value">{{systemStatus.uptime}}</span>
+            </div>
+            <div class="status-detail">
+              <span class="status-label">Version:</span>
+              <span class="status-value">v{{version}}</span>
+            </div>
+            <div class="status-detail">
+              <span class="status-label">Last Update:</span>
+              <span class="status-value">{{systemStatus.lastUpdate}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Divider -->
+    <div class="footer-divider"></div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      
+      <!-- Copyright -->
+      <div class="copyright">
+        <p>&copy; {{currentYear}} {{companyName}}. All rights reserved.</p>
+      </div>
+
+      <!-- Social Links -->
+      <div class="social-links">
+        <span class="social-label">Follow us:</span>
+        <div class="social-icons">
+          <button 
+            *ngFor="let social of socialLinks"
+            (click)="openExternalLink(social.url)"
+            class="social-btn"
+            [attr.aria-label]="'Visit our ' + social.name + ' page'">
+            <span class="social-icon">{{social.icon}}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="footer-info">
+        <span class="info-text">Made with ❤️ for better tariff management</span>
+      </div>
+
+    </div>
+  </div>
+</footer>

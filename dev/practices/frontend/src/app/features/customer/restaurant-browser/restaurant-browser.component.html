@@ -1,0 +1,38 @@
+<div class="hero-section">
+    <h1>Hungry? We've got you covered.</h1>
+    <p>Order from the best restaurants near you.</p>
+</div>
+
+<div class="filters">
+    <button class="filter-chip active">All</button>
+    <button class="filter-chip">Fast Food</button>
+    <button class="filter-chip">Indian</button>
+    <button class="filter-chip">Chinese</button>
+    <button class="filter-chip">Healthy</button>
+</div>
+
+<div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+</div>
+
+<div *ngIf="!loading" class="restaurant-grid">
+    <a *ngFor="let restaurant of restaurants" [routerLink]="['/restaurant', restaurant._id]" class="restaurant-card">
+        <div class="card-image">
+            <img [src]="restaurant.banner || 'assets/placeholder-food.jpg'" [alt]="restaurant.name"
+                onerror="this.src='https://placehold.co/600x400?text=Restaurant'">
+            <div class="delivery-time">30-45 min</div>
+        </div>
+        <div class="card-content">
+            <div class="card-header">
+                <h3>{{ restaurant.name }}</h3>
+                <span class="rating">⭐ 4.5</span>
+            </div>
+            <p class="cuisine">{{ restaurant.description }}</p>
+            <div class="card-footer">
+                <span>{{ restaurant.address.city }}</span>
+                <span class="dot">•</span>
+                <span>₹{{ restaurant.settings.minOrderValue }} min order</span>
+            </div>
+        </div>
+    </a>
+</div>

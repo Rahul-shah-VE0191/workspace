@@ -1,0 +1,17 @@
+<div class="container mt-4">
+  <h2>Handsontable Integration Demo</h2>
+  <div class="card">
+    <div class="card-body">
+      <app-handsontable-base
+        [data]="dataset"
+        [columns]="columns"
+        [colHeaders]="true"
+        [rowHeaders]="true"
+        width="100%"
+        height="400px"
+        (dataChange)="onDataChange($event)"
+        (cellEdited)="onCellEdited($event)"
+      ></app-handsontable-base>
+    </div>
+  </div>
+</div>

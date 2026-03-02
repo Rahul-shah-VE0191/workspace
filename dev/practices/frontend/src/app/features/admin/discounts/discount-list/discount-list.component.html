@@ -1,0 +1,114 @@
+<div class="page-container fade-in">
+    <div class="page-header">
+        <div>
+            <h1>Discounts</h1>
+            <p class="subtitle">Manage promotional codes and offers</p>
+        </div>
+        <button class="btn btn-primary" (click)="openAddModal()">➕ Create Discount</button>
+    </div>
+
+    <!-- Discount Grid -->
+    <div class="discount-grid">
+        <div *ngFor="let discount of discounts" class="discount-card" [class.inactive]="!discount.active">
+            <div class="discount-header">
+                <div class="discount-icon">{{ getTypeIcon(discount.type) }}</div>
+                <span class="badge" [class.badge-success]="discount.active" [class.badge-error]="!discount.active">
+                    {{ discount.active ? 'Active' : 'Inactive' }}
+                </span>
+            </div>
+
+            <div class="discount-code">{{ discount.code }}</div>
+            <p class="discount-description">{{ discount.description }}</p>
+
+            <div class="discount-value">
+                <span *ngIf="discount.type === 'percentage'">{{ discount.value }}% OFF</span>
+                <span *ngIf="discount.type === 'fixed'">₹{{ discount.value }} OFF</span>
+                <span *ngIf="discount.type === 'free_delivery'">FREE DELIVERY</span>
+                <span *ngIf="discount.type === 'bogo'">BUY 1 GET 1</span>
+            </div>
+
+            <div class="discount-rules">
+                <div class="rule-item" *ngIf="discount.rules?.minOrderValue">
+                    <span class="rule-label">Min Order:</span>
+                    <span class="rule-value">₹{{ discount.rules.minOrderValue }}</span>
+                </div>
+                <div class="rule-item" *ngIf="discount.rules?.maxUses">
+                    <span class="rule-label">Usage:</span>
+                    <span class="rule-value">{{ discount.usageCount }}/{{ discount.rules.maxUses }}</span>
+                </div>
+            </div>
+
+            <div class="usage-bar" *ngIf="discount.rules?.maxUses">
+                <div class="usage-fill" [style.width.%]="getUsagePercent(discount)"></div>
+            </div>
+
+            <div class="discount-footer">
+                <button class="btn btn-sm btn-secondary" (click)="openEditModal(discount)">✏️ Edit</button>
+                <button class="btn btn-sm btn-danger" (click)="deleteDiscount(discount._id)">🗑️ Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-backdrop" *ngIf="showForm" (click)="closeModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h2>{{ isEditing ? 'Edit Discount' : 'Create Discount' }}</h2>
+                <button class="close-btn" (click)="closeModal()">×</button>
+            </div>
+
+            <form [formGroup]="discountForm" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label>Discount Code</label>
+                    <input type="text" formControlName="code" class="form-input" placeholder="SUMMER2024"
+                        style="text-transform: uppercase;">
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" formControlName="description" class="form-input"
+                        placeholder="Summer Sale Discount">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select formControlName="type" class="form-input">
+                            <option value="percentage">Percentage</option>
+                            <option value="fixed">Fixed Amount</option>
+                            <option value="free_delivery">Free Delivery</option>
+                            <option value="bogo">Buy 1 Get 1</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Value</label>
+                        <input type="number" formControlName="value" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Min Order Value</label>
+                        <input type="number" formControlName="minOrderValue" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Max Uses</label>
+                        <input type="number" formControlName="maxUses" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" formControlName="active" id="active">
+                    <label for="active">Active</label>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" [disabled]="loading || discountForm.invalid">
+                        {{ loading ? 'Saving...' : 'Save Discount' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

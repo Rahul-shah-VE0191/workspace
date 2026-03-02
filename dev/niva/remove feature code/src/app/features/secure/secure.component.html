@@ -1,0 +1,17 @@
+<app-notification></app-notification>
+<div id="wrapper">
+   @if(isShowSideBar){
+<app-sidemenu/>
+    }    
+       <a id="slid" class="sidearrowbtn-arrow" (click)="toggleSideBar()"  [ngClass]="{'sidearrowbtn-arrow-show':!isShowSideBar}"><span></span> </a>
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+            <app-top-header/>
+            <router-outlet></router-outlet>
+        </div>
+        <div class="ChatBox">
+            <app-chat-box/>
+        </div>
+    </div>
+</div>
+

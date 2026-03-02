@@ -1,0 +1,70 @@
+<div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" [class.closed]="!sidebarOpen()">
+        <div class="sidebar-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="12" fill="url(#gradient)" />
+                    <path d="M24 14L14 20V28L24 34L34 28V20L24 14Z" fill="white" />
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="48" y2="48">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span *ngIf="sidebarOpen()" class="logo-text">RestaurantApp</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a *ngFor="let item of navItems" [routerLink]="item.route" routerLinkActive="active" class="nav-item"
+                [class.hidden]="!hasAccess(item)">
+                <span class="nav-icon">{{ item.icon }}</span>
+                <span *ngIf="sidebarOpen()" class="nav-label">{{ item.label }}</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button (click)="toggleTheme()" class="theme-toggle"
+                [attr.title]="currentTheme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'">
+                <span *ngIf="currentTheme() === 'light'">🌙</span>
+                <span *ngIf="currentTheme() === 'dark'">☀️</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button (click)="toggleSidebar()" class="menu-toggle">
+                    <span class="hamburger-icon">☰</span>
+                </button>
+            </div>
+
+            <div class="header-right">
+                <div class="user-menu">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            {{ currentUser?.name?.charAt(0)?.toUpperCase() }}
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name">{{ currentUser?.name }}</span>
+                            <span class="user-role">{{ currentUser?.roles[0] }}</span>
+                        </div>
+                    </div>
+                    <button (click)="logout()" class="btn btn-sm btn-secondary">
+                        Logout 🚪
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="content">
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+</div>

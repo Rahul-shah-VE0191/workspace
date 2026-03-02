@@ -1,0 +1,1 @@
+import{l as i}from"./chunk-6AWYWKVU.js";import{Kb as o,na as n}from"./chunk-IXBKPJQL.js";var s=class t{static \u0275fac=function(e){return new(e||t)};static \u0275cmp=n({type:t,selectors:[["app-setting"]],decls:1,vars:0,template:function(e,r){e&1&&o(0,"router-outlet")},dependencies:[i]})};export{s as a};

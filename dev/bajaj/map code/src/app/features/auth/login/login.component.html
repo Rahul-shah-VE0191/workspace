@@ -1,0 +1,111 @@
+<div class="justify-content-center text-bg-primary">
+    <div class=" row border-0 rounded-4">
+        <div class="p-3 p-md-6 p-xl-5 col-sm-12 col-lg-12 m-auto">
+            <div class="row">
+                <div class="col-12">
+                    <div class="mb-4">
+                        <h3 class="mb-1 f24 mobileWhite">{{ 'LOGIN.TITLE' | translate }}</h3>
+                        <p class="gray-text mobileWhite">{{ 'LOGIN.TAG_LINE' | translate }}</p>
+                    </div>
+                </div>
+            </div>
+            <form [formGroup]="loginForm" (ngSubmit)="loginSubmit($event)" *ngIf="!otpFlow">
+                <div class="row gy-2 overflow-hidden mobileWhite animateDown">
+                    <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                        <label for="exampleInputEmail1"
+                               class="gray-text f14 mb-1">{{ 'FORM.lABEL_ENTER_EMAIL' | translate }}</label>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text"
+                                  [ngClass]="{ 'is-invalid': submitted && form['username'].errors }">
+                                <i class="far fa-envelope gray-text f14"></i>
+                            </span>
+                            <input type="text" class="form-control loginfildform gray-text f12"
+                                   placeholder="{{'FORM.lABEL_ENTER_EMAIL' | translate }}" id="exampleInputEmail1"
+                                   formControlName="username"
+                                   [ngClass]="{ 'is-invalid': submitted && form['username'].errors }">
+                            <div *ngIf=" loginForm.controls['username'].invalid &&
+                                   (loginForm.controls['username'].dirty || !loginForm.controls['username'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="loginForm.controls['username'].errors">{{ 'FORM.EMAIL_REQUIRED' | translate }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--<div class=" col-sm-12 col-lg-12 mb-0 loginfilds ">
+                        <label for="exampleInputPassword1"
+                               class="gray-text f14 mb-1">{{ 'FORM.lABEL_ENTER_PASSWORD' | translate }}</label>
+                        <div class="input-group mb-3 position-relative">
+                            <span class="input-group-text"><i class="far fa-key gray-text f14"></i> </span>
+                            <input [type]="fieldTextType ? 'text' : 'password'" class="form-control loginfildform f12"
+                                   placeholder="{{'FORM.lABEL_ENTER_PASSWORD' | translate }}" id="exampleInputPassword1"
+                                   formControlName="password">
+                            <div class="eyeBox inputEye align-content-center text-center">
+                                <i class="fa" [ngClass]="{ 'fa-eye-slash': !fieldTextType, 'fa-eye': fieldTextType }"
+                                   (click)="toggleFieldTextType()"></i>
+                            </div>
+                            <div *ngIf="
+                                 loginForm.controls['password'].invalid &&
+                                 (loginForm.controls['password'].dirty || !loginForm.controls['password'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="loginForm.controls['password'].errors"> {{ 'FORM.PASSWORD_REQUIRED' | translate }}</div>
+                            </div>
+                        </div>
+                    </div>-->
+<!--                    <div id="recaptcha-container"></div>-->
+                    <div class=" col-sm-12 col-lg-12 mb-2 ">
+                        <input type="checkbox" class="form-check-input floatLeft mt-1 me-1"
+                               id="exampleCheck1">
+                        <label class="form-check-label f14 gray-text"
+                               for="exampleCheck1"> {{ 'LOGIN.REMEMBER_TEXT' | translate }}</label>
+                    </div>
+                    <div class=" col-sm-12 col-lg-12 animateUp text-center mb-4 mt-2">
+                        <button type="submit" class="btn primaryBtn text-white px-4 px-5" style="min-width: 160px;"
+                                [disabled]="!loginForm.valid">
+                            {{ 'BUTTON.BUTTON_SIGN_IN' | translate }}
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <form [formGroup]="otpForm" (ngSubmit)="OtpLogin()" novalidate *ngIf="otpFlow">
+                <p style="font-size: 14px; font-weight: bold;">{{ otpMessage }}</p>
+                <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                    <div class="input-group mb-3">
+                        <input formControlName="otpIdentifier" type="hidden">
+                        <input formControlName="username" type="hidden">
+                    </div>
+                    <div class=" col-sm-12 col-lg-12 mb-0 loginfilds ">
+                        <label for="otp"
+                               class="gray-text f14 mb-1">OTP</label>
+                        <div class="input-group mb-1 position-relative">
+                            <span class="input-group-text"><i class="far fa-key gray-text f14"></i> </span>
+                            <input type="text" class="form-control loginfildform f12"
+                                   placeholder="Enter OTP" id="otp"
+                                   formControlName="otp">
+                            <div class="eyeBox inputEye align-content-center text-center">
+                                <i class="fa" [ngClass]="{ 'fa-eye-slash': !fieldTextType, 'fa-eye': fieldTextType }"
+                                   (click)="toggleFieldTextType()"></i>
+                            </div>
+                            <div *ngIf="
+                                 otpForm.controls['otp'].invalid &&
+                                 (otpForm.controls['otp'].dirty || !otpForm.controls['otp'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="otpForm.controls['otp'].errors"> Please enter valid OTP received.</div>
+                            </div>
+                        </div>
+                          <div class="py-1">
+                    <a href="javascript:void(0)" class="savings-cell" (click)="loginSubmit($event)">Resend OTP</a>
+                </div>
+                    </div>
+                </div>
+              
+                <div class=" col-sm-12 col-lg-12 animateUp text-center mb-4 mt-2" style="text-align: left !important;">
+                    
+                    <button type="submit" class="btn primaryBtn text-white px-4 px-5" style="min-width: 160px;"
+                            [disabled]="!otpForm.valid">
+                        Verify OTP
+                    </button>
+                </div>
+                <!--                <button class="btn" id="otpBtn" [disabled]="otpForm.invalid">Verify OTP</button>-->
+            </form>
+        </div>
+    </div>
+</div>

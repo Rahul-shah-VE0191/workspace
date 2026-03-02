@@ -1,0 +1,96 @@
+<div class="fail-user-container">  <!-- Popup Modal -->
+  <div class="modal fade" [class.show]="failUserPopUp" [style.display]="failUserPopUp ? 'block' : 'none'" 
+       tabindex="-1" role="dialog" aria-labelledby="failUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="failUserModalLabel">Fail User Claim</h5>
+          <button type="button" class="btn-close" (click)="closeFailUserPopup()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <form [formGroup]="failUserForm" (ngSubmit)="onfail()">
+          <div class="modal-body">
+            <!-- Failure Reason Dropdown -->
+            <div class="form-group mb-3">
+              <label for="failureReason" class="form-label">
+                Failure Reason <span class="text-danger">*</span>
+              </label>
+              <select 
+                id="failureReason"
+                formControlName="failureReason"
+                class="form-select"
+                [class.is-invalid]="isFieldInvalid('failureReason')"
+              >
+                <option value="" disabled>Please select a reason</option>
+                <option 
+                  *ngFor="let reason of failureReasons" 
+                  [value]="reason.value"
+                >
+                  {{ reason.label }}
+                </option>
+              </select>
+              <div *ngIf="isFieldInvalid('failureReason')" class="invalid-feedback">
+                {{ getFieldError('failureReason') }}
+              </div>
+            </div>
+
+            <!-- Other Reason Textarea (shown when "Other" is selected) -->
+            <div class="form-group mb-3" *ngIf="isShowOtherReason">
+              <label for="otherReasonText" class="form-label">
+                Please specify the reason <span class="text-danger">*</span>
+              </label>
+              <textarea 
+                id="otherReasonText"
+                formControlName="otherReasonText"
+                class="form-control"
+                [class.is-invalid]="isFieldInvalid('otherReasonText')"
+                rows="3"
+                placeholder="Please provide detailed reason for failure..."
+              ></textarea>
+              <div *ngIf="isFieldInvalid('otherReasonText')" class="invalid-feedback">
+                {{ getFieldError('otherReasonText') }}
+              </div>
+            </div>   
+
+          
+          </div>
+
+          <div class="modal-footer">
+            <button 
+              type="button" 
+              class="btn btn-secondary" 
+              (click)="closeFailUserPopup()"
+            >
+              Cancel
+            </button>
+            <button 
+              type="submit" 
+              class="btn btn-danger"
+              [disabled]="failUserForm.invalid"
+            >
+              Fail Claim
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div 
+    class="modal-backdrop fade" 
+    [class.show]="failUserPopUp" 
+    *ngIf="failUserPopUp"
+    (click)="closeFailUserPopup()"
+  ></div>
+
+  @if(isShowfailConfirm) {
+<app-modal-popup [show]="isShowfailConfirm" (close)="closeModalBox()">
+  <app-confirm-modal [isVisible]="isShowfailConfirm" [config]="modalConfig" (modalClosed)="closeModalBox()"
+    (buttonClicked)="confirmClicked($event)">
+  </app-confirm-modal>
+</app-modal-popup>
+}
+</div>

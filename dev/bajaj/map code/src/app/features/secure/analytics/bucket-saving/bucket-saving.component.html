@@ -1,0 +1,106 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <h2 class="title">Trands of all buckets Saving</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div>
+      <div class="input-group dataCal multiDate">
+        <mat-form-field>
+          <mat-date-range-input [rangePicker]="picker" [formGroup]="claimDataRange" (click)="picker.open()">
+            <!-- Dynamically set the placeholder -->
+            <input matStartDate formControlName="start" [placeholder]="claimStartDate" class="f10" />
+            <input matEndDate formControlName="end" [placeholder]="claimEndDate" class="f10" />
+          </mat-date-range-input>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+      </div>
+    </div>
+    <input type="text" placeholder="Filter 2" />
+    <input type="text" placeholder="Filter 3" />
+    <input type="text" placeholder="Filter 4" />
+  </div>
+
+  <!-- Charts Section -->
+
+  <div class="charts-row w-75">
+     <div class="whiteBox shadow p-2 m-1">
+      @if(vneuronSavingsChart){
+      <app-liner
+        [savingDataTitle]="'Medical'"
+        [multi]="vneuronSavingsChart"
+      >
+      </app-liner>
+      }
+    </div>
+
+    <div class="whiteBox shadow p-2 m-1">
+      @if(rawEnginesSavingsChart){
+      <app-liner
+        [savingDataTitle]="'RawEng'"
+        [multi]="rawEnginesSavingsChart"
+      >
+      </app-liner>
+    }
+    </div>
+
+    <div class="whiteBox shadow p-2 m-1">
+      @if(procedureConstructNonPayableSavingsChart){
+      <app-liner [savingDataTitle]="'POC'" [multi]="procedureConstructNonPayableSavingsChart">
+      </app-liner>
+      }
+    </div>
+
+    <div class="whiteBox shadow p-2 m-1">
+      @if(irdaiNonPayableSavingsChart){
+      <app-liner [savingDataTitle]="'IrdaiNon'" [multi]="irdaiNonPayableSavingsChart">
+      </app-liner>
+      }
+    </div>
+
+    <div class="whiteBox shadow p-2 m-1">
+      @if(tariffSavingsChart){
+      <app-liner [savingDataTitle]="'Tariff'" [multi]="tariffSavingsChart">
+      </app-liner>
+      }
+    </div>
+
+    <div class="whiteBox shadow p-2 m-1">
+      @if(pmlSavingsChart){
+      <app-liner [savingDataTitle]="'PML'" [multi]="pmlSavingsChart">
+      </app-liner>
+      }
+    </div>
+  </div>
+  <div>
+    <!-- Tables Section -->
+    <div class="row-flex">
+      <div class="col3 whiteBox shadow p-3" #col1>
+        @if(bucketData?.topProcedures){
+        <app-short-table [tableTitle]="'Top Procedure'" [data]="bucketData?.topProcedures" [pageSize]="5"
+          [isShowPagination]="true" [showTable]="showTableFlag" (toggleTable)="toggleTableFlag(col1)"></app-short-table>
+        }
+
+      </div>
+      <div class="col3 whiteBox shadow p-3" #col2>
+        @if(bucketData?.topHospitals){
+        <app-short-table [tableTitle]="'Top Hospitals'" [data]="bucketData?.topHospitals" [pageSize]="5"
+          [isShowPagination]="true" [showTable]="showTableFlag" (toggleTable)="toggleTableFlag(col2)"></app-short-table>
+        }
+      </div>
+      <div class="col3 whiteBox shadow p-3" #col3>
+        @if(bucketData?.topPolicies){
+        <app-short-table [tableTitle]="'Top Policies'" [data]="bucketData?.topPolicies" [pageSize]="5"
+          [isShowPagination]="true" [showTable]="showTableFlag" (toggleTable)="toggleTableFlag(col3)"></app-short-table>
+        }
+      </div>
+      <div class="col3 whiteBox shadow p-3" #col4>
+        @if(bucketData?.claimDataList){
+        <app-short-table [tableTitle]="'Claim Pages'" [data]="bucketData?.claimDataList" [isShowPagination]="true"
+          [pageSize]="5" [showTable]="showTableFlag" (claimDetails)="routeClaimDetails($event)" (toggleTable)="toggleTableFlag(col4)"></app-short-table>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,152 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Setup Project",
+            "type": "shell",
+            "command": "npm run setup",
+            "group": "build",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "detail": "Install dependencies for both backend and frontend"
+        },
+        {
+            "label": "Start Development (Full Stack)",
+            "type": "shell",
+            "command": "npm run dev",
+            "group": "build",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "isBackground": true,
+            "detail": "Start both backend and frontend in development mode"
+        },
+        {
+            "label": "Backend: Start Development",
+            "type": "shell",
+            "command": "npm run backend:dev",
+            "group": "build",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "isBackground": true,
+            "detail": "Start only backend development server"
+        },
+        {
+            "label": "Frontend: Start Development",
+            "type": "shell",
+            "command": "npm run frontend:dev",
+            "group": "build",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "isBackground": true,
+            "detail": "Start only frontend development server"
+        },
+        {
+            "label": "Backend: Install Dependencies",
+            "type": "shell",
+            "command": "npm run install:backend",
+            "group": "build",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "detail": "Install backend dependencies only"
+        },
+        {
+            "label": "Frontend: Install Dependencies",
+            "type": "shell",
+            "command": "npm run install:frontend",
+            "group": "build",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "detail": "Install frontend dependencies only"
+        },
+        {
+            "label": "Test: All",
+            "type": "shell",
+            "command": "npm test",
+            "group": "test",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "detail": "Run tests for both backend and frontend"
+        },
+        {
+            "label": "Test: Backend Only",
+            "type": "shell",
+            "command": "npm run test:backend",
+            "group": "test",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "detail": "Run backend tests only"
+        },
+        {
+            "label": "Test: Frontend Only",
+            "type": "shell",
+            "command": "npm run test:frontend",
+            "group": "test",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "detail": "Run frontend tests only"
+        },
+        {
+            "label": "Build: Production",
+            "type": "shell",
+            "command": "npm run build",
+            "group": "build",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "detail": "Build both backend and frontend for production"
+        },
+        {
+            "label": "Lint: All Code",
+            "type": "shell",
+            "command": "npm run lint",
+            "group": "build",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "detail": "Lint both backend and frontend code"
+        },
+        {
+            "label": "Clean: All Dependencies",
+            "type": "shell",
+            "command": "npm run clean:all",
+            "group": "build",
+            "presentation": {
+                "panel": "new",
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+            "detail": "Clean all node_modules and reinstall"
+        }
+    ]
+}

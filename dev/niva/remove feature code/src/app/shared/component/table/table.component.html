@@ -1,0 +1,322 @@
+<div class="table-responsive animateDown">
+    <div class="mat-elevation-z8">
+        <div class="table-sticky">
+            <table class="table tableBox mb-0">
+                <thead>
+                <tr>
+                    <th class="position-relative pe-5 text-nowrap" *ngFor="let column of selectedColumns"
+                        [ngClass]="{ 'sortable': column.sortable }" class="sticky-header" style="{{column.style}}">
+                        <ng-container *ngIf="column.showHide">
+                            <span (click)="column.sortable ? onSort(column.field) : null" class="sortable-header">
+                                {{ column.header}}
+                                <span *ngIf="sortField === column.field">
+                                    {{ sortDirection === 'asc' ? '▲' : '▼' }}
+                                </span>
+                            </span>
+                                <span class="showOnHover" (click)="onSearchBoxOpen(column.field)" *ngIf="column.searchable">
+                                <img src="assets/images/search.svg" alt=" " width="14px">
+                            </span>
+                        </ng-container>
+                    </th>
+                </tr>
+                <tr class="searchTr">
+                    <td class="searchBoxTable" *ngFor="let column of selectedColumns" [hidden]="column.hidden">
+                        <input class="my-1 searchField f12" *ngIf="column.searchable && searchColumn === column.field"
+                               type="text" (input)="onSearch($event, column.field)"
+                               placeholder="Search {{ column.header }}"/>
+                    </td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngIf="filteredData.length === 0">
+                    <td [attr.colspan]="columns.length"
+                        class="text-center py-5">{{ 'COMMON.No_RECORD_FOUND' | translate }}
+                    </td>
+                </tr>
+
+                <ng-container *ngFor="let row of filteredData; let i = index">
+                    <tr class="cursorPointer tableTrBox"
+                        (click)="rowClicked(row, i)">
+                        <td class="text-nowrap" *ngFor="let column of columns" [hidden]="column.hidden"
+                            style="{{column.style}}">
+                            <ng-container [ngSwitch]="column.type" *ngIf="column.showHide">
+                                <ng-container *ngSwitchCase="'text'">
+                                    <ng-container *ngIf="column.tooltip; else noTooltip">
+                                    <span matTooltip="{{ row[column.field] }}"
+                                          matTooltipPosition="above" *ngSwitchCase="'text'">
+                                        {{ row[column.field].length > 15 ? (row[column.field] | slice:0:15) + '...' : row[column.field] }}</span>
+                                    </ng-container>
+                                    <ng-template #noTooltip>
+                                        <span *ngIf="column.currency;">
+                                            {{ row[column.field] != null ? '₹ ' + roundAmount(row[column.field]).toLocaleString('en-IN') : '₹ ' + 0 }}
+                                        </span>
+                                        <span *ngIf="!column.currency;">{{ (row[column.field]) != null ? (row[column.field]) : '-' }}</span>
+                                    </ng-template>
+                                </ng-container>
+
+                                <span *ngSwitchCase="'number'">{{ row[column.field] | date: "dd-MM-yyyy" }}</span>
+                                <span *ngSwitchCase="'blank'">-</span>
+                                <span *ngSwitchCase="'tatTime'">
+
+
+                                    <span *ngIf="row[column.tatDecision || ''] && row[column.tatDecision || ''].length > 0">
+                                        <span [ngClass]="'tat-' + row[column.tatDecision || ''].toLowerCase()">
+                                            {{ row[column.tatDecision || ''] }}<br>
+                                        </span>
+                                    </span>
+                                    <span>
+                                        {{ (row[column.field] === 0 ? 0 : (row[column.field || '-'] | timeFormat)) || '-' }}
+                                    </span>
+                                </span>
+                                <span *ngSwitchCase="'date'">{{
+                                        row[column.field] | date: row[column.pattern]
+                                            ? row[column.pattern] : "MMM dd, yyyy"
+                                    }}</span>
+                                <ng-container *ngSwitchCase="'anchor'">
+                               <span class="text-center accordion-toggle lightBgColor me-2"
+                                     *ngIf="column.accordionArrow"
+                                     [ngClass]="{ 'collapsed': !collapsedStates[i] }">
+                                    <button class="btn TablAccBtn" (click)="toggleCollapse(i)"></button>
+                                </span>
+                                    <ng-container *ngIf="column.tooltip; else noTooltip">
+                                        <a class="f12 cursorPointer" matTooltip="Copied to clipboard"
+                                           #tooltip="matTooltip"
+                                           matTooltipPosition="above" (click)="handleLinkClick($event, tooltip)"
+                                           [cdkCopyToClipboard]="row[column.field]">{{ row[column.field] || '-' }}</a>
+                                    </ng-container>
+                                    <ng-template #noTooltip>
+                                        <a class="f12 cursorPointer"
+                                           (click)="column.action?.(row)">{{ row[column.field] || '-' }}</a>
+                                    </ng-template>
+                                </ng-container>
+                                <ng-container *ngSwitchCase="'html'">
+                                    <ng-container *ngIf="column.input; else noInput">
+                                        <!-- Only enable the input for the selected row -->
+                                        <span *ngIf="!row['isEdit']">{{ row[column.field] | removeUnderscore }}</span>
+                                        <input *ngIf="row['isEdit']"
+                                               [(ngModel)]="row[column.field]" class="withFitContent"/>
+                                    </ng-container>
+                                    <ng-template #noInput>
+                                    <span [innerHTML]="getCustomHtml(column.htmlValue, row) | removeUnderscore "
+                                          [ngClass]="getCustomClass(column.field, row) | removeUnderscore"></span>
+                                    </ng-template>
+                                    <ng-container *ngIf="column.popUp;">
+                                        <!-- Only enable the input for the selected row -->
+                                        <div class="me-2 responseData">
+                                            {{ row[column.field] }}
+                                            <span class="float-end mt-2">
+                                        <a href="javascript:void(0);" (click)="showPopup()" class="me-1">
+                                            <img width="16px" src="../../../../assets/images/json_file.svg"
+                                                 alt="refresh"/>
+                                        </a>
+                                        <a class="copyeLinke mt-2" href="javascript:void(0);"
+                                           (click)="copyToClipboard(row[column.field])">
+                                            <img width="14px" src="../../../../assets/images/copy.svg" alt="refresh"/>
+                                            Click here to Copy
+                                        </a>
+                                    </span>
+                                        </div>
+
+                                        <!-- Modal -->
+                                        <div class="modal fade show overLayOpacity" tabindex="-1" role="dialog"
+                                             aria-labelledby="exampleModalLabel"
+                                             aria-hidden="true" *ngIf="responsePopUp">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header modalHeader py-2 px-1">
+                                                        <a type="button" class="popUpClose"
+                                                           (click)="closeSideMenuPopUp()">
+                                                            <img src="assets/images/close_popup.svg" width="16" alt="">
+                                                        </a>
+                                                    </div>
+                                                    <div class="modal-body pb-0">
+                                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                                        <span class="w-100 floatLeft f14 text-wrap pb-1 pt-2">
+                                                            <pre>{{ row[column.field] | json }}</pre>
+                                                        </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </ng-container>
+                                <button *ngSwitchCase="'button'" (click)="column.action?.(row)">{{ column.header }}
+                                </button>
+                            </ng-container>
+                        </td>
+                    </tr>
+
+
+                    <tr *ngIf="isSubtableOpen(i)">
+                        <td [attr.colspan]="columns.length + 1" class="subTableBg">
+                            <table class="table tableBox mb-0">
+                                <tbody>
+                                <tr *ngIf="filteredSubTableData.length === 0">
+                                    <td [attr.colspan]="columns.length"
+                                        class="text-center py-3">
+                                        <img src="assets/images/no_data.gif" width="250px" alt="">
+                                        <!--                                        {{ 'COMMON.No_RECORD_FOUND' | translate }}-->
+                                    </td>
+                                </tr>
+                                <ng-container *ngFor="let row of filteredSubTableData; let i = index">
+                                    <tr class="cursorPointer tableTrBox"
+                                        (click)="rowClicked(row, i)">
+                                        <td class="text-nowrap" *ngFor="let column of columns" [hidden]="column.hidden"
+                                            style="{{column.style}}">
+                                            <ng-container [ngSwitch]="column.type" *ngIf="column.showHide">
+                                                <ng-container *ngSwitchCase="'text'">
+                                                    <ng-container *ngIf="column.tooltip; else noTooltip">
+                                    <span matTooltip="{{ row[column.field] }}"
+                                          matTooltipPosition="above" *ngSwitchCase="'text'">
+                                        {{ row[column.field].length > 15 ? (row[column.field] | slice:0:15) + '...' : row[column.field] }}</span>
+                                                    </ng-container>
+                                                    <ng-template #noTooltip>
+                                                        <span *ngSwitchCase="'text'">{{ row[column.field] }}</span>
+                                                    </ng-template>
+                                                </ng-container>
+                                                <span *ngSwitchCase="'number'">{{ row[column.field] | date: "dd-MM-yyyy" }}</span>
+                                                <span *ngSwitchCase="'date'">{{ row[column.field] | date: "dd-MM-yyyy" }}</span>
+                                                <!--                                                <span *ngSwitchCase="'date'">{{ row[column.field] | date: row[column.pattern]-->
+                                                <!--                                                    ? row[column.pattern] : "dd-MM-yyyy" }}</span>-->
+                                                <ng-container *ngSwitchCase="'anchor'">
+                                                    <ng-container *ngIf="column.tooltip; else noTooltip">
+                                                        <a class="f12 cursorPointer" matTooltip="Copied to clipboard"
+                                                           #tooltip="matTooltip"
+                                                           matTooltipPosition="above"
+                                                           (click)="handleLinkClick($event, tooltip)"
+                                                           [cdkCopyToClipboard]="row[column.field]">{{ row[column.field] }}</a>
+                                                    </ng-container>
+                                                    <ng-template #noTooltip>
+                                                        <a class="f12 cursorPointer"
+                                                           (click)="column.action?.(row)">{{ row[column.field] }}</a>
+                                                    </ng-template>
+                                                </ng-container>
+                                                <ng-container *ngSwitchCase="'html'">
+                                                    <ng-container *ngIf="column.input; else noInput">
+                                                        <!-- Only enable the input for the selected row -->
+                                                        <span *ngIf="!row['isEdit']">{{ row[column.field] }}</span>
+                                                        <input *ngIf="row['isEdit']"
+                                                               [(ngModel)]="row[column.field]" class="withFitContent"/>
+                                                    </ng-container>
+                                                    <ng-template #noInput>
+                                    <span [innerHTML]="getCustomHtml(column.htmlValue, row)"
+                                          [ngClass]="getCustomClass(column.field, row)"></span>
+                                                    </ng-template>
+                                                    <ng-container *ngIf="column.popUp;">
+                                                        <!-- Only enable the input for the selected row -->
+                                                        <div class="me-2 responseData">
+                                                            {{ row[column.field] }}
+                                                            <span class="float-end mt-2">
+                                        <a href="javascript:void(0);" (click)="showPopup()" class="me-1">
+                                            <img width="16px" src="../../../../assets/images/json_file.svg"
+                                                 alt="refresh"/>
+                                        </a>
+                                        <a class="copyeLinke mt-2" href="javascript:void(0);"
+                                           (click)="copyToClipboard(row[column.field])">
+                                            <img width="14px" src="../../../../assets/images/copy.svg" alt="refresh"/>
+                                            Click here to Copy
+                                        </a>
+                                    </span>
+                                                        </div>
+
+                                                        <!-- Modal -->
+                                                        <div class="modal fade show overLayOpacity" tabindex="-1"
+                                                             role="dialog"
+                                                             aria-labelledby="exampleModalLabel"
+                                                             aria-hidden="true" *ngIf="responsePopUp">
+                                                            <div class="modal-dialog" role="document">
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header modalHeader py-2 px-1">
+                                                                        <a type="button" class="popUpClose"
+                                                                           (click)="closeSideMenuPopUp()">
+                                                                            <img src="assets/images/close_popup.svg"
+                                                                                 width="16" alt="">
+                                                                        </a>
+                                                                    </div>
+                                                                    <div class="modal-body pb-0">
+                                                                        <div class="col-sm-12 col-md-12 col-lg-12">
+                                                        <span class="w-100 floatLeft f14 text-wrap pb-1 pt-2">
+                                                            <pre>{{ row[column.field] | json }}</pre>
+                                                        </span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </ng-container>
+                                                </ng-container>
+                                                <button *ngSwitchCase="'button'"
+                                                        (click)="column.action?.(row)">{{ column.header }}
+                                                </button>
+                                            </ng-container>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                                <tr class="footerBg">
+                                    <td *ngFor="let column of columns" [hidden]="column.hidden || !column.footer">
+                                        <ng-container *ngIf="column.footer && column.showHide">
+                                            <strong> {{ roundAmount(footerData[column.field]) }}</strong>
+                                        </ng-container>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+
+                </ng-container>
+                <tr class="footerBg">
+                    <td *ngFor="let column of columns" [hidden]="column.hidden || !column.footer">
+                        <ng-container *ngIf="column.footer && column.showHide">
+                            <strong>
+                                <!-- Check if the value is a number, then format it as currency -->
+                                <ng-container *ngIf="isAmount(footerData[column.field]); else normalText">
+                                    {{
+                                        roundAmount(footerData[column.field]).toLocaleString('en-IN', {
+                                            style: 'currency',
+                                            currency: 'INR'
+                                        })
+                                    }}
+                                </ng-container>
+                                <ng-template #normalText>
+                                    {{ footerData[column.field] }}
+                                </ng-template>
+                            </strong>
+                        </ng-container>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <div class="row gx-0 justify-content-md-end mb-2 mt-3" *ngIf="tablePagingShowHide">
+            <div class="col-lg-auto">
+                <div class="page-size-controls Ad_fildBox">
+                    <label class="me-2" for="pageSize">{{ 'COMMON.PAGE_SIZE' | translate }}</label>
+                    <select id="pageSize" [(ngModel)]="selectedPageSize"
+                            (change)="onPageSizeChange(selectedPageSize)">
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="30">30</option>
+                        <option value="40">40</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-auto">
+                <div class="pagination-controls">
+                    <button class="pagingNext_btn me-2 f12" (click)="onPageChange(currentPage - 1)"
+                            [disabled]="currentPage === 1"> {{ 'COMMON.PREV' | translate }}
+                    </button>
+                    <button class="pagingNext_btn f12" (click)="onPageChange(currentPage + 1)"
+                            [disabled]="currentPage >= (totalRecords / pageSize)"> {{ 'COMMON.NEXT' | translate }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

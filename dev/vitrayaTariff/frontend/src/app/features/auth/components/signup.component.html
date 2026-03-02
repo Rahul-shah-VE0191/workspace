@@ -1,0 +1,284 @@
+<!-- Signup Component Template -->
+<div class="auth-container">
+  <div class="auth-background">
+    <!-- Animated background elements -->
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+      <div class="shape shape-6"></div>
+    </div>
+  </div>
+
+  <div class="auth-wrapper">
+    <!-- Header Section -->
+    <div class="auth-header">
+      <div class="logo-section">
+        <div class="logo-circle">
+          <span class="logo-icon">💰</span>
+        </div>
+        <h1 class="app-title">Join Vitraya</h1>
+        <p class="app-subtitle">Create your tariff management account</p>
+      </div>
+    </div>
+
+    <!-- Signup Card -->
+    <div class="auth-card glass-card">
+      <div class="card-header">
+        <h2 class="card-title">Create Account</h2>
+        <p class="card-subtitle">Fill in your details to get started</p>
+      </div>
+
+      <!-- Success Message -->
+      <div class="success-message" *ngIf="successMessage" role="alert">
+        <div class="success-icon">✅</div>
+        <span>{{ successMessage }}</span>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message" *ngIf="errorMessage" role="alert">
+        <div class="error-icon">⚠️</div>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <!-- Signup Form -->
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="auth-form">
+        
+        <!-- Name Field -->
+        <div class="form-group">
+          <label for="name" class="form-label">
+            <span class="label-icon">👤</span>
+            Full Name
+          </label>
+          <div class="input-wrapper">
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('name')"
+              placeholder="Enter your full name"
+              autocomplete="name"
+            >
+            <div class="input-border"></div>
+          </div>
+          <div class="field-error" *ngIf="isFieldInvalid('name')">
+            {{ getFieldError('name') }}
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <span class="label-icon">📧</span>
+            Email Address
+          </label>
+          <div class="input-wrapper">
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('email')"
+              placeholder="Enter your email address"
+              autocomplete="email"
+            >
+            <div class="input-border"></div>
+          </div>
+          <div class="field-error" *ngIf="isFieldInvalid('email')">
+            {{ getFieldError('email') }}
+          </div>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="form-group">
+          <label for="role" class="form-label">
+            <span class="label-icon">🎯</span>
+            Role
+          </label>
+          <div class="input-wrapper">
+            <select
+              id="role"
+              formControlName="role"
+              class="form-select"
+              [class.input-error]="isFieldInvalid('role')"
+            >
+              <option value="user">User</option>
+              <option value="manager">Manager</option>
+              <option value="admin">Administrator</option>
+            </select>
+            <div class="input-border"></div>
+          </div>
+          <div class="field-error" *ngIf="isFieldInvalid('role')">
+            {{ getFieldError('role') }}
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <span class="label-icon">🔒</span>
+            Password
+          </label>
+          <div class="input-wrapper">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('password')"
+              placeholder="Create a strong password"
+              autocomplete="new-password"
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              <span class="toggle-icon">{{ showPassword ? '👁️' : '👁️‍🗨️' }}</span>
+            </button>
+            <div class="input-border"></div>
+          </div>
+          
+          <!-- Password Strength Indicator -->
+          <div class="password-strength" *ngIf="password?.value">
+            <div class="strength-bar">
+              <div 
+                class="strength-fill" 
+                [style.width]="getPasswordStrength().width"
+                [style.background-color]="getPasswordStrength().color">
+              </div>
+            </div>
+            <span class="strength-text" [style.color]="getPasswordStrength().color">
+              {{ getPasswordStrength().strength }}
+            </span>
+          </div>
+          
+          <div class="field-error" *ngIf="isFieldInvalid('password')">
+            {{ getFieldError('password') }}
+          </div>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">
+            <span class="label-icon">🔐</span>
+            Confirm Password
+          </label>
+          <div class="input-wrapper">
+            <input
+              id="confirmPassword"
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              formControlName="confirmPassword"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('confirmPassword')"
+              placeholder="Confirm your password"
+              autocomplete="new-password"
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="toggleConfirmPasswordVisibility()"
+              [attr.aria-label]="showConfirmPassword ? 'Hide password' : 'Show password'"
+            >
+              <span class="toggle-icon">{{ showConfirmPassword ? '👁️' : '👁️‍🗨️' }}</span>
+            </button>
+            <div class="input-border"></div>
+          </div>
+          <div class="field-error" *ngIf="isFieldInvalid('confirmPassword')">
+            {{ getFieldError('confirmPassword') }}
+          </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="form-group">
+          <label class="checkbox-wrapper">
+            <input
+              type="checkbox"
+              formControlName="agreeToTerms"
+              class="checkbox-input"
+            >
+            <span class="checkbox-custom" [class.checkbox-error]="isFieldInvalid('agreeToTerms')"></span>
+            <span class="checkbox-label">
+              I agree to the 
+              <a href="/terms" target="_blank" class="terms-link">Terms of Service</a> 
+              and 
+              <a href="/privacy" target="_blank" class="terms-link">Privacy Policy</a>
+            </span>
+          </label>
+          <div class="field-error" *ngIf="agreeToTerms?.touched && agreeToTerms?.errors?.['required']">
+            You must agree to the terms and conditions
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="signupForm.invalid || isLoading"
+          [class.loading]="isLoading"
+        >
+          <span class="btn-content" *ngIf="!isLoading">
+            <span class="btn-icon">🎉</span>
+            Create Account
+          </span>
+          
+          <span class="loading-content" *ngIf="isLoading">
+            <div class="loading-spinner"></div>
+            <span>Creating Account...</span>
+          </span>
+        </button>
+
+      </form>
+
+      <!-- Footer Links -->
+      <div class="card-footer">
+        <div class="footer-divider">
+          <span class="divider-text">Already have an account?</span>
+        </div>
+        
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="navigateToLogin()"
+        >
+          <span class="btn-icon">🔑</span>
+          Sign In Instead
+        </button>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="auth-footer">
+      <div class="security-info">
+        <div class="security-item">
+          <span class="security-icon">🔒</span>
+          <span class="security-text">Your data is encrypted and secure</span>
+        </div>
+        <div class="security-item">
+          <span class="security-icon">🛡️</span>
+          <span class="security-text">Industry-standard security practices</span>
+        </div>
+        <div class="security-item">
+          <span class="security-icon">🤝</span>
+          <span class="security-text">GDPR compliant data handling</span>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        <span class="separator">•</span>
+        <a href="/terms" class="footer-link">Terms of Service</a>
+        <span class="separator">•</span>
+        <a href="/support" class="footer-link">Support</a>
+      </div>
+      
+      <p class="copyright">
+        © {{ APP_CONSTANT.currentYear}} Vitraya Solutions. All rights reserved.
+      </p>
+    </div>
+  </div>
+</div>

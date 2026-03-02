@@ -1,0 +1,27 @@
+
+
+<div class="date-input-wrapper" (click)="openPicker()">
+  <input
+    class="cell-input"
+    type="text"
+    [placeholder]="placeholder"
+    [value]="displayValue"
+    readonly
+     [attr.tabindex]="tabindex"
+    [disabled]="isDisabled"
+    (blur)="blurEventcall()"
+  />
+  <!-- <span class="calendar-icon" (click)="openPicker($event)">
+    <i class="fa fa-calendar"></i>
+  </span> -->
+
+  <!-- Hidden native date picker -->
+  <input
+    #hiddenInput
+    type="date"
+    class="hidden-date-input"
+    [value]="innerValue"
+    (change)="onHiddenDateChange($event)"
+    style="visibility: hidden; position: absolute;"
+  />
+</div>

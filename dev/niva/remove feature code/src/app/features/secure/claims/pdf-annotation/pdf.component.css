@@ -1,0 +1,27 @@
+.pdf-container {
+    display: block;
+    text-align: center;
+    padding: 1rem
+}
+
+.loader-gif {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px;
+}
+
+.doc-loader {
+    display: none;
+    visibility: hidden;
+}
+
+.align-center {
+    display: grid;
+    place-items: center;
+}
+
+.hidden {
+    display: none !important;
+    visibility: hidden !important;
+}

@@ -1,0 +1,32 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+th {
+  background-color: #f8f9fa;
+ 
+}
+
+tbody tr:nth-child(even):not(.section-header) {
+  background-color: #f9f9f9;
+}
+
+.section-header {
+  background-color: #e9ecef;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.table-scroll {
+  max-height: 500px;
+  overflow-y: auto;
+}

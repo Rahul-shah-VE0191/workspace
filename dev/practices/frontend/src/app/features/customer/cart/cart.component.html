@@ -1,0 +1,58 @@
+<div class="page-container fade-in">
+    <h1>Your Cart</h1>
+
+    <div *ngIf="cart().items.length === 0" class="empty-cart">
+        <div class="empty-icon">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p>Good food is always cooking! Go ahead, order some yummy items from the menu.</p>
+        <a routerLink="/" class="btn btn-primary">Browse Restaurants</a>
+    </div>
+
+    <div *ngIf="cart().items.length > 0" class="cart-grid">
+        <div class="cart-items">
+            <div *ngFor="let item of cart().items; let i = index" class="cart-item">
+                <div class="item-info">
+                    <span class="veg-icon">{{ item.menuItem.isVeg ? '🟢' : '🔴' }}</span>
+                    <div>
+                        <h3>{{ item.menuItem.name }}</h3>
+                        <p class="price">₹{{ item.price }}</p>
+                    </div>
+                </div>
+
+                <div class="item-actions">
+                    <div class="qty-control">
+                        <button (click)="updateQuantity(i, -1)">-</button>
+                        <span>{{ item.quantity }}</span>
+                        <button (click)="updateQuantity(i, 1)">+</button>
+                    </div>
+                    <div class="item-total">₹{{ item.totalPrice }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <h3>Bill Details</h3>
+            <div class="summary-row">
+                <span>Item Total</span>
+                <span>₹{{ cart().subtotal }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery Fee</span>
+                <span>₹{{ cart().deliveryFee }}</span>
+            </div>
+            <div class="summary-row">
+                <span>Govt Taxes (5%)</span>
+                <span>₹{{ cart().tax }}</span>
+            </div>
+            <div class="divider"></div>
+            <div class="summary-row total">
+                <span>To Pay</span>
+                <span>₹{{ cart().total }}</span>
+            </div>
+
+            <a routerLink="/checkout" class="btn btn-primary btn-block btn-lg">
+                Proceed to Checkout
+            </a>
+        </div>
+    </div>
+</div>

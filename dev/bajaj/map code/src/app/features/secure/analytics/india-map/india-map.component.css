@@ -1,0 +1,278 @@
+.india-map-container {
+    width: 100%;
+    height: 900px;
+    max-height: 950px;
+    display: flex;
+    flex-direction: column;
+    background: #f5f5f5;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    z-index: 1001;
+}
+
+.map-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.map-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-control {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-control:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-control .material-icons {
+    font-size: 22px;
+}
+
+.map-wrapper {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: calc(100vh - 72px);
+    background: white;
+    overflow: hidden;
+}
+
+.leaflet-map {
+    width: 100%;
+    height: 100%;
+}
+
+.map-legend {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    min-width: 180px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.legend-header {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #667eea;
+}
+
+.legend-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.legend-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.legend-color {
+    width: 28px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.legend-label {
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+}
+
+::ng-deep .map-tooltip {
+    background: rgba(0, 0, 0, 0.9) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    color: white !important;
+}
+
+::ng-deep .map-tooltip .leaflet-tooltip-left::before {
+    border-left-color: rgba(0, 0, 0, 0.9) !important;
+}
+
+::ng-deep .map-tooltip .leaflet-tooltip-right::before {
+    border-right-color: rgba(0, 0, 0, 0.9) !important;
+}
+
+.hover-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 10px 14px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+    min-width: 200px;
+    animation: slideInRight 0.3s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hover-state-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.hover-population {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 500;
+    margin: 0;
+}
+
+::ng-deep .leaflet-control-zoom {
+    display: none;
+}
+
+::ng-deep .leaflet-popup-content-wrapper {
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+::ng-deep .leaflet-popup-tip {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+::ng-deep .leaflet-container {
+    background: #e8f4f8;
+}
+
+@media (max-width: 768px) {
+    .map-header {
+        padding: 12px 16px;
+    }
+
+    .map-title {
+        font-size: 16px;
+    }
+
+    .btn-control {
+        width: 36px;
+        height: 36px;
+    }
+
+    .btn-control .material-icons {
+        font-size: 20px;
+    }
+
+    .map-legend {
+        bottom: 15px;
+        left: 15px;
+        padding: 12px;
+        min-width: 150px;
+    }
+
+    .legend-title {
+        font-size: 13px;
+    }
+
+    .legend-items {
+        gap: 8px;
+    }
+
+    .legend-color {
+        width: 24px;
+        height: 18px;
+    }
+
+    .legend-label {
+        font-size: 12px;
+    }
+
+    .hover-info {
+        top: 15px;
+        right: 15px;
+        padding: 16px 20px;
+        min-width: 220px;
+    }
+
+    .hover-state-name {
+        font-size: 20px;
+    }
+
+    .hover-population {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .map-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 12px;
+    }
+
+    .map-controls {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .hover-info {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+    }
+}

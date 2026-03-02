@@ -1,0 +1,42 @@
+<div class="custom-select" [class.disabled]="disabled">
+
+  <!-- Selected -->
+  <div class="select-box" (click)="toggleDropdown()">
+    <span class="selected-value">{{ selectedLabel }}</span>
+
+    <div class="actions">
+      @if(clearable && value) {
+      <span class="clear-btn" (click)="clearSelection(); $event.stopPropagation()">×</span>
+      }
+      <span class="arrow" [class.open]="dropdownOpen">▾</span>
+    </div>
+  </div>
+
+  <!-- Dropdown -->
+  @if(dropdownOpen) {
+  <div class="dropdown">
+
+    @if(searchable) {
+    <input type="text" class="search-input" [(ngModel)]="searchTerm"
+      [attr.tabindex]="tabindex" placeholder="Search..."
+      (click)="$event.stopPropagation()" />
+    }
+
+    <div class="options">
+
+      @for(item of filteredItems(); track item) {
+      <div class="option"
+        [class.selected]="getValue(item) === value"
+        (click)="selectItem(item)">
+        {{ getLabel(item) }}
+      </div>
+      }
+
+      @if(filteredItems().length === 0) {
+      <div class="no-data">No results found</div>
+      }
+
+    </div>
+  </div>
+  }
+</div>

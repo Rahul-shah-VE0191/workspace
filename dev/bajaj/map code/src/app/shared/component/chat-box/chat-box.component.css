@@ -1,0 +1,17 @@
+.open-button {color: white; border: none; cursor: pointer; position: fixed; bottom:10px; right: 28px;}
+/* The popup chat - hidden by default */
+.chat-popup { position: fixed; bottom:75px; right: 15px; z-index: 999; max-width:290px;}
+.chatOverLay { background: rgba(246, 246, 246, 0.8); float: left; width: 100%; padding:15px 35px 15px 15px; border-radius:10px; }
+.pointerCursor { cursor: pointer;}
+
+.chat_videoBtn { position: relative; width:auto; border: 2px solid #fff; box-shadow: 0 0.1rem 0.2rem rgba(0, 0, 0, 0.20) !important;
+    border-radius:6px; float: right; padding:4px 40px 4px 7px; background: #fff; min-height: 49px;
+    display: grid;
+}
+.chat_videoBtn img { position: absolute; top:-6px; right:-25px; transition: transform 0.5s; }
+.chat_videoBtn:hover img {transform: rotate(30deg);}
+.red {background:#FFEDFA;}
+.green {background:#D0FAE7;}
+.blue {background:#EEF2F6;}
+.org {background:#FFF3E8;}
+.chat_videoBtn a { text-decoration:none; color: #000; display: contents;}

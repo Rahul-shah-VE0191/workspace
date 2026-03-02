@@ -1,0 +1,168 @@
+<!-- Login Component Template -->
+<div class="auth-container">
+  <div class="auth-background">
+    <!-- Animated background elements -->
+    <div class="floating-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+    </div>
+  </div>
+
+  <div class="auth-wrapper">
+    <!-- Header Section -->
+    <div class="auth-header">
+      <div class="logo-section">
+        <div class="logo-circle">
+          <span class="logo-icon">💰</span>
+        </div>
+        <h1 class="app-title">Vitraya Tariff</h1>
+        <p class="app-subtitle">Advanced Tariff Management System</p>
+      </div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="auth-card glass-card">
+      <div class="card-header">
+        <h2 class="card-title">Welcome Back</h2>
+        <p class="card-subtitle">Sign in to your account to continue</p>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message" *ngIf="errorMessage" role="alert">
+        <div class="error-icon">⚠️</div>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <!-- Login Form -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+        
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email" class="form-label">
+            <span class="label-icon">📧</span>
+            Email Address
+          </label>
+          <div class="input-wrapper">
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('email')"
+              placeholder="Enter your email address"
+              autocomplete="email"
+            >
+            <div class="input-border"></div>
+          </div>
+          <div class="field-error" *ngIf="isFieldInvalid('email')">
+            {{ getFieldError('email') }}
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <span class="label-icon">🔒</span>
+            Password
+          </label>
+          <div class="input-wrapper">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              class="form-input"
+              [class.input-error]="isFieldInvalid('password')"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              <span class="toggle-icon">{{ showPassword ? '👁️' : '👁️‍🗨️' }}</span>
+            </button>
+            <div class="input-border"></div>
+          </div>
+          <div class="field-error" *ngIf="isFieldInvalid('password')">
+            {{ getFieldError('password') }}
+          </div>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="form-options">
+          <label class="checkbox-wrapper">
+            <input
+              type="checkbox"
+              formControlName="rememberMe"
+              class="checkbox-input"
+            >
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">Remember me</span>
+          </label>
+          
+          <button
+            type="button"
+            class="forgot-link"
+            (click)="navigateToForgotPassword()"
+          >
+            Forgot password?
+          </button>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="loginForm.invalid || isLoading"
+          [class.loading]="isLoading"
+        >
+          <span class="btn-content" *ngIf="!isLoading">
+            <span class="btn-icon">🚀</span>
+            Sign In
+          </span>
+          
+          <span class="loading-content" *ngIf="isLoading">
+            <div class="loading-spinner"></div>
+            <span>Signing In...</span>
+          </span>
+        </button>
+
+      </form>
+
+      <!-- Footer Links -->
+      <div class="card-footer">
+        <div class="footer-divider">
+          <span class="divider-text">Don't have an account?</span>
+        </div>
+        
+        <button
+          type="button"
+          class="secondary-btn"
+          (click)="navigateToSignup()"
+        >
+          <span class="btn-icon">👤</span>
+          Create Account
+        </button>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="auth-footer">
+      <div class="footer-links">
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        <span class="separator">•</span>
+        <a href="/terms" class="footer-link">Terms of Service</a>
+        <span class="separator">•</span>
+        <a href="/support" class="footer-link">Support</a>
+      </div>
+      <p class="copyright">
+        © {{APP_CONSTANT.currentYear }} Vitraya Solutions. All rights reserved.
+      </p>
+    </div>
+  </div>
+</div>

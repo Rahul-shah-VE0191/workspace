@@ -1,0 +1,52 @@
+<div class="table-responsive table-scroll">
+  <table class="table table-bordered table-striped mt-4">
+    <thead class="table-light sticky-top">
+      <tr>
+        <th>Description</th>
+        <th>Value</th>
+        <th>Data Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let item of tableData">
+        <!-- Section header row -->
+        <tr *ngIf="item.isSection">
+          <td colspan="3" class="section-header fw-bold bg-light">
+            {{ item.description }}
+          </td>
+        </tr>
+        <!-- Normal data row -->
+        <tr *ngIf="!item.isSection">
+          <td>{{ item.description }}</td>
+          <td>
+            <ng-container *ngTemplateOutlet="item.value === 'history' ? historyTemplate : defaultTemplate; 
+                           context: { item: item }">
+            </ng-container>
+          </td>
+          <td>{{ item.dataSource }}</td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+</div>
+<ng-template #historyTemplate>
+  <Button (click)="historyToggle = !historyToggle" class="btn btn-sm btn-outline-primary mb-2"
+    [attr.aria-expanded]="historyToggle" aria-controls="historyContent">
+    View History
+  </Button>
+  @if(historyToggle){
+  <app-json-search [JsonData]="history" [title]="'History'"></app-json-search>
+  }
+
+</ng-template>
+<ng-template #defaultTemplate let-item="item">
+  <ng-container *ngIf="isNumber(item.value); else normalText">
+    <div style="white-space: pre-line;">
+      {{ item.value | amountToWords }}
+    </div>
+  </ng-container>
+
+  <ng-template #normalText>
+    {{ formatZeroValue(item.value) }}
+  </ng-template>
+</ng-template>

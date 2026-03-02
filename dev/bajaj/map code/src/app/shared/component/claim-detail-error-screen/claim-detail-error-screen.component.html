@@ -1,0 +1,19 @@
+<div class="d-flex align-items-center justify-content-center vh-100  error-container" >
+  <div class="card shadow-lg text-center p-4 w-50">
+   
+      <div  class="loader-gif" >
+        <img src="assets/images/5NdTN4AAtP.gif" alt="Loading animation" class="gif-image" width="200" height="200" />
+    </div>
+    <h4 class="fw-semibold text-dark mb-2 fa-3x">Claim Under Process</h4>
+    <p class="text-muted mb-4 fa-2x" [innerHTML]="errorMessage">
+   
+    </p>
+    @if(isBtnShow){
+  <div class="d-flex justify-content-center" routerLink="/secure/claim">
+      <button class="btn btn-primary px-4 w-25 text-center">Go Back</button>
+    </div>
+    }
+  
+
+  </div>
+</div>

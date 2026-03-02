@@ -1,0 +1,54 @@
+<div class="container-fluid footerSpace">
+<app-advanced-search (searchClaimData)="onClaimListSearchData($event)"
+(sendSearchData)="onClaimListAllSearchData($event)"
+    (dateRangeChange)="onClaimListDateRangeChange($event)"></app-advanced-search>
+    <div class="row ColP_less ps-2 pe-2">
+        <div class="col col-sm-12 col-md-12 col-lg-12 mb-2">            
+            <div class="whiteBox shadow w-100 py-2 px-3 position-relative">                
+                <div class="row justify-content-between mt-1 mb-2">
+                    <div class="col-sm-12 col-md-auto align-content-center">                        
+                        <div class="title text-black"> {{ 'CLAIM.HEADING_TITLE' | translate }}</div>
+                    </div>
+                    
+                    <div class="col-sm-12 col-md-auto Advanced_Search tableListSelect" style="display: flex">                        
+                        <mat-form-field>
+                            <mat-select [(ngModel)]="selectedColumns" (selectionChange)="onColumnSelect()" multiple>
+                                <mat-select-trigger>
+                                    {{ selectedColumns[0].header || '' }}
+                                    <span *ngIf="selectedColumns.length > 1">
+                                        (+{{ selectedColumns.length - 1 }} {{ selectedColumns.length === 2 ? 'other' : 'others' }}
+                                        )
+                                    </span>
+                                </mat-select-trigger>
+                                <mat-option *ngFor="let column of claimListHeader" [value]="column">
+                                    {{ column.header }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <app-table
+                        [columns]="claimListHeader"
+                        [data]="(claimListDataForSearch || []).length > 0 ? claimListDataForSearch : claimListData"
+                        [totalRecords]="totalRecords"
+                        [pageSize]="pageSize"
+                        [currentPage]="pageNo"
+                        [isAllowRightClickCopy]="true"
+                         (onOpenInNewTab)="onOpenInNewTab($event)"
+                        (onRowClick)="viewClaimDetails($event.claimDetail, $event.index)"
+                        (onActionClick)="onActionClick($event.row, $event.action)"
+                        (onFetchData)="onTableFetchData($event)"
+                        (pageChange)="onClaimListPageChange($event)">
+                </app-table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@if(isShowWarn) {
+<app-modal-popup [show]="isShowWarn" (close)="closeModalBox()">
+    <app-modal-warn [heading]="alertHeading" [title]="alertTitle" (onConfirm)="onAlertConfirm()">
+    </app-modal-warn>
+</app-modal-popup>
+}

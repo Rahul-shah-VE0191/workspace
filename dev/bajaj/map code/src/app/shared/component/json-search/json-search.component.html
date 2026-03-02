@@ -1,0 +1,44 @@
+<div style="padding: 20px; font-family: Arial, sans-serif; width: 100%;">
+  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px">    
+    <!-- Copy JSON button -->
+   @if(highlightedJson?.changingThisBreaksApplicationSecurity !== 'null'){
+     <input id="search" type="text" [(ngModel)]="searchText" (ngModelChange)="onSearchChange()"
+      (keydown)="onKeyDown($event)" placeholder="Type to search... (Enter/F3 to navigate)"
+      style="padding: 8px 12px; width: 300px; border: 1px solid #ccc; border-radius: 4px;" />
+ <div style="position: relative;">
+      <button (click)="copyJson()"
+        style="padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; background: white; cursor: pointer;"
+        title="Copy JSON">
+        📋
+      </button>
+      <!-- Copy success popup -->
+      <span *ngIf="copied" class="copy-popup">
+        Copied!
+      </span>
+    </div>
+   }
+   
+
+    <!-- Navigation buttons -->
+    <div *ngIf="searchText && searchText.trim() !== ''" style="display: flex; gap: 5px; align-items: center;">
+      <button (click)="previousMatch()" [disabled]="totalMatches === 0"
+        style="padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; background: white; cursor: pointer;"
+        title="Previous match (Shift+Enter)">
+        ⬆️
+      </button>
+
+      <span style="font-size: 12px; color: #666; min-width: 80px; text-align: center;">
+        {{ getSearchInfo() }}
+      </span>
+
+      <button (click)="nextMatch()" [disabled]="totalMatches === 0"
+        style="padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; background: white; cursor: pointer;"
+        title="Next match (Enter)">
+        ⬇️
+      </button>
+    </div>
+  </div>
+  <pre #jsonContainer class="json-container" [innerHTML]="highlightedJson?.changingThisBreaksApplicationSecurity == 'null' ? 'Details not available' :highlightedJson"
+    style="max-height: 500px; overflow-y: auto; border: 1px solid #ddd; padding: 15px; border-radius: 4px; background-color: #f8f9fa;">
+  </pre>
+</div>

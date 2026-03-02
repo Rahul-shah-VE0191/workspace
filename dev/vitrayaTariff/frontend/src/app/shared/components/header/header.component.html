@@ -1,0 +1,165 @@
+<!-- Header Component Template -->
+<header class="header">
+  <div class="header-container">
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <button 
+        class="mobile-menu-btn" 
+        (click)="toggleMobileMenu()"
+        aria-label="Toggle mobile menu">
+        <span class="hamburger-icon">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+      
+      <div class="logo">
+        <img src="assets/images/logo_icon.svg" alt="Vitraya" class="logo-image">
+        <span class="logo-text">Vitraya Tariff</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav" [class.nav-open]="isMobileMenuOpen">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()">
+            <span class="nav-icon">📊</span>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/tariffs" routerLinkActive="active" (click)="closeMenu()">
+            <span class="nav-icon">💰</span>
+            Tariffs
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/calculations" routerLinkActive="active" (click)="closeMenu()">
+            <span class="nav-icon">🧮</span>
+            Calculations
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/reports" routerLinkActive="active" (click)="closeMenu()">
+            <span class="nav-icon">📈</span>
+            Reports
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/upload" routerLinkActive="active" (click)="closeMenu()">
+            <span class="nav-icon">📤</span>
+            Upload
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/documents" routerLinkActive="active" (click)="closeMenu()">
+            <span class="nav-icon">📄</span>
+            Documents
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/pdf-viewer" routerLinkActive="active" (click)="closeMenu()">
+            <span class="nav-icon">📄</span>
+            PDF Viewer
+          </a>
+        </li>
+         <li class="nav-item">
+          <a routerLink="/claim-list" routerLinkActive="active" (click)="closeMenu()">
+            <span class="nav-icon">📄</span>
+            Claim List
+          </a>
+        </li>
+           <li class="nav-item">
+          <a routerLink="/pdf-upload-orient" routerLinkActive="active" (click)="closeMenu()">
+            <span class="nav-icon">📄</span>
+            PDF Upload Orient
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- User Actions Section -->
+    <div class="user-actions">
+      <!-- Notifications -->
+      <div class="notification-wrapper">
+        <button 
+          class="notification-btn" 
+          (click)="openNotifications()"
+          aria-label="Notifications">
+          <span class="notification-icon">🔔</span>
+          <span 
+            class="notification-badge" 
+            *ngIf="notificationCount > 0">
+            {{notificationCount}}
+          </span>
+        </button>
+      </div>
+
+      <!-- User Menu -->
+      <div class="user-menu" *ngIf="currentUser">
+        <button 
+          class="user-btn" 
+          (click)="toggleMenu()"
+          aria-label="User menu">
+          <img 
+            [src]="currentUser.avatar" 
+            [alt]="currentUser.name"
+            class="user-avatar"
+            onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiM2QjQ2QzEiLz4KPHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxOCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4PSI3IiB5PSI3Ij4KPHBhdGggZD0iTTkgOUE0IDQgMCAxIDAgOSAxQTQgNCAwIDAgMCA5IDlaTTkgMTFDNi4zNCAxMSA0IDEzLjM0IDQgMTZWMTdIMTRWMTZDMTQgMTMuMzQgMTEuNjYgMTEgOSAxMVoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo8L3N2Zz4K'">
+          <span class="user-name">{{currentUser.name}}</span>
+          <span class="dropdown-arrow">▼</span>
+        </button>
+
+        <!-- Dropdown Menu -->
+        <div class="dropdown-menu" [class.menu-open]="isMenuOpen">
+          <div class="user-info">
+            <div class="user-details">
+              <div class="user-name-large">{{currentUser.name}}</div>
+              <div class="user-email">{{currentUser.email}}</div>
+              <div class="user-role">{{currentUser.role}}</div>
+            </div>
+          </div>
+          
+          <div class="menu-divider"></div>
+          
+          <ul class="dropdown-list">
+            <li>
+              <button (click)="openProfile()" class="dropdown-item">
+                <span class="item-icon">👤</span>
+                View Profile
+              </button>
+            </li>
+            <li>
+              <button (click)="openSettings()" class="dropdown-item">
+                <span class="item-icon">⚙️</span>
+                Settings
+              </button>
+            </li>
+            <li>
+              <button (click)="logout()" class="dropdown-item logout">
+                <span class="item-icon">🚪</span>
+                Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Login Button (when not authenticated) -->
+      <div class="auth-actions" *ngIf="!currentUser">
+        <button class="login-btn" (click)="navigateTo('/login')">
+          Login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div 
+    class="mobile-overlay" 
+    [class.overlay-open]="isMobileMenuOpen"
+    (click)="closeMenu()">
+  </div>
+</header>

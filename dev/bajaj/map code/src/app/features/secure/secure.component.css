@@ -1,0 +1,18 @@
+.sidearrowbtn-arrow{    
+    cursor: pointer;
+    line-height: 26px;
+    text-decoration: none;
+    box-shadow: -6px 0px 8px #a8a9b6;
+    position: absolute;
+    width: 22px;
+    height: 26px;
+    padding: 0 0 0 8px;
+    left: 89px;
+    top: 55px;
+    background: #fff;
+    border-radius: 0px 5px 5px 0px;
+}
+
+.sidearrowbtn-arrow-show{     
+    left:1px;    
+}

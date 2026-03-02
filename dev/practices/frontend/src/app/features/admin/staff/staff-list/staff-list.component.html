@@ -1,0 +1,62 @@
+<div class="page-container fade-in">
+    <div class="page-header">
+        <div>
+            <h1>Staff & Users</h1>
+            <p class="subtitle">Manage system users and access roles</p>
+        </div>
+        <a routerLink="/admin/staff/new" class="btn btn-primary">➕ Add User</a>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="!loading" class="card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Contact</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of users">
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar">{{ user.name.charAt(0) }}</div>
+                                <div>
+                                    <div class="font-bold">{{ user.name }}</div>
+                                    <div class="text-sm text-secondary">{{ user.email }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="roles-list">
+                                <span *ngFor="let role of user.roles" class="badge" [ngClass]="getRoleBadgeClass(role)">
+                                    {{ role }}
+                                </span>
+                            </div>
+                        </td>
+                        <td>{{ user.phone || 'N/A' }}</td>
+                        <td>
+                            <span class="badge" [class.badge-success]="user.isActive"
+                                [class.badge-error]="!user.isActive">
+                                {{ user.isActive ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-icon" (click)="editUser(user)">✏️</button>
+                                <button class="btn-icon text-danger" (click)="deleteUser(user._id)">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

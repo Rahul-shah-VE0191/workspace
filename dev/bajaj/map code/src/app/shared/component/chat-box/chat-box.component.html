@@ -1,0 +1,47 @@
+
+<div class="chat-popup" *ngIf="myChatform">
+    <div class="chatOverLay">
+<!--        <div class="chat_videoBtn mb-2 red align-content-center">-->
+<!--            <a href="#">-->
+<!--                <div class="f12 light-gray-text w-100 floatLeft">-->
+<!--                    {{'CHAT_BOX.HOW_USE_PORTAL' | translate }}-->
+<!--                </div>-->
+<!--                <div class="f16 fw-bold w-100 floatLeft">-->
+<!--                    {{'CHAT_BOX.VIDEO_TUTORIAL' | translate }} </div>-->
+<!--                <img src="assets/images/dash_video.svg" alt="" width="60">-->
+<!--            </a>-->
+<!--        </div>-->
+        <div class="chat_videoBtn mb-2 green align-content-center">
+            <a href="https://wa.me/+918977928102" target="_blank">
+                <div class="f12 light-gray-text w-100 floatLeft">
+                    {{'CHAT_BOX.WHATSAPP_SUPPORT' | translate }}
+                </div>
+                <div class="f16 fw-bold w-100 floatLeft">{{'CHAT_BOX.WHATSAPP_NO' | translate }} </div>
+                <img src="assets/images/dash_whats.svg" alt="" width="60">
+            </a>
+        </div>
+        <div class="chat_videoBtn mb-2 blue align-content-center">
+            <a href="tel:+91 96433 41768">
+                <div class="f12 light-gray-text w-100 floatLeft">
+                    {{'CHAT_BOX.TECHNICAL_ASS' | translate }}
+                </div>
+                <div class="f16 fw-bold w-100 floatLeft">
+                    {{'CHAT_BOX.TECHNICAL_ASS_NO' | translate }}
+                </div>
+                <img src="assets/images/dash_phone.svg" alt="" width="60">
+            </a>
+        </div>
+        <div class="chat_videoBtn mb-2 org align-content-center">
+            <a href="mailto:hospitaldesk&#64;vitraya.com">
+                <div class="f16 fw-bold w-100 floatLeft">
+                    {{'CHAT_BOX.HOSPITAL_DESK_SUPP' | translate }}
+                </div>
+                <img src="assets/images/dash_email.svg" alt="" width="60">
+            </a>
+        </div>
+    </div>
+
+    <img src="assets/images/chat_close.svg" (click)="closeForm()" alt="" width="60" class="pointerCursor open-button">
+</div>
+<img src="assets/images/chat_float.svg" (click)="openForm()" width="60" alt="" class="pointerCursor open-button">
+

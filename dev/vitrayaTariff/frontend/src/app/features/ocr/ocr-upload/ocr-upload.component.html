@@ -1,0 +1,86 @@
+<!-- ocr-upload.component.html -->
+<div class="ocr-container">
+  <div class="header">
+    <h1>OCR Document Processor</h1>
+    <button type="button" class="btn-secondary" (click)="viewAllDocuments()">View All Documents</button>
+  </div>
+
+  <!-- File Upload Section -->
+  <div class="upload-section" *ngIf="!extractedText">
+    <div class="upload-box">
+      <input 
+        type="file" 
+        id="fileInput" 
+        name="file"
+        accept="image/*,.pdf" 
+        (change)="onFileSelected($event)"
+        style="display: none">
+      <label for="fileInput" class="upload-label">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <p>Click to select file or drag and drop</p>
+        <span>Supports: JPG, PNG, PDF</span>
+      </label>
+    </div>
+
+    <div class="processing" *ngIf="isProcessing">
+      <div class="spinner"></div>
+      <p>Processing document... Please wait</p>
+    </div>
+  </div>
+  <!-- Save Dialog Modal -->
+  <div class="modal-overlay" *ngIf="showSaveDialog">
+    <div class="modal">
+      <h2>Save Document</h2>
+      <div class="form-group">
+        <label for="docName">Document Name:</label>
+        <input 
+          type="text" 
+          id="docName"
+          [(ngModel)]="documentName"
+          placeholder="Enter document name"
+          class="form-control">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="saveDocument()">Save</button>
+          <button class="btn-primary" (click)="saveFileDocument()">Save Files</button>
+        <button class="btn-secondary" (click)="cancelSave()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+  <!-- Side by Side View -->
+  <div class="side-by-side" *ngIf="extractedText && !isProcessing">
+    <div class="panel file-panel">
+      <h3>Original Document</h3>
+      <div class="file-viewer">
+        <iframe 
+          *ngIf="fileUrl" 
+          [src]="fileUrl" 
+          frameborder="0">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="panel text-panel">
+      <h3>Extracted Text (Editable)</h3>
+      <textarea 
+        class="text-editor"
+        [(ngModel)]="editedText"
+        (ngModelChange)="onTextChange($event)"
+        placeholder="Extracted text will appear here...">
+      </textarea>
+      
+      <div class="actions">
+        <button class="btn-primary" (click)="openSaveDialog()">
+          Save Document
+        </button>
+        <button class="btn-secondary" (click)="reset()">
+          New Document
+        </button>
+      </div>
+    </div>
+  </div>

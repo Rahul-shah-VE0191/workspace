@@ -1,0 +1,82 @@
+<button class="primaryBtn floatRight py-1 px-2 me-2 border-0 {{isClaimPushedToInsurer ? 'disabled' : ''}}" type="button"
+        [disabled]="isClaimPushedToInsurer" (click)="pushToMaximus($event)">Push to Maximus
+</button>
+
+<!-- Modal start -->
+<div class="modal show overLayOpacity" *ngIf="maximusPopUp" id="exampleModal" tabindex="-1"
+     aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body pb-0">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="w-100 floatLeft m-auto f20 fw-bold text-center pb-1 pt-2">
+                        {{ loaderMessage }}
+                      </span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 text-center">
+                    <img src="assets/images/sending_req.png" alt="" class="img-fluid ">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal End -->
+
+<div class="modal show overLayOpacity" *ngIf="retryPopUp" id="retryPopUpModal" tabindex="-1"
+     aria-labelledby="retryPopUpModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="w-100 floatLeft m-auto f20 fw-bold text-center pb-1 pt-2">
+                        Request Failed
+                      </span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 text-center py-2">
+                    Retry in <span class="fw-bold">{{ countdown }}</span> seconds...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Review Details Modal -->
+<div class="modal show overLayOpacity" *ngIf="reviewModalVisible" id="reviewModal" tabindex="-1"
+     aria-labelledby="reviewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 class="modal-title f14" id="reviewModalLabel">Review Details</h5>
+                <button type="button" class="btn-close" (click)="closeReviewModal()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive" *ngIf="reviewData && reviewData.length > 0">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th *ngFor="let column of reviewTableColumns" scope="col">
+                                    {{ getColumnLabel(column) | removeUnderscore }}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let row of reviewData">
+                                <td *ngFor="let column of reviewTableColumns">
+                                    <span *ngIf="isObject(row[column])">{{ row[column] | json }}</span>
+                                    <span *ngIf="!isObject(row[column])">{{ getCellValue(row, column) }}</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div *ngIf="!reviewData || reviewData.length === 0" class="text-center py-3">
+                    No data available
+                </div>
+            </div>
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-secondary" (click)="closeReviewModal()">Close</button>
+                <button type="button" class="btn primaryBtn" (click)="executePushToMaximus()">Proceed</button>
+            </div>
+        </div>
+    </div>
+</div>

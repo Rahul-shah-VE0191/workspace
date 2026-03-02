@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hospital Tariff Mapping</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<h1>Hospital Tariff Mapping Dashboard</h1>
+
+<!-- ================= HOSPITALS PAGE ================= -->
+<div id="hospitals" class="page">
+
+  <h2>Hospitals</h2>
+
+  <table>
+    <thead>
+    <tr>
+      <th>Hospital Code</th>
+      <th>Total Claims</th>
+      <th>Unique Items</th>
+      <th>Mapped %</th>
+    </tr>
+    </thead>
+    <tbody id="hospitalTable"></tbody>
+  </table>
+
+  <div class="pagination">
+    <button id="hospitalPrev">◀ Prev</button>
+    <span id="hospitalPageInfo"></span>
+    <button id="hospitalNext">Next ▶</button>
+  </div>
+
+</div>
+
+<!-- ================= ITEMS PAGE ================= -->
+<div id="items" class="page hidden">
+
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Hospital Items</h2>
+    <button class="back-btn" onclick="showPage('hospitals')">
+      ⬅ Back to Hospitals
+    </button>
+  </div>
+
+  <table>
+    <thead>
+    <tr>
+      <th style="width:30%">Item Name</th>
+      <th style="width:15%">Category</th>
+      <th style="width:10%">Usage</th>
+      <th style="width:10%">Claims</th>
+      <th style="width:10%">Avg Amount</th>
+      <th style="width:25%">Tariff Mapping</th>
+    </tr>
+    </thead>
+    <tbody id="itemTable"></tbody>
+  </table>
+
+  <div class="pagination">
+    <button id="itemPrev">◀ Prev</button>
+    <span id="itemPageInfo"></span>
+    <button id="itemNext">Next ▶</button>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

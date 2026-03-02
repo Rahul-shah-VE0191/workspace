@@ -1,0 +1,508 @@
+<div class="container-fluid footerSpace">
+    <div class="row gx-3">
+        <div class="col col-sm-12 col-md-12 col-lg-12 mb-2">
+            <div class="tab-pane fade in active show h_100V">
+                <div class="row gx-2 ps-1 pe-1">
+                    <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+                        <div class="whiteBox shadow w-100 py-2 px-3">
+                            <div class="row justify-content-between mt-1 mb-2">
+                                <div class="col-sm-12 col-md-auto">
+                                    <div class="title text-black">{{ 'CREATE_CLAIM.CREATE_HEADING_TITLE' | translate }}</div>
+                                </div>
+                                <!--<div class="col-sm-12 col-md-auto">
+                                    {{'CREATE_CLAIM.AUTOFILL_FIELDS' | translate}}
+                                    <label for="file-upload" class="custom-file-upload ms-2">
+                                        <span><img src="images/upload.svg" alt=""> </span> Custom Upload
+                                    </label>
+                                    <input id="file-upload" style="visibility: hidden; display: none;" type="file"/>
+                                </div>-->
+                            </div>
+                            <div class="row justify-content-between g-3">
+                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                    <div class="stepper d-flex flex-column mt-2 ml-2">
+                                        <form class="animateDown" [formGroup]="claimSubmitForm"
+                                              (ngSubmit)="submitForm()">
+<!--                                            <pre>{{ claimSubmitForm.value | json }}</pre>-->
+                                            <div class="d-flex mb-1">
+                                                <div class="d-flex flex-column pr-4 align-items-center">
+                                                    <div class="rounded-circle py-2 bg-primary text-white mb-1 stepRound text-center">
+                                                        1
+                                                    </div>
+                                                    <div class="line h-100"></div>
+                                                </div>
+                                                <div class="mx-2 mb-3 floatLeft w-100">
+                                                    <h5 class="text-dark f16">{{ 'CREATE_CLAIM.POLICY_INFO' | translate }}</h5>
+                                                    <div class="formBlueBg py-3 px-4">
+
+                                                        <div class="row gy-3 gx-2 overflow-hidden">
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.CLAIM_INT_NUMBER' | translate}} <span class="redText">*</span></label>
+                                                                <input class="form-control gray-text f12"
+                                                                       type="text"
+                                                                       placeholder="{{'CREATE_CLAIM.ENTER' | translate }} {{'CREATE_CLAIM.CLAIM_INT_NUMBER' | translate}}"
+                                                                       formControlName="claimIntimation"/>
+                                                                <div *ngIf="
+                                                                         claimSubmitForm.controls['claimIntimation'].invalid &&
+                                                                         (claimSubmitForm.controls['claimIntimation'].dirty ||
+                                                                         !claimSubmitForm.controls['claimIntimation'].untouched)" class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['claimIntimation'].errors">
+                                                                        {{ 'CREATE_CLAIM.CLAIM_INT_NUMBER' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0" *ngIf="userType !== 'INSURANCE'">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.INSURER' | translate }}
+                                                                    <span class="redText">*</span></label>
+                                                                <select class="form-control gray-text f12"
+                                                                        formControlName="payorCode">
+                                                                    <option value="" disabled>{{ 'CREATE_CLAIM.SELECT_OPTIONS' | translate }}</option>
+                                                                    <ng-container *ngIf="insurers != null">
+                                                                        <option *ngFor="let insurer of insurers" [value]="insurer.corporateCode">
+                                                                            {{ insurer.name }}
+                                                                          </option>
+                                                                    </ng-container>
+                                                                </select>
+                                                                <div *ngIf="
+                                                                    claimSubmitForm.controls['payorCode'].invalid &&
+                                                                    (claimSubmitForm.controls['payorCode'].dirty ||
+                                                                    !claimSubmitForm.controls['payorCode'].untouched)"
+                                                                     class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['payorCode'].errors">
+                                                                        {{'CREATE_CLAIM.INSURER' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{ 'CREATE_CLAIM.PATIENT_NAME' | translate }} <span
+                                                                        class="redText">*</span></label>
+                                                                <input class="form-control gray-text f12"
+                                                                       type="text"
+                                                                       placeholder="{{'CREATE_CLAIM.ENTER' | translate }} {{ 'CREATE_CLAIM.PATIENT_NAME' | translate }}"
+                                                                       formControlName="patientName"/>
+                                                                <div *ngIf="
+                                 claimSubmitForm.controls['patientName'].invalid &&
+                                 (claimSubmitForm.controls['patientName'].dirty ||
+                                 !claimSubmitForm.controls['patientName'].untouched)" class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['patientName'].errors">
+                                                                        {{ 'CREATE_CLAIM.PATIENT_NAME' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.PATIENT_DOB' | translate }} </label>
+                                                                <div class="input-group dataCal">
+                                                                    <input class="form-control dataPick loginfildform gray-text f12"
+                                                                           type="datetime-local"
+                                                                           name="trip-start" value=""
+                                                                           min="1947-01-01" max="2050-12-31"
+                                                                           formControlName="patientDOB"/>
+                                                                    <div *ngIf="
+                                 claimSubmitForm.controls['patientDOB'].invalid &&
+                                 (claimSubmitForm.controls['patientDOB'].dirty ||
+                                 !claimSubmitForm.controls['patientDOB'].untouched)" class="invalid-feedback">
+                                                                        <div *ngIf="claimSubmitForm.controls['patientDOB'].errors?.['required']">
+                                                                            {{'CREATE_CLAIM.PATIENT_DOB' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                        </div>
+                                                                        <div *ngIf="claimSubmitForm.controls['patientDOB'].errors?.['dateNotInPast']">
+                                                                            {{'CREATE_CLAIM.PATIENT_DOB' | translate }} {{ 'CREATE_CLAIM.DATE_NOT_IN_PAST' | translate }}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.POLICY_NAME' | translate }}
+                                                                    <span class="redText">*</span></label>
+                                                                <select class="form-control gray-text f12"
+                                                                        formControlName="policyName">
+                                                                    <option value="" disabled>{{ 'CREATE_CLAIM.SELECT_OPTIONS' | translate }}</option>
+                                                                    <ng-container *ngIf="policies != null">
+                                                                        <option *ngFor="let policy of policies" [value]="policy.value">
+                                                                            {{ policy.label }}
+                                                                          </option>
+                                                                    </ng-container>
+                                                                </select>
+                                                                <div *ngIf="
+                                                                    claimSubmitForm.controls['policyName'].invalid &&
+                                                                    (claimSubmitForm.controls['policyName'].dirty ||
+                                                                    !claimSubmitForm.controls['policyName'].untouched)"
+                                                                     class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['policyName'].errors">
+                                                                        {{'CREATE_CLAIM.POLICY_NAME' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.HOSPITAL_LIST' | translate }}
+                                                                    <span class="redText">*</span></label>
+                                                                <ng-container *ngIf="hospitals != null; else loadHospital">
+                                                                <select class="form-control gray-text f12"
+                                                                        formControlName="hospitalList" (change)="onHospitalSelected($event)">
+                                                                    <option value="" disabled>{{ 'CREATE_CLAIM.SELECT_OPTIONS' | translate }}</option>
+
+                                                                        <option *ngFor="let hospital of hospitals" [value]="hospital.value">
+                                                                            {{ hospital.label }}
+                                                                        </option>
+                                                                </select>
+                                                                </ng-container>
+                                                                <ng-template #loadHospital>
+                                                                    <p class="form-control dataPick loginfildform gray-text f12">
+                                                                        Loading Hospitals
+                                                                    </p>
+                                                                </ng-template>
+                                                                <div *ngIf="
+                                                                    claimSubmitForm.controls['hospitalList'].invalid &&
+                                                                    (claimSubmitForm.controls['hospitalList'].dirty ||
+                                                                    !claimSubmitForm.controls['hospitalList'].untouched)"
+                                                                     class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['hospitalList'].errors">
+                                                                        {{'CREATE_CLAIM.HOSPITAL_LIST' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.ROOM_TYPE' | translate }}  <span
+                                                                        class="redText">*</span></label>
+                                                                <select class="form-control gray-text f12"
+                                                                        formControlName="roomTypeList">
+                                                                    <option value="" disabled>{{ 'CREATE_CLAIM.SELECT_OPTIONS' | translate }}</option>
+                                                                    <ng-container *ngIf="roomTypes != null">
+                                                                        <option *ngFor="let roomType of roomTypes" [value]="roomType.value">
+                                                                            {{ roomType.label }}
+                                                                          </option>
+                                                                    </ng-container>
+                                                                </select>
+                                                                <div *ngIf="
+                                                                    claimSubmitForm.controls['roomTypeList'].invalid &&
+                                                                    (claimSubmitForm.controls['roomTypeList'].dirty ||
+                                                                    !claimSubmitForm.controls['roomTypeList'].untouched)"
+                                                                     class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['roomTypeList'].errors">
+                                                                        {{'CREATE_CLAIM.ROOM_TYPE' | translate }}  {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex mb-1">
+                                                <div class="d-flex flex-column pr-4 align-items-center">
+                                                    <div class="rounded-circle py-2 bg-primary text-white mb-1 stepRound text-center"> 2 </div>
+                                                    <div class="line h-100"></div>
+                                                </div>
+                                                <div class="mx-2 mb-3 floatLeft w-100">
+                                                    <h5 class="text-dark f16">{{'CREATE_CLAIM.PACKAGE_INFORMATION' | translate }} </h5>
+                                                    <div class="formBlueBg py-3 px-4">
+                                                        <div class="row gy-3 gx-2 overflow-hidden">
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.REMAINING_SUM_INSURED' | translate }}
+                                                                    <span class="redText">*</span></label>
+                                                                <input class="form-control gray-text f12"
+                                                                       type="number" [appMaxAmount]="MAX_AMOUNT"
+                                                                       placeholder="{{'CREATE_CLAIM.ENTER' | translate }} {{'CREATE_CLAIM.REMAINING_SUM_INSURED' | translate }}"
+                                                                       formControlName="remainingSumInsured"/>
+                                                                <div *ngIf="
+                                 claimSubmitForm.controls['remainingSumInsured'].invalid &&
+                                 (claimSubmitForm.controls['remainingSumInsured'].dirty ||
+                                 !claimSubmitForm.controls['remainingSumInsured'].untouched)" class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['remainingSumInsured'].errors">
+                                                                        {{'CREATE_CLAIM.REMAINING_SUM_INSURED' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.BASE_SUM_INSURED' | translate }}
+                                                                    <span class="redText">*</span></label>
+                                                                <input class="form-control gray-text f12"
+                                                                       type="number" [appMaxAmount]=MAX_AMOUNT
+                                                                       placeholder="{{'CREATE_CLAIM.ENTER' | translate }} {{'CREATE_CLAIM.REMAINING_SUM_INSURED' | translate }}"
+                                                                       formControlName="baseSumInsured"/>
+                                                                <div *ngIf="
+                                 claimSubmitForm.controls['baseSumInsured'].invalid &&
+                                 (claimSubmitForm.controls['baseSumInsured'].dirty ||
+                                 !claimSubmitForm.controls['baseSumInsured'].untouched)" class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['baseSumInsured'].errors">
+                                                                        {{'CREATE_CLAIM.BASE_SUM_INSURED' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex mb-1">
+                                                <div class="d-flex flex-column pr-4 align-items-center">
+                                                    <div class="rounded-circle py-2 bg-primary text-white mb-1 stepRound text-center"> 3 </div>
+                                                    <div class="line h-100 d-none"></div>
+                                                </div>
+                                                <div class="floatLeft w-100 mx-2 mb-3">
+                                                    <h5 class="text-dark f16">{{'CREATE_CLAIM.PACKAGE_INFORMATION' | translate }}</h5>
+                                                    <div class="formBlueBg py-4 px-4"><div class="row gy-3 gx-2 overflow-hidden">
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.REASON_FOR_HOSPITALIZATION' | translate }}  <span
+                                                                            class="redText">*</span></label>
+                                                                <select class="form-control gray-text f12"
+                                                                        formControlName="reasonsHospitalized">
+                                                                    <option value="" disabled>{{ 'CREATE_CLAIM.SELECT_OPTIONS' | translate }}</option>
+                                                                    <ng-container *ngIf="initJsonData['reason'] != null">
+                                                                        <option *ngFor="let reason of initJsonData['reason']" [value]="reason.value">
+                                                                            {{ reason.label }}
+                                                                        </option>
+                                                                    </ng-container>
+                                                                </select>
+                                                                <div *ngIf="
+                                                                    claimSubmitForm.controls['reasonsHospitalized'].invalid &&
+                                                                    (claimSubmitForm.controls['reasonsHospitalized'].dirty ||
+                                                                    !claimSubmitForm.controls['reasonsHospitalized'].untouched)"
+                                                                     class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['reasonsHospitalized'].errors">
+                                                                        {{'CREATE_CLAIM.REASON_FOR_HOSPITALIZATION' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.PROCEDURE_LIST' | translate }}
+                                                                    <span class="redText">*</span></label>
+                                                                <select class="form-control gray-text f12" formControlName="procedureList" (change)="onProcedureSelected($event)">
+                                                                    <option value="" disabled>{{ 'CREATE_CLAIM.SELECT_OPTIONS' | translate }}</option>
+                                                                    <ng-container *ngIf="procedures != null">
+                                                                        <option *ngFor="let procedure of procedures" [value]="procedure.value">
+                                                                            {{ procedure.label }}
+                                                                          </option>
+                                                                    </ng-container>
+                                                                </select>
+                                                                <div *ngIf="
+                                                                    claimSubmitForm.controls['procedureList'].invalid &&
+                                                                    (claimSubmitForm.controls['procedureList'].dirty ||
+                                                                    !claimSubmitForm.controls['procedureList'].untouched)"
+                                                                     class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['procedureList'].errors">
+                                                                        {{'CREATE_CLAIM.PROCEDURE_LIST' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.ILLNESS' | translate }}  <span
+                                                                            class="redText">*</span></label>
+                                                                <select class="form-control gray-text f12"
+                                                                        formControlName="illness">
+                                                                    <option value="" disabled>{{ 'CREATE_CLAIM.SELECT_OPTIONS' | translate }}</option>
+                                                                    <ng-container *ngIf="illnesses != null">
+                                                                        <option *ngFor="let illness of illnesses" [value]="illness.value">
+                                                                            {{ illness.label }}
+                                                                        </option>
+                                                                    </ng-container>
+                                                                </select>
+                                                                <div *ngIf="
+                                                                    claimSubmitForm.controls['illness'].invalid &&
+                                                                    (claimSubmitForm.controls['illness'].dirty ||
+                                                                    !claimSubmitForm.controls['illness'].untouched)"
+                                                                     class="invalid-feedback">
+                                                                    <div *ngIf="claimSubmitForm.controls['illness'].errors">
+                                                                        {{'CREATE_CLAIM.ILLNESS' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.DATA_OF_FIRST_DIAGNOSIS' | translate }}</label>
+                                                                <div class="input-group dataCal">
+                                                                    <input class="form-control dataPick loginfildform gray-text f12"
+                                                                           type="datetime-local"
+                                                                           name="trip-start" value=""
+                                                                           min="1947-01-01" max="2050-12-31"
+                                                                           formControlName="firstDiagnosis"/>
+                                                                    <div *ngIf="
+                                 claimSubmitForm.controls['firstDiagnosis'].invalid &&
+                                 (claimSubmitForm.controls['firstDiagnosis'].dirty ||
+                                 !claimSubmitForm.controls['firstDiagnosis'].untouched)" class="invalid-feedback">
+                                                                        <div *ngIf="claimSubmitForm.controls['firstDiagnosis'].errors?.['required']">
+                                                                            {{'CREATE_CLAIM.DATA_OF_FIRST_DIAGNOSIS' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                        </div>
+                                                                        <div *ngIf="claimSubmitForm.controls['firstDiagnosis'].errors?.['dateNotInPast']">
+                                                                            {{'CREATE_CLAIM.DATA_OF_FIRST_DIAGNOSIS' | translate }} {{ 'CREATE_CLAIM.DATE_NOT_IN_PAST' | translate }}
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.DATA_OF_ADMISSION' | translate }} </label>
+                                                                <div class="input-group dataCal">
+                                                                    <input class="form-control dataPick loginfildform gray-text f12"
+                                                                           type="datetime-local"
+                                                                           name="trip-start" value=""
+                                                                           min="1947-01-01" max="2050-12-31"
+                                                                           formControlName="dateOfAdmission"/>
+                                                                    <div *ngIf="
+                                 claimSubmitForm.controls['dateOfAdmission'].invalid &&
+                                 (claimSubmitForm.controls['dateOfAdmission'].dirty ||
+                                 !claimSubmitForm.controls['dateOfAdmission'].untouched)" class="invalid-feedback">
+                                                                        <div *ngIf="claimSubmitForm.controls['dateOfAdmission'].errors">
+                                                                            {{'CREATE_CLAIM.DATA_OF_ADMISSION' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.DATA_OF_DISCHARGE' | translate }}</label>
+                                                                <div class="input-group dataCal">
+                                                                    <input class="form-control dataPick loginfildform gray-text f12"
+                                                                           type="datetime-local"
+                                                                           name="trip-start" value=""
+                                                                           min="1947-01-01" max="2050-12-31"
+                                                                           formControlName="dateOfDischarge"/>
+                                                                    <div *ngIf="
+                                 claimSubmitForm.controls['dateOfDischarge'].invalid &&
+                                 (claimSubmitForm.controls['dateOfDischarge'].dirty ||
+                                 !claimSubmitForm.controls['dateOfDischarge'].untouched)" class="invalid-feedback">
+                                                                        <div *ngIf="claimSubmitForm.controls['dateOfDischarge'].errors">
+                                                                            {{'CREATE_CLAIM.DATA_OF_DISCHARGE' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.POLICY_INCEPTION_DATE' | translate }}</label>
+                                                                <div class="input-group dataCal">
+                                                                    <input class="form-control dataPick loginfildform gray-text f12"
+                                                                           type="datetime-local"
+                                                                           name="trip-start" value=""
+                                                                           min="1947-01-01" max="2050-12-31"
+                                                                           formControlName="policyInceptionData"/>
+                                                                    <div *ngIf="
+                                 claimSubmitForm.controls['policyInceptionData'].invalid &&
+                                 (claimSubmitForm.controls['policyInceptionData'].dirty ||
+                                 !claimSubmitForm.controls['policyInceptionData'].untouched)" class="invalid-feedback">
+                                                                        <div *ngIf="claimSubmitForm.controls['policyInceptionData'].errors?.['required']">
+                                                                            {{'CREATE_CLAIM.POLICY_INCEPTION_DATE' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                        </div>
+                                                                        <div *ngIf="claimSubmitForm.controls['policyInceptionData'].errors?.['dateNotInPast']">
+                                                                            {{'CREATE_CLAIM.POLICY_INCEPTION_DATE' | translate }} {{ 'CREATE_CLAIM.DATE_NOT_IN_PAST' | translate }}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.POLICY_START_DATE' | translate }}</label>
+                                                                <div class="input-group dataCal">
+                                                                    <input class="form-control dataPick loginfildform gray-text f12"
+                                                                           type="datetime-local"
+                                                                           name="trip-start" value=""
+                                                                           min="1947-01-01" max="2050-12-31"
+                                                                           formControlName="policyStartData"/>
+                                                                    <div *ngIf="
+                                 claimSubmitForm.controls['policyStartData'].invalid &&
+                                 (claimSubmitForm.controls['policyStartData'].dirty ||
+                                 !claimSubmitForm.controls['policyStartData'].untouched)" class="invalid-feedback">
+                                                                        <div *ngIf="claimSubmitForm.controls['policyStartData'].errors?.['required']">
+                                                                            {{'CREATE_CLAIM.POLICY_START_DATE' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                        </div>
+                                                                        <div *ngIf="claimSubmitForm.controls['policyStartData'].errors?.['dateNotInPast']">
+                                                                            {{'CREATE_CLAIM.PATIENT_DOB' | translate }} {{ 'CREATE_CLAIM.DATE_NOT_IN_PAST' | translate }}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-lg-4 mb-0">
+                                                                <label class="gray-text f12 mb-0">{{'CREATE_CLAIM.POLICY_END_DATE' | translate }}</label>
+                                                                <div class="input-group dataCal">
+                                                                    <input class="form-control dataPick loginfildform gray-text f12"
+                                                                           type="datetime-local"
+                                                                           name="trip-start" value=""
+                                                                           min="1947-01-01" max="2050-12-31"
+                                                                           formControlName="policyEndData"/>
+                                                                    <div *ngIf="
+                                 claimSubmitForm.controls['policyEndData'].invalid &&
+                                 (claimSubmitForm.controls['policyEndData'].dirty ||
+                                 !claimSubmitForm.controls['policyEndData'].untouched)" class="invalid-feedback">
+                                                                        <div *ngIf="claimSubmitForm.controls['policyEndData'].errors">
+                                                                            {{'CREATE_CLAIM.POLICY_END_DATE' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+
+                                                            <div class="row gy-1 gx-2">
+                                                                <div class="col-sm-12 col-lg-12 mb-0 ">
+                                                                    <label class="gray-text f12 mb-0">
+                                                                        {{ 'CREATE_CLAIM.ATTACH_FILE' | translate }}
+                                                                    </label>
+                                                                    <div class="floatRight">
+                            <span class="f12 gray-text me-4"> {{ 'CREATE_CLAIM.SUPPORT_DOC' | translate }}
+                                <span class=" light-gray-text">{{ 'CREATE_CLAIM.SUPPORT_DOC_TYPE' | translate }}</span>
+                            </span>
+                                                                        <span class="f12 gray-text">{{ 'CREATE_CLAIM.MAXIMUM_UPLOAD' | translate }}
+                                                                            <span class=" light-gray-text">{{ 'CREATE_CLAIM.MB' | translate }}</span>
+                            </span>
+                                                                    </div>
+                                                                    <div class="fileDropBox mt-1 ">
+                                                                        <ngx-dropzone
+                                                                                formControlName="fileControl"
+                                                                                (change)="onFileSelected($event)"
+                                                                                class="fileDropInput fileDropBox">
+                                                                            <ngx-dropzone-label>
+                                                                                <div class="dz-message needsclick m-0 p-0">
+                                                                                    <span><img
+                                                                                            src="../../../../../assets/images/dropbox.svg"
+                                                                                            width="70px" alt=""></span>
+                                                                                    <i class="h1 text-muted ri-upload-cloud-2-line"></i>
+                                                                                    <h3 class="f20 gray-text">
+                                                                                        {{ 'CREATE_CLAIM.DROP_FILE' | translate }}
+                                                                                    </h3>
+                                                                                </div>
+                                                                            </ngx-dropzone-label>
+                                                                        </ngx-dropzone>
+                                                                        <div class="row gx-3 ps-2">
+                                                                            <ngx-dropzone-preview
+                                                                                    class="DropPreview"
+                                                                                    *ngFor="let fileObj of selectedFiles"
+                                                                                    [removable]="true"
+                                                                                    (removed)="onRemove(fileObj)">
+                                                                                <ngx-dropzone-label
+                                                                                        class="col-xs-12 col-md-12 col-lg-12 flex-row">
+                                  <span class="floatLeft me-2"><img
+                                          src="assets/images/{{ fileObj.name.split('.')[1]}}.svg" width="21px"
+                                          alt=""></span>
+                                                                                    <span class="floatLeft align-content-center"
+                                                                                          style="display: contents;">
+                                   <span class="w-100 pt-3"> {{ fileObj.name }}</span>
+                                  </span>
+                                                                                </ngx-dropzone-label>
+                                                                            </ngx-dropzone-preview>
+                                                                            <div *ngIf="claimSubmitForm.get('files')?.invalid && claimSubmitForm.get('files')?.touched" class="text-danger">
+                                                                                <span *ngIf="claimSubmitForm.get('files')?.errors?.['required']">{{ 'CREATE_CLAIM.FILE_ATTACHMENT_REQUIRED' | translate }}</span>
+                                                                                <span *ngIf="claimSubmitForm.get('files')?.errors?.['maxSize']">{{ 'CREATE_CLAIM.LARGE_FILE_LIMIT' | translate }}</span>
+                                                                                <span *ngIf="claimSubmitForm.get('files')?.errors?.['fileType']">{{ 'CREATE_CLAIM.INVALID_DOCUMENT_TYPE'  | translate }}</span>
+                                                                              </div>
+
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class=" col-sm-12 col-lg-12 mt-3">
+                                                        <button type="submit"
+                                                                class="btn primaryBtn floatRight px-4"
+                                                                [disabled]="!claimSubmitForm.valid">
+                                                            {{ 'BUTTON.BUTTON_SUBMIT' | translate }}
+
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

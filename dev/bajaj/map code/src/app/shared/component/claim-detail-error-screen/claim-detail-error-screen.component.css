@@ -1,0 +1,7 @@
+.card {
+  border-radius: 1rem;
+}
+.error-container{
+  background-color: rgba(0, 0, 0, 0.4); /* semi-dark overlay */
+  backdrop-filter: blur(6px); /* adds background blur */
+}

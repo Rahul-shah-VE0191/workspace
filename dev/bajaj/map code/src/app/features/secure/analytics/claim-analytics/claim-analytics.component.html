@@ -1,0 +1,53 @@
+<div class="">
+  <div class="row">
+    <div class="col-6">
+      <h2>Claim-analytics</h2>
+      <div class="claim-bar">
+        <div class="row">
+          <div class="col-18">
+            @if(bucketData?.claimDataList){
+            <app-bar
+              [view]="[580, 280]"
+              [graphData]="graphDataForSaving"
+              [xAxisLabel]="'Savings Type'"
+              [yAxisLabel]="'Amount (₹)'"
+              [colorScheme]="{ domain: ['#FF5722'] }"
+            >
+            </app-bar>
+            }
+          </div>
+          <div class="col-6">
+            @if(bucketData?.claimDataList){
+            <app-bar
+              [graphData]="topHospitalMulti"
+              [xAxisLabel]="'Hospital'"
+              [yAxisLabel]="'Total Savings (₹)'"
+              [colorScheme]="{ domain: ['#00BCD4'] }"
+            ></app-bar>
+            }
+          </div>
+          <div class="col-6">
+            @if(bucketData?.claimDataList){
+            <app-bar
+              [graphData]="topProcedureMulti"
+              [xAxisLabel]="'Procedure'"
+              [yAxisLabel]="'Number of Claims'"
+              [colorScheme]="{ domain: [ '#2196F3'] }"
+            ></app-bar>
+            }
+          </div>
+
+          <div class="col-6"><app-bar></app-bar></div>
+        </div>
+      </div>
+      <div class="claim-list"></div>
+    </div>
+    <div class="col-6">
+      <div class="map"></div>
+      <div class="map-section">
+        <!-- <app-map-control></app-map-control> -->
+        <app-india-map></app-india-map>
+      </div>
+    </div>
+  </div>
+</div>

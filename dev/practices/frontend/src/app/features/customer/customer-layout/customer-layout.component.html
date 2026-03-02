@@ -1,0 +1,68 @@
+<div class="app-container">
+    <header class="header">
+        <div class="header-content">
+            <a routerLink="/" class="logo">
+                <span class="logo-icon">🍔</span>
+                <span class="logo-text">FoodieFlow</span>
+            </a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search for restaurants or food...">
+                <button class="btn-search">🔍</button>
+            </div>
+
+            <nav class="nav-links" [class.open]="isMenuOpen">
+                <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+                <a routerLink="/orders" routerLinkActive="active" *ngIf="user">My Orders</a>
+
+                <div class="divider"></div>
+
+                <button class="btn-icon theme-toggle" (click)="themeService.toggleTheme()">
+                    {{ themeService.isDarkMode() ? '☀️' : '🌙' }}
+                </button>
+
+                <a routerLink="/cart" class="cart-link">
+                    🛒
+                    <span class="badge" *ngIf="cartCount() > 0">{{ cartCount() }}</span>
+                </a>
+
+                <div class="user-menu" *ngIf="user; else loginBtn">
+                    <div class="avatar">{{ user.name.charAt(0) }}</div>
+                    <button class="btn-link" (click)="logout()">Logout</button>
+                </div>
+                <ng-template #loginBtn>
+                    <a routerLink="/login" class="btn btn-primary btn-sm">Login</a>
+                </ng-template>
+            </nav>
+
+            <button class="mobile-menu-btn" (click)="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <router-outlet></router-outlet>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>FoodieFlow</h3>
+                <p>Delicious food delivered to your doorstep.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links</h4>
+                <a routerLink="/">Home</a>
+                <a routerLink="/login">Login</a>
+                <a routerLink="/register">Sign Up</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>{{"support@foodieflow.com"}}</p>
+                <p>+91 1234567890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 FoodieFlow. All rights reserved.</p>
+        </div>
+    </footer>
+</div>

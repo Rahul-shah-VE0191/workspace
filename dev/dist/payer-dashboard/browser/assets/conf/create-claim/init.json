@@ -1,0 +1,18 @@
+{
+    "reason":[
+        {"value":"Accident","label":"Accident"},
+        {"value":"Illness","label":"Illness"},
+        {"value":"Emergency","label":"Emergency"},
+        {"value":"Intentional self injury","label":"Intentional self injury"}
+    ],
+    "claim-flow":[
+        {"value":"PRE_AUTH","label":"Pre Auth"},
+        {"value":"DISCHARGE","label":"Discharge"},
+        {"value":"INTERIM_ENHANCEMENT","label":"Interim"}
+    ]
+
+}
+
+
+
+

@@ -1,0 +1,45 @@
+/* Review Modal Styles */
+#reviewModal .modal-dialog {
+    max-width: 72%; /* Reduced by 20% from 90% */
+}
+
+#reviewModal .modal-content {
+    border-radius: 8px;
+}
+
+#reviewModal .modal-header {
+    border-bottom: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+}
+
+#reviewModal .modal-body {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+#reviewModal .table {
+    margin-bottom: 0;
+}
+
+#reviewModal .table thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#reviewModal .table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+#reviewModal .modal-footer {
+    border-top: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+}
+
+#reviewModal .btn-close {
+    padding: 0.5rem;
+}
+

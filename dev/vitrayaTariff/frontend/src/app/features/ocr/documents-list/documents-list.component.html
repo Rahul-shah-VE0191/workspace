@@ -1,0 +1,106 @@
+<!-- documents-list.component.html -->
+<div class="documents-container">
+  <div class="header">
+    <h1>My OCR Documents</h1>
+    <button class="btn-primary" (click)="goToUpload()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      New Document
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading documents...</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && documents.length === 0">
+    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+      <polyline points="14 2 14 8 20 8"></polyline>
+      <line x1="12" y1="18" x2="12" y2="12"></line>
+      <line x1="9" y1="15" x2="15" y2="15"></line>
+    </svg>
+    <h2>No Documents Yet</h2>
+    <p>Start by uploading and processing your first document</p>
+    <button class="btn-primary" (click)="goToUpload()">Upload Document</button>
+  </div>
+
+  <!-- Documents Grid -->
+  <div class="documents-grid" *ngIf="!isLoading && documents.length > 0">
+    <div class="document-card" *ngFor="let doc of documents; let i = index">
+      <div class="card-header">
+        <div class="index-badge">{{ i + 1 }}</div>
+        <div class="card-title">
+          <h3>{{ doc.name }}</h3>
+          <span class="filename">{{ doc.originalFileName }}</span>
+        </div>
+      </div>
+      
+      <div class="card-body">
+        <p class="preview-text">{{ getPreviewText(doc.editedText) }}</p>
+        <div class="card-meta">
+          <span class="date">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            {{ formatDate(doc.createdAt) }}
+          </span>
+        </div>
+      </div>
+      
+      <div class="card-actions">
+        <button class="btn-view" (click)="viewDocument(doc)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          View
+        </button>
+        <button class="btn-delete" (click)="deleteDocument(doc._id)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Document Modal -->
+  <div class="modal-overlay" *ngIf="showViewModal && selectedDocument">
+    <div class="modal-large">
+      <div class="modal-header">
+        <h2>{{ selectedDocument.name }}</h2>
+        <button class="btn-close" (click)="closeViewModal()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="info-section">
+          <p><strong>Original File:</strong> {{ selectedDocument.originalFileName }}</p>
+          <p><strong>Created:</strong> {{ formatDate(selectedDocument.createdAt) }}</p>
+        </div>
+        
+        <div class="text-section">
+          <h4>Extracted & Edited Text:</h4>
+          <div class="text-content">{{ selectedDocument.editedText }}</div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeViewModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

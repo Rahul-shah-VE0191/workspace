@@ -1,0 +1,7 @@
+<form (ngSubmit)="onSubmit()">
+  <input placeholder="Name" [(ngModel)]="form.name" name="name" required />
+  <input placeholder="Email" [(ngModel)]="form.email" name="email" required />
+  <input type="password" placeholder="Password" [(ngModel)]="form.password" name="password" required />
+  <button type="submit">Sign Up</button>
+  <button (click)="goToLogin()">Login</button>
+</form>

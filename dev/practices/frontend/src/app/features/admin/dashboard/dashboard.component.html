@@ -1,0 +1,80 @@
+<div class="dashboard fade-in">
+    <div class="dashboard-header">
+        <h1>Dashboard</h1>
+        <p class="subtitle">Welcome back! Here's what's happening today.</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+        <div *ngFor="let kpi of kpis" class="kpi-card">
+            <div class="kpi-header">
+                <span class="kpi-icon">{{ kpi.icon }}</span>
+                <span class="kpi-trend" [class.trend-up]="kpi.trend === 'up'" [class.trend-down]="kpi.trend === 'down'">
+                    {{ kpi.change }}
+                </span>
+            </div>
+            <div class="kpi-body">
+                <div class="kpi-value">{{ kpi.value }}</div>
+                <div class="kpi-label">{{ kpi.label }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="card" style="margin-top: 2rem;">
+        <div class="card-header">
+            <h2>Recent Orders</h2>
+            <button class="btn btn-sm btn-primary">View All</button>
+        </div>
+
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let order of recentOrders">
+                        <td><strong>{{ order.id }}</strong></td>
+                        <td>{{ order.customer }}</td>
+                        <td>{{ order.items }} items</td>
+                        <td><strong>{{ order.amount }}</strong></td>
+                        <td>
+                            <span class="badge" [ngClass]="getStatusClass(order.status)">
+                                {{ order.status | titlecase }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions" style="margin-top: 2rem;">
+        <h2>Quick Actions</h2>
+        <div class="action-grid">
+            <button class="action-card">
+                <span class="action-icon">➕</span>
+                <span class="action-label">New Order</span>
+            </button>
+            <button class="action-card">
+                <span class="action-icon">🍕</span>
+                <span class="action-label">Add Menu Item</span>
+            </button>
+            <button class="action-card">
+                <span class="action-icon">🎟️</span>
+                <span class="action-label">Create Discount</span>
+            </button>
+            <button class="action-card">
+                <span class="action-icon">📊</span>
+                <span class="action-label">View Reports</span>
+            </button>
+        </div>
+    </div>
+</div>

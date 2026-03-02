@@ -1,0 +1,44 @@
+<div class="calculator" 
+     (mousedown)="startDrag($event)"
+     [style.top.px]="top"
+     [style.left.px]="left"
+     [style.width.px]="width"
+     tabindex="0">
+    <div class="resize-handle resize-right"
+     (mousedown)="startResize($event, 'right')"></div>
+
+
+  <div class="keyboard-hint">Keyboard Enabled ⌨️</div>
+  <div class="expression">{{ currentExpression || '&nbsp;' }}</div>
+  <div class="display">{{ display }}</div>
+  <div class="buttons">
+    <button class="btn func" (click)="clear()">AC</button>
+    <button class="btn func" (click)="backspace()">←</button>
+    <button class="btn func" [class.active]="isOperatorActive('%')" (click)="performOperation('%')">%</button>
+    <button class="btn operator" [class.active]="isOperatorActive('/')" (click)="performOperation('/')">÷</button>
+    
+    <button class="btn" (click)="inputDigit(7)">7</button>
+    <button class="btn" (click)="inputDigit(8)">8</button>
+    <button class="btn" (click)="inputDigit(9)">9</button>
+    <button class="btn operator" [class.active]="isOperatorActive('*')" (click)="performOperation('*')">×</button>
+    
+    <button class="btn" (click)="inputDigit(4)">4</button>
+    <button class="btn" (click)="inputDigit(5)">5</button>
+    <button class="btn" (click)="inputDigit(6)">6</button>
+    <button class="btn operator" [class.active]="isOperatorActive('-')" (click)="performOperation('-')">-</button>
+    
+    <button class="btn" (click)="inputDigit(1)">1</button>
+    <button class="btn" (click)="inputDigit(2)">2</button>
+    <button class="btn" (click)="inputDigit(3)">3</button>
+    <button class="btn operator" [class.active]="isOperatorActive('+')" (click)="performOperation('+')">+</button>
+    
+    <button class="btn" (click)="toggleSign()">+/-</button>
+    <button class="btn" (click)="inputDigit(0)">0</button>
+    <button class="btn" (click)="inputDecimal()">.</button>
+    <button class="btn equals" (click)="performOperation('=')">=</button>
+  </div>
+  <div class="keyboard-shortcuts">
+    <p>Keyboard: 0-9 (numbers) | +, -, *, / (operations) | Enter (=) | Esc (AC) | Backspace (←)</p>
+  </div>
+</div>
+

@@ -1,0 +1,85 @@
+<div class="page-container fade-in">
+    <div class="page-header">
+        <div>
+            <h1>Reports & Analytics</h1>
+            <p class="subtitle">Sales performance and insights</p>
+        </div>
+        <div class="date-filter">
+            <select class="form-select">
+                <option value="7">Last 7 Days</option>
+                <option value="30">Last 30 Days</option>
+                <option value="month">This Month</option>
+            </select>
+            <button class="btn btn-secondary">📥 Export</button>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="!loading" class="reports-grid">
+        <!-- Key Metrics -->
+        <div class="metrics-row">
+            <div class="metric-card">
+                <div class="metric-icon sales">💰</div>
+                <div class="metric-info">
+                    <label>Total Sales</label>
+                    <div class="value">₹{{ metrics.totalSales | number:'1.0-0' }}</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon orders">📦</div>
+                <div class="metric-info">
+                    <label>Total Orders</label>
+                    <div class="value">{{ metrics.totalOrders }}</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon avg">📊</div>
+                <div class="metric-info">
+                    <label>Avg Order Value</label>
+                    <div class="value">₹{{ metrics.avgOrderValue | number:'1.0-0' }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Chart (CSS only bar chart) -->
+        <div class="card chart-card">
+            <div class="card-header">
+                <h2>Sales Trend</h2>
+            </div>
+            <div class="chart-container">
+                <div class="bar-chart">
+                    <div *ngFor="let data of salesData" class="bar-group">
+                        <div class="bar" [style.height.%]="(data.amount / getMaxSales()) * 100">
+                            <div class="tooltip">₹{{ data.amount }}</div>
+                        </div>
+                        <div class="label">{{ data.day }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Items -->
+        <div class="card top-items-card">
+            <div class="card-header">
+                <h2>Top Selling Items</h2>
+            </div>
+            <div class="items-list">
+                <div *ngFor="let item of metrics.topItems; let i = index" class="top-item">
+                    <div class="rank">#{{ i + 1 }}</div>
+                    <div class="item-name">{{ item.name }}</div>
+                    <div class="item-count">{{ item.count }} sold</div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" [style.width.%]="(item.count / metrics.topItems[0].count) * 100">
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="metrics.topItems.length === 0" class="empty-text">
+                    No sales data available yet.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

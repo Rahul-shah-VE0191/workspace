@@ -1,0 +1,567 @@
+<div class="container-Claim whiteBox-section">
+  @if(isLoading) {
+  <div class="loader-gif">
+    <img src="assets/images/yGgqeVIyxt.gif" alt="Loading animation" class="gif-image" width="300" height="400" />
+  </div>
+  } @else {
+  <div class="row">
+    <div class="col-12">
+      <div class=" p-3 pb-0">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="title text-black mb-0 f16">Create Claim Form</h4>
+        </div>
+        <form [formGroup]="claimForm" (ngSubmit)="onSubmit()">
+          <div class="row">
+            <!-- Procedure Dropdown -->
+
+            <div formArrayName="procedures" class="procedures-row">
+              <div *ngFor="let group of procedureslist.controls; let i = index" [formGroupName]="i"
+                class="row bill-row my-1">
+                <div class="col-11 formArray">
+                  <div *ngIf="procedureOptions?.length > 0" class="col-md-6 mb-3">
+                    <div class="form-group">
+                      <label for="procedure" class="form-label f14 text-black mb-2" *ngIf="i == 0">
+                        Procedure <span class="redText">*</span>
+                      </label>
+                      <ng-select id="procedure" formControlName="procedure"
+                        class="form-control" [class.is-invalid]="hasFieldError([i, 'procedure'])"
+                        [class.is-valid]="isFieldValid([i, 'procedure'])">
+                        <ng-option value="" disabled>Select Procedure</ng-option>
+                        <ng-option *ngFor="let option of availableOptions(i)" [value]="option.value"
+                          [ngClass]="{ disabled: option.disabled }">
+                          {{ option.label }}
+                        </ng-option>
+                      </ng-select>
+                      <div class="invalid-feedback" *ngIf="hasFieldError([i, 'procedure'])">
+                        <div class="msg error">
+                          {{ getFieldError([i, "procedure"]) }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Illness Dropdown -->
+                  <div *ngIf="procedureOptions?.length > 0" class="col-md-6 mb-3">
+                    <div class="form-group">
+                      <label for="illness" class="form-label f14 text-black mb-2" *ngIf="i == 0">
+                        Illness <span class="redText">*</span>
+                      </label>
+                      <ng-select id="illness" formControlName="illness" class="form-control"
+                        [class.is-invalid]="hasFieldError([i, 'illness'])"
+                        [class.is-valid]="isFieldValid([i, 'illness'])">
+                        <ng-option value="" disabled>Select Illness</ng-option>
+                        <ng-option *ngFor="let option of availableIllnessOptions(i)" [value]="option.value">
+                          {{ option.label }}
+                        </ng-option>
+                      </ng-select>
+                      <div class="invalid-feedback" *ngIf="hasFieldError([i, 'illness'])">
+                        <div class="msg error">
+                          {{ getFieldError([i, "illness"]) }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-1">
+                  <button type="button" class="icon-btn text-danger" (click)="removeProcedures(i)"
+                    *ngIf="procedureslist.length > 1" title="Remove">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 10.586L16.95 5.636l1.414 1.414L13.414 12l4.95 4.95-1.414 1.414L12 13.414l-4.95 4.95-1.414-1.414L10.586 12 5.636 7.05l1.414-1.414L12 10.586z" />
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-btn text-success" (click)="addProcedures()" *ngIf="
+                      i === procedureslist.length - 1 &&
+                      lastRowValidInProcedures &&
+                      claimForm.value.procedures.length < 3
+                    " title="Add">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Room Type Dropdown -->
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="roomType" class="form-label f14 text-black mb-2">
+                  Room Type <span class="redText">*</span>
+                </label>
+                <ng-select id="roomType" formControlName="roomType" class="form-control" [items]="roomTypeOptions"
+                  bindLabel="roomType" bindValue="roomType" [ngClass]="{ disabled: !roomTypeOptions?.length }"
+                  [class.is-invalid]="hasFieldError('roomType')" [class.is-valid]="isFieldValid('roomType')">
+                  <!-- <ng-option value="" disabled>Select Room Type</ng-option>
+                  <ng-option *ngFor="let option of roomTypeOptions" [value]="option.serviceCode">
+                    {{ option.roomType }}
+                  </ng-option> -->
+                </ng-select>
+                <div class="invalid-feedback" *ngIf="hasFieldError('roomType')">
+                  <div class="msg error">{{ getFieldError("roomType") }}</div>
+                </div>
+                <div class="msg error" *ngIf="(roomTypeOptions || [])?.length == 0">
+                  {{ "Room Not Available" }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Treatment Type Dropdown -->
+            <div *ngIf="treatmentTypeOptions?.length > 0" class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="treatmentType" class="form-label f14 text-black mb-2">
+                  Treatment Type <span class="redText">*</span>
+                </label>
+                <ng-select id="treatmentType" class="form-control" formControlName="treatmentType"
+                  [class.is-invalid]="hasFieldError('treatmentType')" [class.is-valid]="isFieldValid('treatmentType')">
+                  <ng-option value="" disabled>Select Treatment Type</ng-option>
+                  <ng-option *ngFor="let option of treatmentTypeOptions" [value]="option">
+                    {{ option }}
+                  </ng-option>
+                </ng-select>
+                <div class="invalid-feedback" *ngIf="hasFieldError('treatmentType')">
+                  <div class="msg error">
+                    {{ getFieldError("treatmentType") }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reason For Hospitalization Dropdown -->
+            <div *ngIf="reasonForHospitalizationOptions?.length > 0" class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="reasonForHospitalization" class="form-label f14 text-black mb-2">
+                  Reason For Hospitalization <span class="redText">*</span>
+                </label>
+                <ng-select id="reasonForHospitalization" class="form-control" formControlName="reasonForHospitalization"
+                  [class.is-invalid]="hasFieldError('reasonForHospitalization')"
+                  [class.is-valid]="isFieldValid('reasonForHospitalization')">
+                  <ng-option value="" disabled>Select Reason</ng-option>
+                  <ng-option *ngFor="let option of reasonForHospitalizationOptions" [value]="option">
+                    {{ option }}
+                  </ng-option>
+                </ng-select>
+                <div class="invalid-feedback" *ngIf="hasFieldError('reasonForHospitalization')">
+                  <div class="msg error">
+                    {{ getFieldError("reasonForHospitalization") }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="typeHospitalization" class="form-label f14 text-black mb-2">
+                  Hospitalization Type<span class="redText">*</span>
+                </label>
+                <ng-select id="typeHospitalization" formControlName="typeOfHospitalization" class="form-control"
+                  [items]="hospitalizationTypeOptions" bindLabel="label" bindValue="value"
+                  [ngClass]="{ disabled: !hospitalizationTypeOptions?.length }"
+                  [class.is-invalid]="hasFieldError('typeOfHospitalization')"
+                  [class.is-valid]="isFieldValid('typeOfHospitalization')">
+
+                </ng-select>
+                <div class="invalid-feedback" *ngIf="hasFieldError('typeOfHospitalization')">
+                  <div class="msg error">{{ getFieldError("typeOfHospitalization") }}</div>
+                </div>
+
+              </div>
+            </div>
+
+            @if(claimForm.get('reasonForHospitalization')?.value === 'MTN'){
+<div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="typeHospitalization" class="form-label f14 text-black mb-2">
+                  Count of Abortion Till Now<span class="redText">*</span>
+                </label>
+               <input class="form-control  loginfildform" type="number"  formControlName="maternityA" />
+                <div class="invalid-feedback" *ngIf="hasFieldError('maternityA')">
+                  <div class="msg error">{{ 'It is required field' }}</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="typeHospitalization" class="form-label f14 text-black mb-2">
+                  Count of Pregnancy Till Now<span class="redText">*</span>
+                </label>
+               <input class="form-control  loginfildform" type="number"  formControlName="maternityP" />
+                <div class="invalid-feedback" *ngIf="hasFieldError('maternityP')">
+                  <div class="msg error">{{  'It is required field' }}</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="typeHospitalization" class="form-label f14 text-black mb-2">
+                  Total Gestation/Gravida Till Now<span class="redText">*</span>
+                </label>
+               <input class="form-control  loginfildform" type="number"  formControlName="maternityG" />
+                <div class="invalid-feedback" *ngIf="hasFieldError('maternityG')">
+                  <div class="msg error">{{  'It is required field' }}</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="typeHospitalization" class="form-label f14 text-black mb-2">
+                 Total Living Children Till Now<span class="redText">*</span>
+                </label>
+               <input class="form-control  loginfildform" type="number"  formControlName="maternityL" />
+                <div class="invalid-feedback" *ngIf="hasFieldError('maternityL')">
+                  <div class="msg error">{{ 'It is required field' }}</div>
+                </div>
+              </div>
+            </div>
+            
+            }
+
+            <!-- Billing Type Dropdown -->
+            <div *ngIf="billingTypeOptions?.length > 0" class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="billingType" class="form-label f14 text-black mb-2">
+                  Billing Type <span class="redText">*</span>
+                </label>
+                <ng-select id="billingType" formControlName="billingType" class="form-control"
+                  [class.is-invalid]="hasFieldError('billingType')" [class.is-valid]="isFieldValid('billingType')">
+                  <ng-option value="" disabled>Select Billing Type</ng-option>
+                  <ng-option *ngFor="let option of billingTypeOptions" [value]="option">
+                    {{ option }}
+                  </ng-option>
+                </ng-select>
+                <div class="invalid-feedback" *ngIf="hasFieldError('billingType')">
+                  <div class="msg error">
+                    {{ getFieldError("billingType") }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+
+              <label for="billingType" class="form-label f14 text-black mb-2">
+                {{'CREATE_CLAIM.DATA_OF_ADMISSION' | translate }} <span class="redText">*</span>
+              </label>
+              <div class="input-group dataCal">
+                <input class="form-control dataPick loginfildform" type="date" name="trip-start" value=""
+                  min="1947-01-01" max="2050-12-31" formControlName="dateOfAdmission" />
+                <div *ngIf="
+                                 claimForm.controls['dateOfAdmission'].invalid &&
+                                 (claimForm.controls['dateOfAdmission'].dirty ||
+                                 !claimForm.controls['dateOfAdmission'].untouched)" class="invalid-feedback">
+                  <div *ngIf="claimForm.controls['dateOfAdmission'].errors">
+                    {{'CREATE_CLAIM.DATA_OF_ADMISSION' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="billingType" class="form-label f14 text-black mb-2">
+                {{'CREATE_CLAIM.DATA_OF_DISCHARGE' | translate }} <span class="redText">*</span>
+              </label>
+              <div class="input-group dataCal">
+                <input class="form-control dataPick loginfildform" type="date" name="trip-start" value=""
+                  min="1947-01-01" max="2050-12-31" formControlName="dateOfDischarge" />
+                <div *ngIf="claimForm.controls['dateOfDischarge'].invalid &&
+                                 (claimForm.controls['dateOfDischarge'].dirty ||
+                                 !claimForm.controls['dateOfDischarge'].untouched)" class="invalid-feedback">
+                  <div *ngIf="claimForm.controls['dateOfDischarge'].errors">
+                    {{'CREATE_CLAIM.DATA_OF_DISCHARGE' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                  </div>
+                </div>
+                <div *ngIf="dateRangeInvalid" class="text-danger invalid-feedback">
+                  Discharge date cannot be before Admission date.
+                </div>
+              </div>
+            </div>
+            <!-- <div class="col-md-6 mb-3">
+
+              <label for="billingType" class="form-label f14 text-black mb-2">
+                Pre Existing Diseases
+              </label>
+              <div class="input-group">
+                <app-multiple-selector [options]="multipleOptions"
+                  (selectionChange)="selectionChanged($event)"></app-multiple-selector>
+              </div>
+            </div> -->
+            <div>
+              <div formArrayName="preExistingDiseases" class="preExistingDiseases-row">
+                <span class="text-secondary  ">Optional</span>
+                <div *ngFor="let row of preExistingDiseases.controls; let i = index" [formGroupName]="i" class="row bill-row my-2">
+              
+                  <div class="col-11 formArray">
+              
+                    <!-- Disease dropdown -->
+                    <div class="col-md-4 mb-3">
+                      <label class="form-label f14 text-black mb-2" *ngIf="i == 0">Pre Existing Diseases</label>
+                      <ng-select formControlName="disease" class="form-control" (change)="onDiseaseselected($event, i)">              
+                        <ng-option value="" disabled>Select Disease</ng-option>              
+                        <ng-option *ngFor="let d of availableDiseases(i)" [value]="d.value">
+                          {{ d.label }}
+                        </ng-option>
+                      </ng-select>
+                    </div>
+                    <!-- Date Picker (Past Only) -->
+                    <div class="col-md-4 mb-3">
+                      <label class="form-label f14 text-black mb-2" *ngIf="i == 0">Diagnosis Date</label>              
+                      <div class="d-flex align-items-end">
+                        <input type="date" formControlName="date" [max]="today" class="form-control me-2"
+                          (change)="syncValues(i, 'date')" />              
+                        <span class="fw-bold">OR</span>
+                      </div>
+                    </div>
+              
+                    <!-- Year + Month selector -->
+                    <div class="col-md-4 mb-3">
+                      <div class="d-flex gap-2">
+                        <div>
+                          <label class="form-label f14 text-black mb-2" *ngIf="i == 0">Since Years</label>
+                          <input type="number" formControlName="year" min="0" max="1000" (keydown)="blockExtraDigits($event)"
+                            placeholder="Year" class="form-control" (change)="syncValues(i, 'year')" />
+                        </div>
+                        <div class="d-flex justify-content-center align-items-end">
+                  <span class="fw-bold">OR</span>
+                                      </div>
+                        <div>
+                          <label class="form-label f14 text-black mb-2" *ngIf="i == 0">Approx Month</label>
+                          <!-- <select formControlName="month" class="form-control" (change)="syncValues(i, 'month')">
+                            <option value="">Month</option>
+                            <option *ngFor="let m of months" [value]="m.value">{{ m?.label }}</option>
+                          </select> -->
+
+                              <input type="number" formControlName="month"  min="0" max="1000"  (keydown)="blockExtraDigits($event)"
+                            placeholder="Month" class="form-control" (change)="syncValues(i, 'month')" />
+
+                        </div>
+                      </div>                   
+                    </div>
+              
+                  </div>
+              
+                  <!-- Add / Remove buttons -->
+                  <div class="col-1 d-flex flex-column justify-content-start align-items-center">
+              
+                    <!-- Remove -->
+                    <button type="button" class="icon-btn text-danger mb-1" (click)="removePEDRow(i)"
+                      *ngIf="preExistingDiseases.length > 1" title="Remove">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 10.586L16.95 5.636l1.414 1.414L13.414 12l4.95 4.95-1.414 1.414L12 13.414l-4.95 4.95-1.414-1.414L10.586 12 5.636 7.05l1.414-1.414L12 10.586z" />
+                      </svg>
+                    </button>
+              
+                    <!-- Add -->
+                    <button type="button" class="icon-btn text-success" (click)="addPEDRow()" [disabled]="!lastPEDRowValid"
+                      *ngIf="i === preExistingDiseases.length - 1" title="Add">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- billPresentInPreAuth -->
+            <!-- <div *ngIf="requestTypeOptions?.length > 0" class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="requestType" class="form-label f14 text-black mb-2">
+                  Request Type <span class="redText">*</span>
+                </label>
+                <select id="requestType" formControlName="requestType" class="form-control"
+                  [class.is-invalid]="hasFieldError('requestType')" [class.is-valid]="isFieldValid('requestType')">
+                  <option value="" disabled>Select Billing Type</option>
+                  <option *ngFor="let option of requestTypeOptions" [value]="option.value">
+                    {{ option.label}}
+                  </option>
+                </select>
+                <div class="invalid-feedback" *ngIf="hasFieldError('requestType')">
+                  <div class="msg error">{{ getFieldError('requestType') }}</div>
+                </div>
+              </div>
+            </div> -->
+
+            <!-- requestType -->
+            <div class="col-md-6 mb-3">
+              <div class="form-group">
+                <label for="billPresentInPreAuth" class="form-label f14 text-black mb-2">
+                  Pre-Auth Bill Available
+                </label>
+
+                <input id="billPresentInPreAuth" class="form-control form-check-input"
+                  [class.is-invalid]="hasFieldError('billPresentInPreAuth')"
+                  [class.is-valid]="isFieldValid('billPresentInPreAuth')" type="checkbox" id="billPresentInPreAuth"
+                  formControlName="billPresentInPreAuth" />
+                <div class="invalid-feedback" *ngIf="hasFieldError('billPresentInPreAuth')">
+                  <div class="msg error">
+                    {{ getFieldError("billPresentInPreAuth") }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            @if(!this.claimForm.value.billPresentInPreAuth){
+            <div formArrayName="line_items">
+              <div *ngFor="let group of bills.controls; let i = index" [formGroupName]="i" class="row bill-row my-1">
+                <div class="col-11 formArray">
+                  <ng-select class="form-control master-cate" formControlName="vitraya_master_category"
+                    [searchable]="true">
+                    <ng-option value="" disabled>Select Master Category</ng-option>
+                    <ng-option *ngFor="let option of masterCategoryOptions" [value]="option.value">
+                      {{ option.label }}
+                    </ng-option>
+                  </ng-select>
+                  <input formControlName="bill_line_item" class="form-control bill-line-item"
+                    placeholder="Bill Line Item" />
+
+                  <input formControlName="unit" placeholder="Unit" class="form-control unit" type="number" />
+                  <input formControlName="rate" class="form-control rate" placeholder="Rate " />
+                  <input formControlName="amount" placeholder="Amount" class="form-control disabled rate"
+                    type="number" />
+                </div>
+                <div class="col-1">
+                  <button type="button" class="icon-btn text-danger" (click)="removeBill(i)" *ngIf="bills.length > 1"
+                    title="Remove">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M12 10.586L16.95 5.636l1.414 1.414L13.414 12l4.95 4.95-1.414 1.414L12 13.414l-4.95 4.95-1.414-1.414L10.586 12 5.636 7.05l1.414-1.414L12 10.586z" />
+                    </svg>
+                  </button>
+                  <button type="button" class="icon-btn text-success" (click)="addBill()" *ngIf="
+                      i === bills.length - 1 &&
+                      lastRowValid &&
+                      claimForm.value.line_items.length < 10
+                    " title="Add">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            }
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="dynamic-form-container">
+    <div class="progress-header">
+      <div class="progress-info" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false"
+        aria-controls="collapseTwo" (click)="toggleAccordion()">
+        <h2>Medical Assessment Questionnaire</h2>
+        <div class="progress-details">
+          <p>
+            Progress: {{ getProgressPercentage() }}% Complete ({{
+            completedSteps.size
+            }}/{{ questionnaire.length }})
+          </p>
+          <p class="show-quesion-link">
+            {{ isAccordionOpen ? "Hide Questionnaire" : "Show Questionnaire" }}
+          </p>
+        </div>
+      </div>
+      <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+        </div>
+        <div class="step-indicator">
+          <div *ngFor="let item of questionnaire; let i = index" class="step-circle"
+            [class.completed]="isStepCompleted(i)" [class.current]="isStepCurrent(i)" [class.clickable]="true"
+            (click)="goToStep(i)" [title]="item.name">
+            <span class="step-number">{{ i + 1 }}</span>
+            <div class="step-connector" *ngIf="i < questionnaire.length - 1"></div>
+          </div>
+        </div>
+        <!-- Form Container -->
+        <form [formGroup]="dynamicForm" (ngSubmit)="onSubmitq()" class="questionnaire-form">
+          <div class="form-step" *ngIf="questionnaire.length > 0">
+            <div class="question-card">
+              <h3 class="question-title">
+                {{ questionnaire[currentStep].name }}
+              </h3>
+              <!-- Checkbox Group -->
+              <div *ngIf="questionnaire[currentStep].type === 'CHECKBOX'&& ishide" class="form-group checkbox-group">
+                <div *ngFor="
+                    let answer of questionnaire[currentStep].possibleAnswers;
+                    let j = index
+                  " class="checkbox-item">
+                  <label class="checkbox-label">
+                    <input type="checkbox" [value]="answer.value" [checked]="isCheckboxSelected(currentStep, j)"
+                      (change)="onCheckboxChangeq(currentStep, j, $event)" class="checkbox-input" />
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-text">{{ answer.label }}</span>
+                  </label>
+                </div>
+                <div *ngIf="isFieldInvalid(currentStep)" class="error-message">
+                  {{ getFieldErrorq(currentStep) }}
+                </div>
+              </div>
+
+              <!-- Dropdown -->
+              <div *ngIf="questionnaire[currentStep].type === 'DROPDOWN' && ishide" class="form-group dropdown-group">
+                <!-- <ng-select class="form-control" [formControlName]="'question_' + currentStep" (blur)="onDropdownChangeq(currentStep, $event)"
+                  [class.invalid]="isFieldInvalid(currentStep)" >
+                  <ng-option value="" disabled>Select an option</ng-option>
+                  <ng-option *ngFor="let answer of questionnaire[currentStep].possibleAnswers" [value]="answer">
+                    {{ answer }}
+                  </ng-option>
+                </ng-select> -->
+                <select [formControlName]="'question_' + currentStep" class="dropdown-select"
+                  [class.invalid]="isFieldInvalid(currentStep)" (blur)="onDropdownChangeq(currentStep, $event)">
+                  <option value="">Please select an option</option>
+                  <option *ngFor="
+                      let answer of questionnaire[currentStep].possibleAnswers
+                    " [value]="answer?.value">
+                    {{ answer?.label }}
+                  </option>
+                </select>
+                <div *ngIf="isFieldInvalid(currentStep)" class="error-message">
+                  {{ getFieldErrorq(currentStep) }}
+                </div>
+              </div>
+
+              <!-- Free Text -->
+              <div *ngIf="questionnaire[currentStep].type === 'FREETEXT'&& ishide" class="form-group textarea-group">
+                <textarea [formControlName]="'question_' + currentStep" class="textarea-input"
+                  [class.invalid]="isFieldInvalid(currentStep)" placeholder="Please provide detailed information..."
+                  rows="4">
+                </textarea>
+                <div *ngIf="isFieldInvalid(currentStep)" class="error-message">
+                  {{ getFieldErrorq(currentStep) }}
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="form-navigation">
+              <button type="button" class="btn btn-secondary" (click)="previousStep()" [disabled]="currentStep === 0">
+                <i class="icon-arrow-left"></i> Previous
+              </button>
+
+              <div class="nav-info">
+                Step {{ currentStep + 1 }} of {{ questionnaire.length }}
+              </div>
+
+              <button *ngIf="currentStep < questionnaire.length - 1" type="button" class="btn btn-primary"
+                (click)="nextStep()">
+                Next <i class="icon-arrow-right"></i>
+              </button>
+
+              <button *ngIf="currentStep === questionnaire.length - 1" type="submit" class="btn btn-success" [disabled]="
+                  !(
+                    dynamicForm.valid &&
+                    claimForm.valid &&
+                    (claimForm.value?.billPresentInPreAuth === true ||
+                      (!claimForm.value?.billPresentInPreAuth && lastRowValid))
+                  )
+                ">
+                <i class="icon-check"></i> Submit Form
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  }
+</div>

@@ -1,0 +1,199 @@
+<form [formGroup]="dynamicForm" (ngSubmit)="onSubmit()" *ngIf="dynamicForm">
+  <div class="accordion" id="formAccordion">
+    <div class="accordion-item" *ngFor="let section of sectionGroups; let i = index">
+      <h2 class="accordion-header" id="{{section.section}}{{i}}">
+        <button class="accordion-button" type="button" data-bs-toggle="collapse" 
+          [attr.data-bs-target]="'#collapse'+sectionId+ i" 
+          [attr.aria-expanded]="i === 0 ? 'true' : 'false'" 
+          [attr.aria-controls]="'collapse' + i">
+          {{ section.section }}
+        </button>
+      </h2>
+      <div id="collapse{{sectionId}}{{i}}" 
+        [class]="'accordion-collapse collapse' + (i === 0 ? ' show' : '')" 
+        [attr.aria-labelledby]="section.section + i" 
+        data-bs-parent="#formAccordion">
+        <div class="accordion-body">
+          <div class="row g-3 ">
+            
+            <!-- Render normal fields (without parentField) -->
+            <ng-container *ngFor="let field of section.fields">
+              <div class="col-md-3 mb-3 px-5" *ngIf="!field.parentField">
+                <label class="form-label fw-bold">
+                  {{ field.label }} 
+                  <span *ngIf="field.mandatory" class="text-danger">*</span>
+                </label>
+
+                <textarea *ngIf="field.type==='TEXTAREA'" 
+                          class="form-control "
+                          rows="4"
+                          [formControlName]="field.fieldName"
+                          [disabled]="field.disable"
+                          [ngClass]="{'disabled': field.disable}"
+                          [class.RedBorder]="dynamicForm.get(field.fieldName)?.invalid && dynamicForm.get(field.fieldName)?.touched">
+                        </textarea>
+
+                <!-- FREETEXT Input -->
+                <input *ngIf="field.type==='FREETEXT'" 
+                  class="form-control" 
+                  [formControlName]="field.fieldName"
+                  [disabled]="field.disable"
+                   [ngClass]="{'disabled': field.disable}"
+                  [class.RedBorder]="dynamicForm.get(field.fieldName)?.invalid && dynamicForm.get(field.fieldName)?.touched" />
+                
+                <!-- DATE Input -->
+                <input *ngIf="field.type==='DATE'" 
+                  type="date" 
+                  class="form-control" 
+                     [ngClass]="{'disabled': field.disable}"
+                  [formControlName]="field.fieldName"
+                  [class.RedBorder]="dynamicForm.get(field.fieldName)?.invalid && dynamicForm.get(field.fieldName)?.touched" />
+                
+                <!-- TIME Input -->
+                <input *ngIf="field.type==='TIME'" 
+                  type="time" 
+                  class="form-control" 
+                  [ngClass]="{'disabled': field.disable}"
+                  [formControlName]="field.fieldName"
+                  [class.RedBorder]="dynamicForm.get(field.fieldName)?.invalid && dynamicForm.get(field.fieldName)?.touched" />
+                
+                <!-- DROPDOWN Select -->
+                <select *ngIf="field.type==='DROPDOWN'" 
+                  class="form-select" 
+                  [ngClass]="{'disabled': field.disable}"
+                  [formControlName]="field.fieldName"
+                  [class.RedBorder]="dynamicForm.get(field.fieldName)?.invalid && dynamicForm.get(field.fieldName)?.touched">
+                  <option value="" disabled>Select</option>
+                  <option *ngFor="let opt of field.possibleAnswers" [value]="opt.value">
+                    {{opt.label}}
+                  </option>
+                </select>
+                
+                <!-- Info Text -->
+                <small *ngIf="field.infoText" class="form-text text-muted d-block mt-1">
+                  {{field.infoText}}
+                </small>
+                
+                <!-- Validation Error -->
+                <div *ngIf="dynamicForm.get(field.fieldName)?.invalid && dynamicForm.get(field.fieldName)?.touched" 
+                  class="invalid-feedback d-block">
+                  <span *ngIf="dynamicForm.get(field.fieldName)?.errors?.['required']">
+                    This field is required
+                  </span>
+                  <span *ngIf="dynamicForm.get(field.fieldName)?.errors?.['pattern']">
+                  <span *ngIf="field.infoText">{{field.infoText}}</span>
+                  </span>
+                </div>
+              </div>
+            </ng-container>
+            <!-- Render parentField groups (FormArrays) -->
+            <ng-container *ngFor="let parentField of getUniqueParentFields(section.fields)">
+              <div class="col-12" *ngIf="parentChildMap[parentField]">
+                <div formArrayName="{{parentField}}" class="mt-4">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">{{parentField | titlecase}}</h5>
+                    <button type="button" 
+                      class="btn btn-sm btn-primary" 
+                      (click)="addChild(parentField)">
+                      <i class="bi bi-plus-circle"></i> Add {{parentField | titlecase}}
+                    </button>
+                  </div>
+                  
+                  <!-- Message when no items -->
+                  <div *ngIf="!hasFormArrayItems(parentField)" class="alert alert-info">
+                    No {{parentField | titlecase}} added yet. Click "Add {{parentField | titlecase}}" to add one.
+                  </div>
+                  
+                  <!-- Each child group -->
+                  <div *ngFor="let child of getFormArray(parentField).controls; let idx = index" 
+                    [formGroupName]="idx" 
+                    class="border p-3 mb-3 rounded bg-light position-relative">
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <h6 class="mb-0 text-primary">{{parentField | titlecase}} #{{idx + 1}}</h6>
+                      <button type="button" 
+                        class="btn btn-sm btn-danger" 
+                        (click)="removeChild(parentField, idx)">
+                        <i class="bi bi-trash"></i> Remove
+                      </button>
+                    </div>
+                    
+                    <div class="row g-2">
+                      <div class="col-md-3 mb-3 px-4" *ngFor="let childField of parentChildMap[parentField]">
+                        <label class="form-label">
+                          {{childField.label}}
+                          <span *ngIf="childField.mandatory" class="text-danger">*</span>
+                        </label>                       
+                     
+
+                        <!-- FREETEXT Input -->
+                        <input *ngIf="childField.type==='FREETEXT'" 
+                          class="form-control " 
+                          [formControlName]="childField.fieldName" />
+                        
+                        <!-- DATE Input -->
+                        <input *ngIf="childField.type==='DATE'" 
+                          type="date" 
+                          class="form-control " 
+                          [formControlName]="childField.fieldName" />
+                        
+                        <!-- TIME Input -->
+                        <input *ngIf="childField.type==='TIME'" 
+                          type="time" 
+                          class="form-control " 
+                          [formControlName]="childField.fieldName" />
+                        
+                        <!-- DROPDOWN Select -->
+                        <select *ngIf="childField.type==='DROPDOWN'" 
+                          class="form-select " 
+                          [formControlName]="childField.fieldName">
+                          <option value="">Select</option>
+                          <option *ngFor="let opt of childField.possibleAnswers" [value]="opt.value">
+                            {{opt.label}}
+                          </option>
+                        </select>
+                        
+                        <!-- Info Text -->
+                        <small *ngIf="childField.infoText" class="form-text text-muted d-block mt-1">
+                          {{childField.infoText}}
+                        </small>
+                      </div>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+            </ng-container>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 text-center">
+     <div class="m-2">
+      <div *ngIf="dateRangeInvalid" class="text-danger">
+        Discharge Date cannot be before Admission Date.
+      </div>
+      <div *ngIf="dateOfAdmissionBeforeAdmissionInvalid" class="text-danger">
+        Death Date cannot be before Admission Date.
+      </div>
+      <div *ngIf="dateOfBirthInFutureInvalid" class="text-danger">
+        Date of Birth cannot be in the future.
+      </div>
+      <div *ngIf="deathBeforeBirthInvalid" class="text-danger">
+        Death Date cannot be before Birth Date.
+      </div>
+    </div>
+    @if(hideSubmitButton && shareClaimdataService.isUserPerform){
+  <button type="submit" [disabled]="!dynamicForm.valid" class="btn btn-success btn-lg px-5">
+      Submit Claim Attribute
+    </button>
+    }  
+  </div>
+</form>
+
+<div *ngIf="!dynamicForm" class="alert alert-warning">
+  Loading form...
+</div>

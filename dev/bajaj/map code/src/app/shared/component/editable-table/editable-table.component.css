@@ -1,0 +1,395 @@
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  outline: none;
+  border: 2px solid transparent;
+  max-height: 600px;
+  /* Set your desired height */
+  overflow: auto;
+}
+
+/* .table-container:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    } */
+
+.table-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+}
+
+.sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sort-dropdown {
+  padding: 4px 20px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.advanced-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ddd;
+  font-family: Arial, sans-serif;
+  background-color: white;
+
+}
+
+.main-header th,
+.sub-header th {
+  padding: 6px 4px;
+  text-align: center;
+  border: 1px solid #ddd;
+  background-color: #f5f5f5;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.section-header {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  font-size: 16px;
+}
+
+.row-controls {
+  background-color: #fff3e0;
+  color: #f57c00;
+  min-width: 120px;
+}
+
+.main-row,
+.sub-row {
+  border-bottom: 1px solid #ddd;
+}
+
+.main-row td,
+.sub-row td {
+  padding: 2px;
+
+  vertical-align: middle;
+}
+
+.editing-row {
+  background-color: #fff8e1;
+}
+
+.control-cell {
+  background-color: #fafafa;
+  text-align: center;
+}
+
+.control-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.toggle-btn,
+.edit-btn,
+.delete-btn {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+  min-width: 30px;
+  transition: all 0.2s;
+}
+
+.toggle-btn {
+  background-color: #2196f3;
+  color: white;
+}
+
+.toggle-btn.expanded {
+  background-color: #ff9800;
+}
+
+.edit-btn {
+  background-color: #2a5db4;
+  color: white;
+}
+
+.edit-btn.editing {
+  background-color: #2a5db4;
+}
+
+.delete-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.toggle-btn:hover,
+.edit-btn:hover,
+.delete-btn:hover {
+  transform: scale(1.1);
+}
+
+.selected-cell {
+  background-color: #e3f2fd !important;
+  border: 2px solid #1976d2;
+}
+
+.cell-content {
+  text-align: center;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.2s;
+}
+
+/* .cell-content:hover {
+      background-color: #f5f5f5;
+    } */
+
+.cell-input,
+.cell-textarea,
+.cell-select {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.cell-input:focus,
+.cell-textarea:focus,
+.cell-select:focus {
+  border-color: #1976d2;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+.toggle-controls {
+  display: flex;
+  flex-direction: column;
+}
+
+.toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-label {
+  font-size: 12px;
+  color: #666;
+  min-width: 60px;
+}
+
+.toggle-switch {
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  background-color: #f5f5f5;
+  color: #666;
+  cursor: pointer;
+  font-size: 11px;
+  transition: all 0.2s;
+}
+
+.toggle-switch.active {
+  background-color: #4caf50;
+  color: white;
+  border-color: #4caf50;
+}
+
+.toggle-switch:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sub-row.hidden {
+  display: none;
+}
+
+.sub-row-content {
+  background-color: #fafafa;
+  padding: 15px;
+}
+
+.sub-row-details {
+  max-width: 100%;
+}
+
+.detail-section {
+  background-color: white;
+  padding: 10px;
+  border-radius: 4px;
+  border-left: 3px solid #2196f3;
+}
+
+.detail-section p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.add-btn {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.add-btn:hover {
+  background-color: #45a049;
+}
+
+.no-data {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 30px;
+}
+
+.keyboard-hints {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-left: 3px solid #007bff;
+  color: #495057;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+@media (max-width: 1200px) {
+  .advanced-table {
+    font-size: 12px;
+  }
+
+  .main-header th,
+  .sub-header th {
+    padding: 8px 4px;
+  }
+
+  .main-row td,
+  .sub-row td {
+    padding: 6px 4px;
+  }
+}
+
+td .tooltip-text {
+  display: inline-block;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.select-dropdown {
+  background-color: #fff;
+  height: 33px;
+  margin-top: -3px;
+
+}
+
+.dropdown-wrapper {
+  width: 250px;
+}
+
+.dropdown-cover {
+  width: 100px;
+  max-width: 150px;
+  z-index: 999999;  
+}
+ 
+.dropdown-wrapper input {
+  width: 100%;
+  padding: 6px 8px;
+  box-sizing: border-box;
+}
+
+.dropdown-list {
+  position: absolute;
+  width: 200px;
+  max-height: 180px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  z-index: 1000;
+}
+
+.dropdown-list li {
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.dropdown-list li:hover {
+  background: #f0f0f0;
+}
+
+.disbaled-table {
+  pointer-events: none;
+}
+
+.enable-row{
+  pointer-events: auto;
+}
+
+.reassignement-controls {
+  display: flex;
+  justify-content: space-around;
+  /* align-items: center; */
+  margin-top: 16px;
+
+  input {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+  }
+}
+
+
+.edit-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+
+  .inputError{
+    border:1px solid red !important;
+    color: red !important;
+  }
+
+  .field-disabled{
+  pointer-events: none;   /* disables click */
+  opacity: 0.5;           /* looks disabled */
+  
+  }
+
+app-vt-ng-select{
+  max-width:100px ;
+  .custom-select{
+    .select-box{
+      border: 1px solid #ddd;
+    border-radius: 3px;
+    }
+  }
+}

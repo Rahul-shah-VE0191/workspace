@@ -1,0 +1,51 @@
+<div class="india-map-container">
+  <!-- Map Header -->
+  <div class="map-header">
+    <h2 class="map-title">India Population Map</h2>
+    <div class="map-controls">
+      <button class="btn-control" (click)="zoomIn()" title="Zoom In">
+        <span class="material-icons">add</span>
+      </button>
+      <button class="btn-control" (click)="zoomOut()" title="Zoom Out">
+        <span class="material-icons">remove</span>
+      </button>
+      <button class="btn-control" (click)="resetMap()" title="Reset View">
+        <span class="material-icons">home</span>
+      </button>
+      <!-- <button class="btn-control" (click)="toggleLegend()" title="Toggle Legend">
+        <span class="material-icons">map</span>
+      </button> -->
+    </div>
+  </div>
+
+  <!-- Map Wrapper -->
+  <div class="map-wrapper">
+    <!-- Leaflet Map -->
+    <div leaflet 
+         [leafletOptions]="options" 
+         (leafletMapReady)="onMapReady($event)" 
+         class="leaflet-map">
+    </div>
+
+    <!-- Hover Info Panel -->
+    <!-- <div class="hover-info" *ngIf="showHoverInfo && hoveredStateName">
+      <h3 class="hover-state-name">{{ hoveredStateName }}</h3>
+      <p class="hover-population">
+        Population: {{ hoveredPopulation | number }}
+      </p>
+    </div> -->
+
+    <!-- Legend -->
+    <!-- <div class="map-legend" *ngIf="showLegend">
+      <div class="legend-header">
+        <span class="legend-title">Population</span>
+      </div>
+      <div class="legend-items">
+        <div class="legend-item" *ngFor="let item of legendItems">
+          <span class="legend-color" [style.background-color]="item.color"></span>
+          <span class="legend-label">{{ item.label }}</span>
+        </div>
+      </div>
+    </div> -->
+  </div>
+</div>

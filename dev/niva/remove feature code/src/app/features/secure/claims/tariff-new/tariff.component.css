@@ -1,0 +1,539 @@
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    outline: none;
+    border: 2px solid transparent;
+    padding: 10px;
+}
+
+.table-container:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 5px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.sort-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-dropdown {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.advanced-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+.main-header th,
+.sub-header th {
+    padding: 12px 8px;
+    text-align: center;
+    border: 1px solid #ddd;
+    background-color: #f5f5f5;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.section-header {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    font-size: 16px;
+}
+
+.row-controls {
+    background-color: #fff3e0;
+    color: #f57c00;
+    min-width: 120px;
+}
+
+.main-row,
+.sub-row {
+    border-bottom: 1px solid #ddd;
+}
+
+.main-row td,
+.sub-row td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+.editing-row {
+    background-color: #fff8e1;
+}
+
+.control-cell {
+    background-color: #fafafa;
+    text-align: center;
+}
+
+.control-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+
+.toggle-btn,
+.edit-btn,
+.delete-btn {
+    padding: 5px 8px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    min-width: 30px;
+    transition: all 0.2s;
+}
+
+.toggle-btn {
+    background-color: #2196f3;
+    color: white;
+}
+
+.toggle-btn.expanded {
+    background-color: #ff9800;
+}
+
+.edit-btn {
+    background-color: #4caf50;
+    color: white;
+}
+
+.edit-btn.editing {
+    background-color: #8bc34a;
+}
+
+.delete-btn {
+    background-color: #f44336;
+    color: white;
+}
+
+.toggle-btn:hover,
+.edit-btn:hover,
+.delete-btn:hover {
+    transform: scale(1.1);
+}
+
+.selected-cell {
+    background-color: #e3f2fd !important;
+    border: 2px solid #1976d2;
+}
+
+.cell-content {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background-color 0.2s;
+}
+
+.cell-content:hover {
+    background-color: #f5f5f5;
+}
+
+.cell-input,
+.cell-textarea,
+.cell-select {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.cell-input:focus,
+.cell-textarea:focus,
+.cell-select:focus {
+    border-color: #1976d2;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+.toggle-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 5px;
+}
+
+.toggle-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toggle-label {
+    font-size: 12px;
+    color: #666;
+    min-width: 60px;
+}
+
+.toggle-switch {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background-color: #f5f5f5;
+    color: #666;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.2s;
+}
+
+.toggle-switch.active {
+    background-color: #4caf50;
+    color: white;
+    border-color: #4caf50;
+}
+
+.toggle-switch:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.sub-row.hidden {
+    display: none;
+}
+
+.sub-row-content {
+    background-color: #fafafa;
+    padding: 15px;
+}
+
+.sub-row-details {
+    max-width: 100%;
+}
+
+.detail-section {
+    background-color: white;
+    padding: 10px;
+    border-radius: 4px;
+    border-left: 3px solid #2196f3;
+}
+
+.detail-section p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.add-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.add-btn:hover {
+    background-color: #45a049;
+}
+
+.no-data {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 30px;
+}
+
+.keyboard-hints {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-left: 3px solid #007bff;
+    color: #495057;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+@media (max-width: 1200px) {
+    .advanced-table {
+        font-size: 12px;
+    }
+
+    .main-header th,
+    .sub-header th {
+        padding: 8px 4px;
+    }
+
+    .main-row td,
+    .sub-row td {
+        padding: 6px 4px;
+    }
+}
+
+.btn-group {
+    button {
+        padding: 0.2rem 0.4rem;
+        margin: 0 0.5rem;      
+        border-radius: 4px;
+      
+        /* default background */
+        cursor: pointer;
+        transition: background 0.2s;
+
+    }
+    .btn-delete{
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        border: solid 1px red;
+        color: red;
+    }
+
+    app-toggle-switch {
+        margin: 0 0.5rem;
+    }
+}
+
+
+
+
+
+/* Highlight the active one */
+.btn-group button.active {
+    background: #4caf50;
+    /* change this to any color you like */
+    color: #fff;
+}
+
+.reassignement-solve {
+    font-size: 10px;
+    border-radius: 5px;
+    color: #307FF2;
+    padding: 0.2rem 0.4rem;
+    border: solid 1px #307ff2;
+    border-radius: 10px;
+}
+
+/* Hide native checkbox */
+.circle-checkbox input {
+    display: none;
+}
+
+/* Base circle */
+.circle-checkbox {
+    width: 22px;
+    height: 22px;
+    /* border-radius: 50%; */
+    /* background: #f7b4b4; */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    /* border: 1px solid rgb(255 130 130); */
+    transition: background 0.3s ease, border-color 0.3s ease;
+    font-size: 14px;
+    color: #f7b4b4;
+    /* icon color */
+}
+
+/* True (checked) state */
+.circle-checkbox.checked {
+    /* background: #8cd3b1; */
+    color: #8cd3b1;
+
+
+}
+
+.icon {
+    pointer-events: none;
+    /* clicking only toggles the label/input */
+    user-select: none;
+}
+
+/* Container for switch and label text */
+.toggle-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Switch outer wrapper */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 58px;
+    /* new width */
+    height: 24px;
+    /* new height */
+}
+
+/* Hide default checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Slider track */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #fff;
+    border: 2px solid rgb(255, 78, 78);
+    /* default red border */
+    border-radius: 24px;
+    transition: 0.3s;
+}
+
+/* Knob */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 15px;
+    /* 24 - padding(6) */
+    width: 18px;
+    left: 1px;
+    /* small padding */
+    bottom: 3px;
+    background-color: rgb(255, 78, 78);
+    /* default red knob */
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+/* Checked state: green border & knob */
+input:checked+.slider {
+    border-color: #4caf50;
+}
+
+input:checked+.slider:before {
+    background-color: #4caf50;
+    /* Move knob: 58 (width) – 18 (knob) – 6 (left/right padding) = ~34px */
+    transform: translateX(34px);
+}
+
+/* Label text */
+.state-text {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+
+.toggle-inline {
+    display: inline-flex;
+    /* keep everything on one line */
+    align-items: center;
+    /* vertical centering */
+    gap: 5px;
+    /* space between switch and text */
+}
+
+.state-text {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+
+.color-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: fixed; /* fixed to viewport */
+    top: 50%; /* center vertically */
+    right: 10px; /* align right side */
+    transform: translateY(-50%); /* keep perfect vertical center */
+    z-index: 99;
+
+    display: grid;
+    grid-template-columns: 1fr; /* default single column */
+    gap: 6px;
+    max-width: 260px;
+}
+
+/* When zoomed in / smaller screen, make it 2 columns */
+@media (max-width: 1600px) {
+    .color-list {
+        grid-template-columns: repeat(2, 1fr); /* 2 equal columns */
+        right: 10px; /* still right-aligned */
+        transform: translateY(-50%); /* keep center */
+    }
+}
+
+
+
+
+.color-list li {
+    color: white;
+    position: relative;
+    padding: 6px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: rgb(5, 5, 5);
+    transition: background-color 0.4s ease;
+    overflow: hidden;
+}
+
+/* gradient overlay + animation when active */
+.color-list li.active {
+    transform: scale(1.4);
+    border-radius: 6px;
+
+
+    background-image: linear-gradient(90deg,
+    rgba(48, 127, 242, 0.1) 0%,
+    rgba(48, 127, 242, 0.2) 49%,
+    rgba(48, 127, 242, 0.3) 100%);
+    /* background-size: 30vw 100%; */
+    animation: slidebg 2s linear infinite;
+    border-radius: inherit;
+}
+
+/* keyframes for sliding gradient */
+@keyframes slidebg {
+    to {
+        background-position: 30vw;
+    }
+}
+
+.split-container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+.pane {
+    overflow: auto;
+    min-width: 200px;
+
+}
+
+.divider {
+    width: 6px;
+    cursor: col-resize;
+    background: #ccc;
+}
+
+.divider:hover {
+    background: #999;
+}

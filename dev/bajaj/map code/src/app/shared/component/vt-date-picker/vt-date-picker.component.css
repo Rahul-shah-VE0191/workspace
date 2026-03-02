@@ -1,0 +1,45 @@
+.cell-input
+ {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.cell-input:focus
+ {
+  border-color: #1976d2;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+.date-input-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.date-input-wrapper input[type="date"] {
+  width: 100%;
+  padding: 8px 32px 8px 8px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+   position: absolute;
+
+  top: 20%;
+}
+
+.date-input-wrapper .calendar-icon {
+  position: absolute;
+  right: 8px;
+  top: 48%;
+  transform: translateY(-50%);
+  color: #666;
+  pointer-events: none;
+}
+
+

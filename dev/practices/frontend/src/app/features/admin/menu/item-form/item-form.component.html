@@ -1,0 +1,112 @@
+<div class="page-container fade-in">
+    <div class="page-header">
+        <div>
+            <h1>{{ isEditMode ? 'Edit' : 'Add' }} Menu Item</h1>
+            <p class="subtitle">Configure item details, price, and modifiers</p>
+        </div>
+        <button class="btn btn-secondary" routerLink="/admin/menu">
+            Cancel
+        </button>
+    </div>
+
+    <form [formGroup]="itemForm" (ngSubmit)="onSubmit()" class="form-layout">
+        <!-- Basic Info -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Item Details</h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label class="form-label">Item Name</label>
+                    <input type="text" formControlName="name" class="form-input" placeholder="e.g. Butter Chicken">
+                </div>
+                <div class="form-group full-width">
+                    <label class="form-label">Description</label>
+                    <textarea formControlName="description" class="form-textarea" rows="3"
+                        placeholder="Description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Price (₹)</label>
+                    <input type="number" formControlName="price" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select formControlName="categoryId" class="form-select">
+                        <option value="">Select Category</option>
+                        <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Spice Level</label>
+                    <select formControlName="spiceLevel" class="form-select">
+                        <option value="0">None</option>
+                        <option value="1">Mild 🌶️</option>
+                        <option value="2">Medium 🌶️🌶️</option>
+                        <option value="3">Hot 🌶️🌶️🌶️</option>
+                    </select>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="isVeg">
+                        <span>Vegetarian</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" formControlName="isActive">
+                        <span>Available</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modifiers -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Modifiers & Add-ons</h2>
+                <button type="button" class="btn btn-sm btn-secondary" (click)="addModifier()">
+                    + Add Modifier Group
+                </button>
+            </div>
+
+            <div formArrayName="modifiers" class="modifiers-list">
+                <div *ngFor="let mod of modifiers.controls; let i=index" [formGroupName]="i" class="modifier-card">
+                    <div class="modifier-header">
+                        <div class="form-group">
+                            <input type="text" formControlName="name" class="form-input"
+                                placeholder="Group Name (e.g. Choice of Bread)">
+                        </div>
+                        <button type="button" class="btn btn-sm btn-danger" (click)="removeModifier(i)">Remove</button>
+                    </div>
+
+                    <div class="modifier-settings">
+                        <div class="form-group">
+                            <label class="form-label">Min Select</label>
+                            <input type="number" formControlName="minSelect" class="form-input small-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Max Select</label>
+                            <input type="number" formControlName="maxSelect" class="form-input small-input">
+                        </div>
+                    </div>
+
+                    <div class="options-list" formArrayName="options">
+                        <label class="form-label">Options</label>
+                        <div *ngFor="let opt of getOptions(i).controls; let j=index" [formGroupName]="j"
+                            class="option-row">
+                            <input type="text" formControlName="name" class="form-input" placeholder="Option Name">
+                            <input type="number" formControlName="price" class="form-input small-input"
+                                placeholder="Price">
+                            <button type="button" class="btn-icon" (click)="removeOption(i, j)">×</button>
+                        </div>
+                        <button type="button" class="btn-link" (click)="addOption(getOptions(i))">+ Add Option</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" [disabled]="loading">
+                {{ loading ? 'Saving...' : 'Save Item' }}
+            </button>
+        </div>
+    </form>
+</div>

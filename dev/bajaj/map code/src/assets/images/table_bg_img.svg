@@ -1,0 +1,19 @@
+<svg width="170" height="170" viewBox="0 0 170 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.04">
+<path d="M155.833 155.833H14.1667" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path d="M120.417 155.833V42.5C120.417 29.1435 120.417 22.4652 116.267 18.316C112.118 14.1666 105.44 14.1666 92.0833 14.1666H77.9166C64.5601 14.1666 57.8819 14.1666 53.7326 18.316C49.5833 22.4652 49.5833 29.1435 49.5833 42.5V155.833" stroke="#1C274C" stroke-width="11"/>
+<path opacity="0.5" d="M148.75 155.833V60.2083C148.75 50.26 148.75 45.2859 146.362 41.7127C145.329 40.1659 144.001 38.8377 142.454 37.8041C138.881 35.4166 133.907 35.4166 123.958 35.4166" stroke="#1C274C" stroke-width="11"/>
+<path opacity="0.5" d="M21.25 155.833V60.2083C21.25 50.26 21.25 45.2859 23.6375 41.7127C24.6711 40.1659 25.9992 38.8377 27.5461 37.8041C31.1193 35.4166 36.0934 35.4166 46.0417 35.4166" stroke="#1C274C" stroke-width="11"/>
+<path d="M85 155.833V134.583" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path opacity="0.5" d="M70.8333 85H99.1666" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path opacity="0.5" d="M38.9583 77.9166H49.5833" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path opacity="0.5" d="M38.9583 99.1666H49.5833" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path opacity="0.5" d="M120.417 77.9166H131.042" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path opacity="0.5" d="M120.417 99.1666H131.042" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path opacity="0.5" d="M38.9583 56.6666H49.5833" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path opacity="0.5" d="M120.417 56.6666H131.042" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path opacity="0.5" d="M70.8333 106.25H99.1666" stroke="#1C274C" stroke-width="11" stroke-linecap="round"/>
+<path d="M85 63.75V35.4166" stroke="#1C274C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99.1666 49.5834H70.8333" stroke="#1C274C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

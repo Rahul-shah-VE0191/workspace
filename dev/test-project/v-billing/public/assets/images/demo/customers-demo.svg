@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Background -->
+  <rect width="400" height="300" fill="#F9FAFB" rx="8"/>
+  
+  <!-- Customer cards -->
+  <g transform="translate(50, 60)">
+    <rect width="80" height="100" fill="white" stroke="#E5E7EB" stroke-width="2" rx="8"/>
+    <circle cx="40" cy="35" r="20" fill="#4F46E5"/>
+    <text x="40" y="40" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">AC</text>
+    <rect x="15" y="65" width="50" height="6" fill="#E5E7EB" rx="2"/>
+    <rect x="20" y="80" width="40" height="6" fill="#E5E7EB" rx="2"/>
+  </g>
+  
+  <g transform="translate(160, 40)">
+    <rect width="80" height="100" fill="white" stroke="#E5E7EB" stroke-width="2" rx="8"/>
+    <circle cx="40" cy="35" r="20" fill="#10B981"/>
+    <text x="40" y="40" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">TS</text>
+    <rect x="15" y="65" width="50" height="6" fill="#E5E7EB" rx="2"/>
+    <rect x="20" y="80" width="40" height="6" fill="#E5E7EB" rx="2"/>
+  </g>
+  
+  <g transform="translate(270, 60)">
+    <rect width="80" height="100" fill="white" stroke="#E5E7EB" stroke-width="2" rx="8"/>
+    <circle cx="40" cy="35" r="20" fill="#F59E0B"/>
+    <text x="40" y="40" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">GS</text>
+    <rect x="15" y="65" width="50" height="6" fill="#E5E7EB" rx="2"/>
+    <rect x="20" y="80" width="40" height="6" fill="#E5E7EB" rx="2"/>
+  </g>
+  
+  <!-- Connection lines -->
+  <g stroke="#4F46E5" stroke-width="2" stroke-dasharray="5,5" fill="none">
+    <path d="M 130,110 Q 200,90 200,90"/>
+    <path d="M 270,110 Q 200,90 200,90"/>
+  </g>
+  
+  <!-- Title -->
+  <text x="200" y="210" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1F2937" text-anchor="middle">Customer Management</text>
+  <text x="200" y="235" font-family="Arial, sans-serif" font-size="12" fill="#6B7280" text-anchor="middle">Track all your customers in one place</text>
+</svg>

@@ -1,0 +1,85 @@
+<div class="auth-container">
+    <div class="auth-card fade-in">
+        <div class="auth-header">
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="12" fill="url(#gradient)" />
+                    <path d="M24 14L14 20V28L24 34L34 28V20L24 14Z" fill="white" />
+                    <defs>
+                        <linearGradient id="gradient" x1="0" y1="0" x2="48" y2="48">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#8b5cf6" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1>Create Account</h1>
+            <p>Join us to start ordering delicious food</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+            <div class="form-group">
+                <label for="name" class="form-label">Full Name</label>
+                <input id="name" type="text" formControlName="name" class="form-input"
+                    [class.error]="name?.invalid && name?.touched" placeholder="Enter your full name" />
+                <div class="form-error" *ngIf="name?.invalid && name?.touched">
+                    <span *ngIf="name?.errors?.['required']">Name is required</span>
+                    <span *ngIf="name?.errors?.['minlength']">Name must be at least 2 characters</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input id="email" type="email" formControlName="email" class="form-input"
+                    [class.error]="email?.invalid && email?.touched" placeholder="Enter your email" />
+                <div class="form-error" *ngIf="email?.invalid && email?.touched">
+                    <span *ngIf="email?.errors?.['required']">Email is required</span>
+                    <span *ngIf="email?.errors?.['email']">Please enter a valid email</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input id="phone" type="tel" formControlName="phone" class="form-input"
+                    [class.error]="phone?.invalid && phone?.touched" placeholder="10-digit mobile number" />
+                <div class="form-error" *ngIf="phone?.invalid && phone?.touched">
+                    <span *ngIf="phone?.errors?.['required']">Phone is required</span>
+                    <span *ngIf="phone?.errors?.['pattern']">Enter a valid 10-digit number</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input id="password" type="password" formControlName="password" class="form-input"
+                    [class.error]="password?.invalid && password?.touched" placeholder="Create a password" />
+                <div class="form-error" *ngIf="password?.invalid && password?.touched">
+                    <span *ngIf="password?.errors?.['required']">Password is required</span>
+                    <span *ngIf="password?.errors?.['minlength']">Password must be at least 6 characters</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input id="confirmPassword" type="password" formControlName="confirmPassword" class="form-input"
+                    [class.error]="confirmPassword?.invalid && confirmPassword?.touched"
+                    placeholder="Re-enter your password" />
+                <div class="form-error" *ngIf="registerForm.errors?.['mismatch'] && confirmPassword?.touched">
+                    Passwords do not match
+                </div>
+            </div>
+
+            <div class="form-error" *ngIf="error">
+                {{ error }}
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+                <span *ngIf="!loading">Create Account</span>
+                <span *ngIf="loading" class="spinner-small"></span>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a routerLink="/login" class="link">Sign in</a></p>
+        </div>
+    </div>
+</div>

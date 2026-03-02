@@ -1,0 +1,50 @@
+<div *ngIf="isLoading" class="loaderbox">
+    <div class="spinner-border text-primary" role="status"></div>
+    <div class="pt-2">
+    <span class="visible text-white f16">
+      {{loadingMessage}}
+    </span>
+    </div>
+</div>
+
+
+<!-- Modal Submit Successfully-->
+<div class="modal fade show overLayOpacity" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="submitSuccessfulImgPopUp">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header modalHeader py-2 px-1">
+                <h5 class="modal-title ps-2 f12 text-white">{{'COMMON.FETCH_DETAILS' | translate}}</h5>
+                <!--        <a type="button" class="popUpClose" (click)="closeSubmitSuccessfully()">-->
+                <!--          <img src="assets/images/close_popup.svg" width="16" alt="">-->
+                <!--        </a>-->
+            </div>
+            <div class="modal-body pb-3">
+                <div class="row gy-1 gx-2">
+                    <div class="col-sm-12 col-lg-12 mb-4 ">
+                        <div class="w-100 floatLeft text-center">
+                            <h4 class="mb-0 f20 ">
+                                {{ loadingImgMessage }}
+                                <!--                                <div class="col-lg-12 mt-3 mb-3 text-center ">-->
+                                <!--                                    <img src="assets/images/data_download.gif" alt="" width="143">-->
+                                <!--                                </div>-->
+
+                                <div class="col-lg-12 mt-3 mb-3 text-center">
+                                    <img src="assets/images/data_download.gif" alt="" style="max-width: 100%; height: auto;">
+                                </div>
+
+                            </h4>
+                        </div>
+                    </div>
+                    <!--                    <div class=" col-sm-12 col-lg-12 mt-3 mb-1 text-center">-->
+                    <!--                        <button type="submit" class="btn primaryBtn px-4" (click)="closeSubmitSuccessfullyImg()">Ok</button>-->
+                    <!--                    </div>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

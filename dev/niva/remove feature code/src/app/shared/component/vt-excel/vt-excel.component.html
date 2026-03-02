@@ -1,0 +1,52 @@
+<div class="grid-container">
+  <div class="grid-wrapper">
+ <div style="width: 1100px;">
+  <div class="claimNumber">
+    <h5>Claim Number : <strong>{{claimNumber}}</strong></h5>
+  </div>
+  <div class="toolbar">    
+    <div class="button-group">
+      <!-- <button class="btn btn-sm btn-primary" (click)="addRow()">Add Row</button>
+      <button class="btn btn-sm btn-danger" (click)="deleteSelectedRows()">Delete Selected</button> -->
+      <button class="btn btn-sm btn-success" (click)="exportToExcel()">Export to Excel</button>
+      <button class="btn btn-sm btn-info" (click)="exportToCSV()">Export to CSV</button>
+    </div>
+  </div>
+
+  <ag-grid-angular
+    class="ag-theme-alpine"
+    [rowData]="rowData"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [pagination]="pagination"
+      [pinnedBottomRowData]="pinnedBottomRowData"
+    [paginationPageSize]="paginationPageSize"
+    [rowSelection]="'multiple'"
+      (cellValueChanged)="onCellValueChanged()"
+    (gridReady)="onGridReady($event)"
+    style="height: 700px;">
+  </ag-grid-angular>
+  </div>
+
+
+    <!-- CATEGORY FILTER -->
+  <div class="category-panel">
+    <h6>Categories</h6>
+
+    <div *ngFor="let cat of categories" class="category-item">
+      <input
+        type="checkbox"
+        [checked]="selectedCategories.has(cat)"
+        (change)="onCategoryChange(cat, $event)"
+      />
+      <label>{{ cat }}</label>
+    </div>
+
+    <button class="btn btn-sm btn-secondary mt-2"
+            (click)="clearCategoryFilter()">
+      Clear
+    </button>
+  </div>
+  </div>
+ 
+</div>

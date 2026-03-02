@@ -1,0 +1,63 @@
+<div class="container-fluid footerSpace">
+    <div class="row ColP_less ps-2 pe-2">
+        <div class="col col-sm-12 col-md-12 col-lg-12 mb-2">
+            <div class="whiteBox shadow w-100 Advanced_Search py-2 pe-2">
+                <form [formGroup]="responseSearchForm" (ngSubmit)="submitPolicyInfo()">
+                    <div class="row ms-0 ps-2 gy-2 gx-2">
+                        <div class="col-sm-12 col-md-5 col-lg-3">
+                            <div class="form-group">
+                                <input type="text" class="form-control withIcon"
+                                       placeholder="{{'REPORT.CLAIM_PORTAL_ID' | translate}}"
+                                       formControlName="searchTerm">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-5 col-lg-3">
+                            <div class="form-group">
+                                <select class="form-control" formControlName="searchType">
+                                    <option value="all" DISABLED>{{ 'REPORT.ENTITY_TO_SEARCH' | translate }}</option>
+                                    <option value="patientName">{{ 'REPORT.PML' | translate }}</option>
+                                    <option value="hospitalName">{{ 'REPORT.BILL_TARIFF' | translate }}</option>
+                                    <option value="initimationNumber">{{ 'REPORT.VNEURON' | translate }}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col ">
+                            <div class="form-group">
+                                <input type="checkbox" class="mt-2"
+                                       placeholder="{{'REPORT.CLAIM_PORTAL_ID' | translate}}"
+                                       formControlName="searchCheck">
+                                Wanna fetch it's history too
+                            </div>
+                        </div>
+                        <div class="col">
+                            <button routerLink="./create-claim" class="btn primaryBtn floatRight px-3 f12 py-1 ">
+                                {{ 'BUTTON.BUTTON_NEW_CLAIM' | translate }}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row ColP_less ps-2 pe-2">
+        <div class="col col-sm-12 col-md-12 col-lg-12 mb-2">
+            <div class="whiteBox shadow w-100 py-2 px-3 position-relative">
+                <div class="row justify-content-between mt-1 mb-2">
+                    <div class="col-sm-12 col-md-auto align-content-center">
+                        <div class="title text-black"> {{ 'REPORT.REQUEST_RESPONSE_LOG_REPORT' | translate }}</div>
+                    </div>
+                </div>
+                <app-table
+                        [columns]="responseLogReportListHeader"
+                        [data]="responseLogReportData"
+                        [totalRecords]="totalRecords"
+                        [pageSize]="pageSize"
+                        [currentPage]="pageNo"
+                        (onFetchData)="onTableFetchData($event)"
+                        (pageChange)="onClaimListPageChange($event)">
+                </app-table>
+            </div>
+        </div>
+    </div>
+</div>

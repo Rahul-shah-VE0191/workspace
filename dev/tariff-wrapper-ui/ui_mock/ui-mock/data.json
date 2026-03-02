@@ -1,0 +1,29 @@
+{
+  "hospitals": [
+    {
+      "hospital_code": "HOS-21688",
+      "total_claims": 124,
+      "unique_items": 86,
+      "mapped_pct": 64
+    }
+  ],
+  "items": [
+    {
+      "item_name": "Alpha Bed Charges per day",
+      "category": "Medical Equipment",
+      "usage": 124,
+      "claims": 86,
+      "avg": 80,
+      "mapped": true
+    },
+    {
+      "item_name": "Consultation IP CVTS",
+      "category": "Doctor Fees",
+      "usage": 40,
+      "claims": 40,
+      "avg": 630,
+      "mapped": false
+    }
+  ]
+}
+

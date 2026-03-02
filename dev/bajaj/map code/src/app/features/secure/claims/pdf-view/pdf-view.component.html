@@ -1,0 +1,15 @@
+<div class="pdf-wrapper">
+    <div class="annotations">
+        <h3>Annotations</h3>
+        <ul>
+            <li
+                    *ngFor="let annotation of annotations"
+                    (click)="scrollToAnnotation(annotation)"
+            >
+                {{ annotation.name }}
+            </li>
+        </ul>
+    </div>
+
+    <div #pdfContainer class="pdf-container"></div>
+</div>

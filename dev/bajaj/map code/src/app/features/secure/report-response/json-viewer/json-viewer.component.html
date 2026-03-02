@@ -1,0 +1,100 @@
+<div class="json-viewer-container">
+  <div class="json-viewer-header">
+    @if(title){
+    <h3>{{ title }}</h3>
+    }
+
+    <div class="controls">
+      <!-- New Prettify and Copy buttons -->
+      <button (click)="prettifyJson()" class="btn btn-sm btn-primary" title="Prettify JSON">
+        <span>✨</span> Prettify
+      </button>
+      <button (click)="copyToClipboard()" class="btn btn-sm btn-success" title="Copy JSON">
+        <span>📋</span> Copy
+      </button>
+      <button (click)="expandAll()" class="btn btn-sm" title="Expand All">
+        <span>⊞</span> Expand All
+      </button>
+      <button (click)="collapseAll()" class="btn btn-sm" title="Collapse All">
+        <span>⊟</span> Collapse All
+      </button>
+    </div>
+  </div>
+
+  <!-- Display raw input initially -->
+  <div class="raw-data-display" *ngIf="!isPrettified">
+    <pre class="raw-content">{{ rawDataString }}</pre>
+  </div>
+
+  <!-- Prettified JSON view -->
+  <div *ngIf="isPrettified">
+    <div class="search-bar">
+      <div class="search-input-wrapper">
+        <input type="text" [(ngModel)]="searchQuery" (input)="onSearch()" placeholder="Search in JSON..."
+          class="search-input" />
+        <button *ngIf="searchQuery" (click)="clearSearch()" class="clear-btn" title="Clear">
+          ✕
+        </button>
+      </div>
+
+      <div class="search-navigation" *ngIf="totalMatches > 0">
+        <span class="match-counter">
+          {{ currentMatchIndex + 1 }} / {{ totalMatches }}
+        </span>
+        <button (click)="previousMatch()" class="nav-btn" title="Previous (↑)">
+          ↑
+        </button>
+        <button (click)="nextMatch()" class="nav-btn" title="Next (↓)">
+          ↓
+        </button>
+      </div>
+
+      <div class="no-results" *ngIf="searchQuery && totalMatches === 0">
+        No matches found
+      </div>
+    </div>
+
+    <div class="json-content" #jsonContainer>
+      <div *ngFor="let node of nodes; let i = index" [id]="'node-' + i" class="json-line"
+        [class.highlighted]="node.isHighlighted" [class.current-match]="isCurrentMatch(node)"
+        [style.padding-left.px]="node.level * 20">
+
+        <span class="toggle-icon" *ngIf="node.type === 'object' || node.type === 'array'" (click)="toggleNode(node)">
+          {{ node.isExpanded ? '▼' : '▶' }}
+        </span>
+
+        <span class="toggle-placeholder" *ngIf="node.type !== 'object' && node.type !== 'array'">
+        </span>
+
+        <span class="json-key">"{{ node.key }}"</span>
+        <span class="json-colon">:</span>
+
+        <span *ngIf="node.type === 'object' || node.type === 'array'" class="json-bracket">
+          {{ node.type === 'array' ? '[' : '{' }}
+          <span class="json-size">{{ getObjectSize(node.value) }}</span>
+        </span>
+
+        <span *ngIf="node.type === 'string'" class="json-string">
+          {{ getValueDisplay(node.value, node.type) }}
+        </span>
+
+        <span *ngIf="node.type === 'number'" class="json-number">
+          {{ getValueDisplay(node.value, node.type) }}
+        </span>
+
+        <span *ngIf="node.type === 'boolean'" class="json-boolean">
+          {{ getValueDisplay(node.value, node.type) }}
+        </span>
+
+        <span *ngIf="node.value === null" class="json-null">
+          null
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification for copy -->
+  <div class="toast" *ngIf="showToast" [class.show]="showToast">
+    {{ toastMessage }}
+  </div>
+</div>

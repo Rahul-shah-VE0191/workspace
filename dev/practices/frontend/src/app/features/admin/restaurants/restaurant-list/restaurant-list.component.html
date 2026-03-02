@@ -1,0 +1,58 @@
+<div class="page-container fade-in">
+    <div class="page-header">
+        <div>
+            <h1>Restaurants</h1>
+            <p class="subtitle">Manage your restaurant locations and settings</p>
+        </div>
+        <button class="btn btn-primary" (click)="toggleForm()">
+            ➕ Add Restaurant
+        </button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading restaurants...</p>
+    </div>
+
+    <!-- Restaurant Grid -->
+    <div *ngIf="!loading && restaurants.length > 0" class="restaurant-grid">
+        <div *ngFor="let restaurant of restaurants" class="restaurant-card" [class.inactive]="!restaurant.isActive">
+            <div class="card-image">
+                <div class="placeholder-img">{{ restaurant.name.charAt(0) }}</div>
+                <span class="status-badge" [class.active]="restaurant.isActive">
+                    {{ restaurant.isActive ? 'Open' : 'Closed' }}
+                </span>
+            </div>
+
+            <div class="card-content">
+                <h3>{{ restaurant.name }}</h3>
+                <span class="stat-label">Delivery Fee</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">{{ restaurant.settings.deliveryRadius }}km</span>
+                <span class="stat-label">Delivery Radius</span>
+            </div>
+            <div class="restaurant-footer">
+                <button class="btn btn-sm btn-secondary" (click)="editRestaurant(restaurant)">
+                    ✏️ Edit
+                </button>
+                <button class="btn btn-sm btn-danger" (click)="deleteRestaurant(restaurant._id)">
+                    🗑️ Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<!-- Empty State -->
+<div *ngIf="!loading && restaurants.length === 0" class="empty-state">
+    <div class="empty-icon">🏪</div>
+    <h3>No Restaurants Yet</h3>
+    <p>Get started by adding your first restaurant</p>
+    <button class="btn btn-primary" (click)="toggleForm()">
+        Add Restaurant
+    </button>
+</div>

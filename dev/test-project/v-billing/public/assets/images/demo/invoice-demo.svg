@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Background -->
+  <rect width="400" height="300" fill="#F9FAFB" rx="8"/>
+  
+  <!-- Invoice icon background -->
+  <rect x="150" y="50" width="100" height="130" fill="white" stroke="#E5E7EB" stroke-width="2" rx="4"/>
+  
+  <!-- Invoice header -->
+  <rect x="150" y="50" width="100" height="30" fill="#4F46E5" rx="4 4 0 0"/>
+  <text x="200" y="70" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">INVOICE</text>
+  
+  <!-- Invoice lines -->
+  <g fill="#E5E7EB">
+    <rect x="160" y="95" width="80" height="6" rx="2"/>
+    <rect x="160" y="110" width="60" height="6" rx="2"/>
+    <rect x="160" y="125" width="70" height="6" rx="2"/>
+    <rect x="160" y="140" width="50" height="6" rx="2"/>
+  </g>
+  
+  <!-- Total -->
+  <rect x="160" y="155" width="80" height="15" fill="#10B981" rx="2"/>
+  <text x="200" y="166" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="white" text-anchor="middle">$1,234.00</text>
+  
+  <!-- Floating elements -->
+  <g transform="translate(60, 100)">
+    <circle cx="0" cy="0" r="20" fill="#FEF3C7"/>
+    <text x="0" y="5" font-family="Arial, sans-serif" font-size="16" fill="#F59E0B" text-anchor="middle">$</text>
+  </g>
+  
+  <g transform="translate(320, 80)">
+    <circle cx="0" cy="0" r="20" fill="#DBEAFE"/>
+    <text x="0" y="5" font-family="Arial, sans-serif" font-size="16" fill="#3B82F6" text-anchor="middle">✓</text>
+  </g>
+  
+  <!-- Title -->
+  <text x="200" y="230" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1F2937" text-anchor="middle">Invoice Management</text>
+  <text x="200" y="255" font-family="Arial, sans-serif" font-size="12" fill="#6B7280" text-anchor="middle">Create, track, and manage invoices easily</text>
+</svg>

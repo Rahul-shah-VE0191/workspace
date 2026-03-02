@@ -1,0 +1,139 @@
+<h5>Update Insurer Illness</h5>
+
+@if (procedureNames.length > 0) {
+<div class="container mt-4 insurerCodeModal">
+  <form [formGroup]="procedureForm" (ngSubmit)="onSubmit()">
+
+    <!-- Form Array for Procedures -->
+
+    <div formArrayName="procedures" class="procedures-container">
+      <!-- Loop through each procedure in the FormArray -->
+      <div *ngFor="let procedureGroup of proceduresArray.controls; let i = index" [formGroupName]="i"
+        class="procedure-item mb-4 p-3 border rounded">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="mb-0">Procedure {{ i + 1 }}</h6>
+
+          <div class="d-flex align-items-end">
+            <span class="badge bg-warning  text-white me-2 ">
+              {{ procedureLevels[i+ 1] }}
+            </span>
+            <!-- <button type="button" class="btn btn-danger btn-sm" 
+              (click)="removeProcedure(i)" title="Remove Procedure">
+              <i class="fas fa-trash text-danger"></i>
+            </button> -->
+            <div (click)="removeProcedure(i)" title="Remove Procedure" *ngIf="proceduresArray.length > 1">                 
+              <i class="fas fa-trash text-danger"></i>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <!-- Procedure Name Dropdown -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label f14 text-black mb-2">
+              Procedure Name <span class="text-danger">*</span>
+            </label>
+            <app-vt-ng-select formControlName="procedureName" [items]="getAvailableProcedureNames(i)" bindLabel="label"
+              bindValue="value"  placeholder="Select Procedure"
+              [searchable]="true" [clearable]="true"
+              [class.is-invalid]="isFieldInvalid(i, 'procedureName') || isProcedureDuplicated(i)" class="w-100">
+            </app-vt-ng-select>
+            @if( getProcedureCode(proceduresArray.at(i).get('procedureName')?.value)){
+            <span class="badge bg-secondary text-white my-2 p-2 ">{{ getProcedureCode(proceduresArray.at(i).get('procedureName')?.value) }}</span>
+          }
+            <!-- Error Messages for Procedure Name -->
+            <div class="invalid-feedback d-block"
+              *ngIf="isFieldInvalid(i, 'procedureName') || isProcedureDuplicated(i)">
+              {{ getFieldError(i, 'procedureName') }}
+            </div>
+          </div>
+
+          <!-- ICD Code Dropdown -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label f14 text-black mb-2">
+              ICD Code <span class="text-danger">*</span>
+            </label>
+            <app-vt-ng-select formControlName="icdCode" [items]="getAvailableIllness(i)" bindLabel="label" bindValue="value"
+              placeholder="Select ICD Code" [searchable]="true" [clearable]="true"
+              [disabled]="!procedureGroup.get('procedureName')?.value" [class.is-invalid]="isFieldInvalid(i, 'icdCode')"
+              class="w-100">
+            </app-vt-ng-select>
+
+            <!-- Error Messages for ICD Code -->
+            <div class="invalid-feedback d-block" *ngIf="isFieldInvalid(i, 'icdCode')">
+              {{ getFieldError(i, 'icdCode') }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add New Procedure Button -->
+
+    @if(procedureForm.value?.procedures.length <= 3){ <div class="mb-3 d-flex justify-content-end ">
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addProcedure()"
+        [disabled]="isAddButtonDisabled()">
+        <i class="fas fa-plus"></i> Add Another Procedure
+      </button>
+      <small class="text-muted ms-2" *ngIf="proceduresArray.length >= procedureNames.length">
+        All available procedures have been added
+      </small>
+</div>
+}
+
+
+<!-- Form-level Error Messages -->
+<div class="alert alert-danger" *ngIf="procedureForm.errors?.['duplicateProcedures'] && procedureForm.touched">
+  <i class="fas fa-exclamation-triangle"></i>
+  Please ensure all procedure names are unique.
+</div>
+
+<!-- Buttons -->
+<div class="d-flex justify-content-end gap-2 mt-4">
+  <button type="submit" class="btn btn-primary" [disabled]="procedureForm.invalid">
+    <i class="fas fa-save"></i> Submit
+  </button>
+  <button type="button" class="btn btn-secondary" (click)="onCancel()">
+    <i class="fas fa-times"></i> Cancel
+  </button>
+  <button type="button" class="btn btn-outline-warning" (click)="resetForm()">
+    <i class="fas fa-undo"></i> Reset
+  </button>
+</div>
+
+</form>
+</div>
+}
+@else {
+<div class="container mt-4 insurerCodeModal">
+  <!-- Skeleton Loader UI -->
+  <div class="procedure-item mb-4 p-3 border rounded">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="skeleton skeleton-text" style="width: 100px; height: 20px;"></div>
+      <div class="skeleton skeleton-btn-sm"></div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label f14 text-black mb-2">Procedure Name</label>
+        <div class="skeleton skeleton-input"></div>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label class="form-label f14 text-black mb-2">ICD Code</label>
+        <div class="skeleton skeleton-input"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mb-3 d-flex justify-content-end">
+    <div class="skeleton skeleton-btn" style="width: 180px;"></div>
+  </div>
+
+  <div class="d-flex gap-2 mt-4 justify-content-end">
+    <div class="skeleton skeleton-btn"></div>
+    <div class="skeleton skeleton-btn"></div>
+    <div class="skeleton skeleton-btn"></div>
+  </div>
+</div>
+}

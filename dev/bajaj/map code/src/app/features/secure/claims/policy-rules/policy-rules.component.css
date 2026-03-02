@@ -1,0 +1,48 @@
+.policy-lable {
+    display: flex;
+    justify-content: space-between;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    /* space between inputs */
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 4px 10px;
+    background: #f6f6f6
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    /* label on top of input */
+    flex: 1;
+    /* evenly distribute */
+    min-width: 130px;
+    /* prevent shrinking too much */
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input {
+    padding: 3px 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.error small {
+    color: red;
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.copaySubmit {
+    display: flex;
+    justify-content: flex-end;
+    flex-direction: column;
+    gap: 5px;
+}

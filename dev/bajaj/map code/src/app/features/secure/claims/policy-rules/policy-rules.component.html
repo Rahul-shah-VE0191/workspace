@@ -1,0 +1,520 @@
+@if(isShowWarningText){
+<div class="p-2 alert alert-danger d-flex align-items-center  alert-dismissible fade show" role="alert">
+   <img src="../../../../../assets/images/icons8-warning-48.png"  width="24" height="24" class="img-fluid">
+  <span class="f-14">
+On updating room co-pay manually, kindly ensure to review all associated master categories before adjudicating and pushing to maximus.
+  </span>
+   <button type="button" class="btn-close py-3" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+}
+
+
+<div class="row gx-2">
+    <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+        <div class="whiteBox shadow w-100 py-2 px-3">
+            <div class="row justify-content-between mt-1 mb-2">
+                <div class="col-sm-12 col-md-12 col-md-auto policy-lable">
+                    <div class="col-md-auto policy-lable">
+                        <div class="title text-black">Policy Rules</div>
+                        <div>
+                            <form [formGroup]="copayForm" novalidate class="form-row mx-3">
+                                <div class="form-field">
+                                    <label>Zonal Copay</label>
+                                    <input type="number" formControlName="zonal_copay" max="100"
+                                        [ngClass]="{'is-invalid error': f['zonal_copay'].touched && f['zonal_copay'].invalid}" />
+                                    <div class="invalid-feedback "
+                                        *ngIf="f['zonal_copay'].touched && f['zonal_copay'].invalid">
+                                        <div *ngIf="f['zonal_copay'].errors?.['max']">Value cannot exceed 100.</div>
+                                        <div *ngIf="f['zonal_copay'].errors?.['pattern']">Only positive numbers allowed.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label>Mandatory Copay</label>
+                                    <input type="number" formControlName="mandatory_copay" max="100"
+                                        [ngClass]="{'is-invalid error': f['mandatory_copay'].touched && f['mandatory_copay'].invalid}" />
+                                    <div class="invalid-feedback"
+                                        *ngIf="f['mandatory_copay'].touched && f['mandatory_copay'].invalid">
+                                        <div *ngIf="f['mandatory_copay'].errors?.['max']">Value cannot exceed 100.</div>
+                                        <div *ngIf="f['mandatory_copay'].errors?.['pattern']">Only positive numbers
+                                            allowed.</div>
+                                    </div>
+                                </div>
+
+                              
+                                <div class="form-field">
+                                    <label>Voluntary Copay</label>
+                                    <input type="number" formControlName="voluntary_discount" max="100"
+                                        [ngClass]="{'is-invalid error': f['voluntary_discount'].touched && f['voluntary_discount'].invalid}" />
+                                    <div class="invalid-feedback"
+                                        *ngIf="f['voluntary_discount'].touched && f['voluntary_discount'].invalid">
+                                        <div *ngIf="f['voluntary_discount'].errors?.['max']">Value cannot exceed 100.
+                                        </div>
+                                        <div *ngIf="f['voluntary_discount'].errors?.['pattern']">Only positive numbers
+                                            allowed.</div>
+                                    </div>
+                                </div>
+                                  <div class="form-field">
+                                    <label>Room Co-pay </label>
+                                    <input type="number" formControlName="proportionate_discount" max="100"
+                                        [ngClass]="{'is-invalid error': f['proportionate_discount'].touched && f['proportionate_discount'].invalid}" />
+                                    <div class="invalid-feedback"
+                                        *ngIf="f['proportionate_discount'].touched && f['proportionate_discount'].invalid">
+                                        <div *ngIf="f['proportionate_discount'].errors?.['max']">Value cannot exceed
+                                            100.</div>
+                                        <div *ngIf="f['proportionate_discount'].errors?.['pattern']">Only positive
+                                            numbers allowed.</div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="copaySubmit">
+                        <button class="second_button floatRight py-1 px-2 "
+                            [ngClass]="{'disabled':shareClaimdataService.isButtonDisabled()}" type="button"
+                            (click)="reAssinment()">
+                            <img src="assets/images/clipboard-check.svg" alt="Edit">
+                        </button>                      
+                        <button type="submit" (click)="onSubmitMousDiscount()" [disabled]="this.copayForm.invalid"
+                            class="btn btn-sm primaryBtn">Adjudicate</button>
+
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-6 col-md-auto">
+                    <a class="primaryBtn floatRight py-1 px-2" type="button" data-bs-toggle="modal"
+                        data-bs-target="#exampleModal" (click)="savePolicyRulesData($event)"
+                        *ngIf="billTariffPmlAmountList && billTariffPmlAmountList.length > 0">Save</a>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table tableBox fulltable tableFirstTdSmall table-fixed table-fixed-new mb-0">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th class="thColorChange w-3 text-normal">&nbsp;</th>
+                            <th class="w-10 text-normal">Master Category</th>
+                            <th class="thColorChange w-10 text-normal">Tariff Approved Amount</th>
+                            <th class=" w-10 text-normal">MOU Discount</th>
+                            <th class="thColorChange w-10 text-normal">Room Co-pay</th>
+                            <th class="w-10 text-normal">Co-pay </th>
+                            <!-- <th class="w-10 text-normal">Patient Payable Deductions</th>
+                            <th class="w-10 text-normal">Hospital Payable Deductions</th> -->
+                            <th class="thColorChange w-10 text-normal">Final Policy Approved Amount</th>
+                            <th class="w-12 text-normal">Remarks</th>
+                            <th class="thColorChange w-5 text-normal">Edit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (pmlTariffMergedData && pmlTariffMergedData.length > 0) {
+                        <ng-container *ngFor="let masterCategoryData of pmlTariffMergedData;
+                                     let i = index; trackBy: trackByCategoryName">
+                            <tr data-toggle="collapse" [attr.data-target]="'#demo' + i"
+                                class="accordion-toggle lightBgColor collapsed"  #collapseBtn>
+                                <td class="thColorChange">
+                                    <button class="btn TablAccBtn"></button>
+                                </td>
+                                <td>{{ masterCategoryData.category_name }}</td>
+                                <td class="thColorChange">
+                                    ₹ {{ roundAmount(masterCategoryData.tariffAmount).toLocaleString('en-IN') }}
+                                </td>
+                                <td (click)="editCell(i)">
+                                    <span *ngIf="editRowPerIndex == i">
+                                        <input type="number" step="1" min="0" max="100"
+                                            (keydown)="blockInvalidKey($event, masterCategoryData.mouAmountApplied)"
+                                            class="form-control f12 tariffInput mt-1" (click)="stopPropagation($event)"
+                                            [(ngModel)]="masterCategoryData.mouAmountApplied"  name="mouAmountApplied">
+                                    </span>
+                                    <span>
+                                     {{masterCategoryData?.mou ? (masterCategoryData.mou | truncateDecimal) : 0}}%
+                                        / ₹ {{ roundAmount(masterCategoryData.amountAfterMou).toLocaleString('en-IN') }}
+                                    </span>
+                                </td>
+                                <td class="thColorChange">
+                                    <!-- <span *ngIf="editRowPerIndex == i">
+                                        <input type="number" step="1" min="0" max="100"
+                                            class="form-control f12 tariffInput mt-1" (click)="stopPropagation($event)"
+                                            (blur)="blueValueChanges(masterCategoryData, $event, 'roomProportionalDiscount', i)"
+                                            (keydown)="blockInvalidKey($event, masterCategoryData.roomProportionalDiscount)"
+                                            [value]="masterCategoryData.insurer_roomProportionalDiscount ?? masterCategoryData.roomProportionalDiscount"
+                                            name="roomProportionalDiscount">
+                                    </span>
+                                    <span>
+                                        @if(masterCategoryData.insurer_roomProportionalDiscount_amount){
+                                        {{masterCategoryData.insurer_roomProportionalDiscount}}% | Discount:
+                                        ₹{{masterCategoryData.insurer_roomProportionalDiscount_amount}} | After:
+                                        ₹{{masterCategoryData.insurer_roomProportionalDiscount_amountAfterDiscount}}
+                                        }@else{
+                                        ₹ {{
+                                        roundAmount(masterCategoryData.roomProportionalDiscount).toLocaleString('en-IN')
+                                        }}
+                                        }
+                                    </span> -->
+                                    {{
+                                    masterCategoryData.proportionalDiscount ? (masterCategoryData.proportionalDiscount | truncateDecimal) : 0
+                                    }}%
+                                    / ₹ {{
+                                    roundAmount(masterCategoryData.amountAfterRoomProportionalDiscount
+                                    ).toLocaleString('en-IN')
+                                    }}
+                                </td>
+
+                                <td>
+                                    <!-- <span *ngIf="editRowPerIndex == i">
+                                        <input type="number" step="1" min="0" max="100"
+                                            (blur)="blueValueChanges(masterCategoryData, $event, 'copay', i)"
+                                            (keydown)="blockInvalidKey($event, masterCategoryData.copay)"
+                                            class="form-control f12 tariffInput mt-1" (click)="stopPropagation($event)"
+                                            [value]="masterCategoryData.insurer_copay ?? masterCategoryData.copay"
+                                            name="copay">
+                                    </span>
+                                    <span>
+                                        @if(masterCategoryData.insurer_copay_amount){
+                                        {{masterCategoryData.insurer_copay}}% | Discount:
+                                        ₹{{masterCategoryData.insurer_copay_amount}} | After: ₹
+                                        {{masterCategoryData.insurer_copay_amountAfterDiscount}}
+                                        }@else {
+                                        {{ masterCategoryData.copay }}% /
+                                        ₹ {{ roundAmount(masterCategoryData.mouAmountApplied) }}
+                                        }
+                                    </span> -->
+                                    {{ masterCategoryData.copay ? (masterCategoryData.copay | truncateDecimal) : 0}}%
+                                    /
+                                    ₹ {{ roundAmount(masterCategoryData.amount_after_copay).toLocaleString('en-IN') }}
+                                </td>
+                                <!-- @if (editRowIndex === i) {
+                                <td>
+                                    <input class="form-control f12 tariffInput" type="finalAmountnumber"
+                                        (click)="stopPropagation($event)" [(ngModel)]="patientPayableDeduction"
+                                        name="patientPayableDeduction" placeholder="Patient Payable Deduction" required>
+                                </td>
+                                <td>
+                                    <input class="form-control f12 tariffInput" type="number"
+                                        (click)="stopPropagation($event)" [(ngModel)]="hospitalPayableDeduction"
+                                        name="hospitalPayableDeduction" placeholder="Hospital Payable Deduction"
+                                        required>
+                                </td>
+                                } @else {
+                                <td>₹ {{ roundAmount(masterCategoryData.patientPayableDeduction) }}</td>
+                                <td>₹ {{ roundAmount(masterCategoryData.hospitalPayableDeduction) }}</td>
+                                } -->
+                                <td class="thColorChange">₹ {{
+                                    roundAmount(masterCategoryData.finalAmount).toLocaleString('en-IN') }}
+                                    <!-- @if(masterCategoryData.insurer_finalAmount){
+                                    | After Discount: ₹
+                                    {{masterCategoryData.insurer_finalAmount}}
+                                    } -->
+                                </td>
+                                @if (editRowIndex === i) {
+                                <td>
+                                    <textarea class="form-control f12 textAreaInput w-100" type="text"
+                                        [(ngModel)]="remarks" name="remarks" placeholder="Remarks" rows="5"
+                                        (click)="stopPropagation($event)" required></textarea>
+                                </td>
+                                <td class="thColorChange">
+                                    <button class="primaryBtn border-0 floatRight mb-2 py-1 px-2 me-2 ms-3"
+                                        (click)="saveEditedLine($event, masterCategoryData, i)">
+                                        Save
+                                    </button>
+                                    <button class="btn-secondary border-0 floatRight mb-2 py-1 px-2 me-2 ms-3"
+                                        (click)="cancelRowEdit($event)">
+                                        Cancel
+                                    </button>
+                                </td>
+                                } @else {
+                                <td class="remarks-column" [title]=" masterCategoryData.remarks ">
+                                    {{ masterCategoryData.remarks | truncateTooltip:20:'...' }}
+
+                                </td>
+                                <td class="thColorChange">
+                                    <img src="assets/images/edit.svg" alt="Edit"
+                                        (click)="editPolicyRules($event, masterCategoryData, i)">
+                                </td>
+                                }
+                            </tr>
+                            <tr [id]="'demo' + i" class="accordianPolicyTable collapse">
+                                <td></td>
+                                <td colspan="8">
+                                    <div class="col-sm-12 col-md-auto">
+                                        <div class="title text-black ">Bill Line Item</div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr *ngFor="let subTableData of masterCategoryData.billItemList; let j = index"
+                                [id]="'demo' + i" class="accordianPolicyTable collapse">
+                                <td width="50px"></td>
+                                <td [title]="subTableData.bill_item_name.trim()">{{ subTableData.bill_item_name.trim()
+                                    || "-" | truncateTooltip:20:'...'}}</td>
+                                <td>
+                                    ₹ {{ roundAmount((subTableData.actual_amount) || 0).toLocaleString('en-IN') }}
+                                </td>
+                                <td>
+                                    {{ subTableData.mou_discount ? (subTableData.mou_discount | truncateDecimal) : 0}}%
+                                    / ₹ {{ roundAmount((subTableData.amount_after_mou_discount) ||
+                                    0).toLocaleString('en-IN') }}
+
+                                    <!-- ₹ {{ roundAmount((subTableData.mou_discount_applied) || sharedService.calculateDiscount(subTableData.actual_amount , subTableData.mou_discount ) ||0).toLocaleString('en-IN')}} -->
+                                    <!-- @if(subTableData.insurer_mou_discount_amount){
+                                    {{subTableData.insurer_mou_discount_percentage}}% | Discount: ₹{{
+                                    subTableData.insurer_mou_discount_amount }} | After: ₹{{
+                                    subTableData.insurer_after_mou_discount}}
+                                    }@else {
+                                    {{ subTableData.mou_discount }}% /
+                                    ₹ {{ roundAmount((subTableData.mou_discount_applied) || 0).toLocaleString('en-IN')
+                                    }}
+                                    } -->
+                                </td>
+                                <td (click)="editCelllineItem(j)">
+                                    <span *ngIf="editLineRowPerIndex == j">
+                                        <input type="number" step="1" min="0" max="100"
+                                            (keydown)="blockInvalidKey($event, subTableData.roomProportionalDiscountApplied)"
+                                            class="form-control f12 tariffInput mt-1" (click)="stopPropagation($event)"
+                                            (input)="onRoomProportionalDiscountInputChange(subTableData)"
+                                            [(ngModel)]="subTableData.roomProportionalDiscountApplied"
+                                            name="roomProportionalDiscountApplied">
+                                    </span>
+                                    <span>
+                                        {{ subTableData.room_proportional_discount ? (subTableData.room_proportional_discount | truncateDecimal) : 0}}%
+                                        / ₹ {{ roundAmount((subTableData.amount_after_room_proportional_discount) ||
+                                        0).toLocaleString('en-IN') }}
+                                    </span>
+
+                                    <!-- @if( subTableData.insurer_room_proportional_discount){
+                                    {{subTableData.insurer_room_proportional_discount_percentage}}% | Discount: ₹{{
+                                    subTableData.insurer_room_proportional_discount }} | After: ₹{{
+                                    subTableData.insurer_after_room_proportional_discount}}
+                                    }@else
+                                    {₹ {{ roundAmount((subTableData.room_proportional_discount) ||
+                                    0).toLocaleString('en-IN') }}
+                                    } -->
+                                </td>
+
+                                <td> {{ subTableData.copay ? (subTableData.copay | truncateDecimal) : 0 }}%
+                                    / ₹ {{ roundAmount((subTableData.amount_after_copay) ||
+                                    0).toLocaleString('en-IN') }}
+                                    <!-- ₹ {{ (subTableData.copay_applied || 0).toLocaleString('en-IN') }} -->
+
+                                    <!-- @if(subTableData.insurer_copay_discount_amount){
+                                    {{subTableData.insurer_copay_percentage}}% | Discount: ₹{{
+                                    subTableData.insurer_after_copay_amount}} | After: ₹{{
+                                    subTableData.insurer_copay_discount_amount}}
+                                    }
+                                    @else {
+                                    {{ (subTableData.copay) }}% /
+                                    ₹ {{ (subTableData.copay_applied || 0).toLocaleString('en-IN') }}
+                                    } -->
+                                </td>
+
+                                <!-- <td>-</td>
+                                <td>-</td> -->
+                                <td>
+                                    ₹ {{ roundAmount((subTableData.insurer_final_amount_after_drop ??
+                                    subTableData.final_amount_after_drop) ||
+                                    0).toLocaleString('en-IN') }}
+                                    <!-- @if(subTableData.insurer_final_amount_after_drop ){
+                                    | After Discount: ₹
+                                    {{ subTableData.insurer_final_amount_after_drop }}
+                                    } -->
+
+                                </td>
+                                <td class="remarks-column">{{ subTableData.remarks || "-" }}</td>
+                                <td>&nbsp;</td>
+                            </tr>
+                        </ng-container>
+                        } @else {
+                        <tr>
+                            <td colspan="8" class="text-center">No Line Item Found</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-sm-12 col-lg-12 floatLeft mt-2 mb-1">
+                <div class="poRulesBox rounded-3 p-2 mb-2 floatLeft w-100">
+                    <div class="floatLeft rounded-3 whitegGradient Advanced_Search ms-0 me-2 pe-2">
+                        <div class="py-1 ps-2">
+                            <div class="Ad_fildBox">
+                                Base SI
+                                <strong class="greenColor">₹ {{
+                                    roundAmount(claimData.baseSumInsured
+                                    ).toLocaleString('en-IN') }}</strong>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                    <div class="floatLeft rounded-3 whitegGradient Advanced_Search ms-0 me-2 pe-2">
+                        <div class="py-1 ps-2">
+                            <div class="Ad_fildBox">
+                                Admissible amount before SI check:
+                                <strong class="greenColor">₹{{
+                                    roundAmount(claimData.pmlClaimResult?.amount_before_avaiaable_si_check).toLocaleString('en-IN') }}</strong>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+
+                    <div class="floatLeft rounded-3 whitegGradient Advanced_Search ms-0 me-2 pe-2">
+                        <div class="py-1 ps-2">
+                            <div class="Ad_fildBox">
+                                Available SI : <strong class="greenColor">₹{{
+                                    roundAmount(claimData.pmlClaimResult?.total_considered_si).toLocaleString('en-IN') 
+                                    }}</strong>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                    <div class="floatLeft rounded-3 whitegGradient Advanced_Search ms-0 me-2 pe-2">
+                        <div class="py-1 ps-2">
+                            <div class="Ad_fildBox">
+                                Cumulative Bonus: <strong class="greenColor">₹{{
+                                    roundAmount(claimData.availableCB).toLocaleString('en-IN') 
+                                    }}</strong>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                    <div class="floatLeft rounded-3 whitegGradient Advanced_Search ms-0 me-2">
+                        <div class="py-1 ps-2">
+                            <div class="Ad_fildBox">
+                                Amount Approved : <strong class="greenColor">₹{{
+                                    roundAmount(claimData.pmlClaimResult?.claim_approved_amount).toLocaleString('en-IN') 
+                                    }}</strong>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                    <!-- <div class="floatLeft rounded-3 whitegGradient Advanced_Search ms-0 me-2">
+                        <div class="py-1 ps-2">
+                            <div class="Ad_fildBox">
+                                Hospital Payable : <strong class="greenColor">{{ getHospitalPayableAmount() | currency:
+                                    'INR' }}</strong>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                    <div class="floatLeft rounded-3 whitegGradient Advanced_Search ms-0 me-2">
+                        <div class="py-1 ps-2">
+                            <div class="Ad_fildBox">
+                                Patient Payable : <strong class="greenColor">
+                                    {{ getPatientPayableAmount() | currency: 'INR' }}
+                                </strong>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row row-cols-5 mobilefull g-2 mt-0 pe-0">
+        <div class="col-sm mb-2 mt-0">
+            <div class="whiteBox shadow w-100 ">
+                <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft">
+                        <img src="assets/images/adminssion.svg" class="img-fluid">
+                    </span>
+                    <div class="showDateBox">
+                        <div class="lable">Date Of Admission</div>
+                        <div class="showTime"><i class="fa fa-calendar"></i> {{ claimData.dateOfAdmission | date:'dd/MM/yyyy' }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm mb-2 mt-0">
+            <div class="whiteBox shadow w-100">
+                <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft">
+                        <img src="assets/images/diagnosis.svg" class="img-fluid">
+                    </span>
+                    <div class="showDateBox">
+                        <div class="lable">Date Of First Diagnosis</div>
+                        <div class="showTime"><i class="fa fa-calendar"></i> {{ claimData.dateOfAdmission | date:'dd/MM/yyyy' }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm mb-2 mt-0">
+            <div class="whiteBox shadow w-100">
+                <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft">
+                        <img src="assets/images/inception.svg" class="img-fluid">
+                    </span>
+                    <div class="showDateBox">
+                        <div class="lable">Policy Inception Date</div>
+                        <div class="showTime"><i class="fa fa-calendar"></i> {{ claimData.policyInceptionDate | date:'dd/MM/yyyy' }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm mb-2 mt-0">
+            <div class="whiteBox shadow w-100">
+                <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft">
+                        <img src="assets/images/policy_start.svg" class="img-fluid">
+                    </span>
+                    <div class="showDateBox">
+                        <div class="lable">Policy Start Date</div>
+                        <div class="showTime"><i class="fa fa-calendar"></i> {{ claimData.policyStartDate | date:'dd/MM/yyyy'}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm mb-2 mt-0 pe-0">
+            <div class="whiteBox shadow w-100">
+                <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft align-items-center justify-content-center">
+                        <img src="assets/images/policy_end.svg" class="img-fluid">
+                    </span>
+                    <div class="showDateBox">
+                        <div class="lable">Policy End Date</div>
+                        <div class="showTime"><i class="fa fa-calendar"></i> {{ claimData.policyEndDate | date:'dd/MM/yyyy' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12 col-md-12 col-lg-12 mb-2" *ngIf="claimData.pmlClaimResult?.coverageFailedReasons
+         && claimData.pmlClaimResult?.coverageFailedReasons.length > 0">
+        <div class="whiteBox shadow w-100 py-2 px-3">
+            <div class="row justify-content-between">
+                <div class="col-12">
+                    <div class="title text-black mb-2 ">Applicable Policy Clause for
+                        Rejections
+                    </div>
+                </div>
+                <div class="col-12">
+                    <ol class="PNText">
+                        <li class="text-red f14" *ngFor="let reason of claimData.pmlClaimResult.coverageFailedReasons">
+                            {{ reason }}
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-12 mb-2"
+        *ngIf="claimData.pmlClaimResult?.coverageReasons && claimData.pmlClaimResult?.coverageReasons.length > 0">
+        <div class="whiteBox shadow w-100 py-2 px-3">
+            <div class="row justify-content-between">
+                <div class="col-12">
+                    <div class="title text-black ">Policy Coverage Results</div>
+                    <hr class="mt-1">
+                </div>
+                <div class="col-12">
+                    <ol class="PNText">
+                        <li class="text-green f14" *ngFor="let reason of claimData.pmlClaimResult.coverageReasons">{{
+                            reason }}
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+{
+  "name": "vitraya-tariff-monorepo",
+  "version": "1.0.0",
+  "description": "Monorepo for Vitraya Tariff Management System - MEAN Stack Application",
+  "private": true,
+  "scripts": {
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "start": "npm run dev",
+    "backend:dev": "cd backend && npm run dev",
+    "backend:start": "cd backend && npm start",
+    "frontend:dev": "cd frontend && npm start",
+    "frontend:start": "cd frontend && npm start",
+    "build": "npm run backend:build && npm run frontend:build",
+    "backend:build": "echo 'Backend: No build step required for Node.js'",
+    "frontend:build": "cd frontend && npm run build:prod",
+    "test": "npm run backend:test && npm run frontend:test",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "lint": "npm run backend:lint && npm run frontend:lint",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "clean": "npm run clean:backend && npm run clean:frontend",
+    "clean:backend": "cd backend && rm -rf node_modules package-lock.json",
+    "clean:frontend": "cd frontend && rm -rf node_modules package-lock.json dist .angular",
+    "clean:all": "npm run clean && rm -rf node_modules package-lock.json",
+    "setup": "npm run install:all"
+  },
+  "keywords": [
+    "monorepo",
+    "mean-stack",
+    "angular",
+    "nodejs",
+    "express",
+    "mongodb",
+    "tariff-management"
+  ],
+  "author": "Vitraya Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vitraya/tariff-monorepo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vitraya/tariff-monorepo/issues"
+  },
+  "homepage": "https://github.com/vitraya/tariff-monorepo#readme"
+}

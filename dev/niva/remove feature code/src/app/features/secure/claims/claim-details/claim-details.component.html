@@ -1,0 +1,836 @@
+
+<div class="container-fluid footerSpace autofit claimStatushide" *ngIf="!compareTariffShow && compareTariffHide"
+     [ngClass]="{'claimStatushide': isClaimStatusHidden}">
+    <div class="row gx-3">
+        <div class="col col-sm-12 col-md-12 col-lg-12 mb-2">
+            <div class="whiteBox shadow w-100 py-2 px-2">
+                <div class="row gx-0">
+                    <div class="col-md-auto">
+                        <div class="title text-black me-2 mb-3" *ngIf="claimDetailsShow">{{
+                                'CLAIM_SUMMARY.CLAIM_PROFILE' | translate
+                            }}
+                        </div>
+                        <div class="ShowPatientBox collapse show " *ngIf="isCollapsed">
+                            <div class="lightGrayBox ms-0 me-0 mt-2">
+                                <div class="py-1 ps-2">
+                                    <div class="Ad_fildBox">
+                                        Pre Auth Id:<strong> {{ claimDetailsList?.preAuthId }}</strong>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                            <div class="lightGrayBox ms-0 ms-2 mt-2">
+                                <div class="py-1 ps-2">
+                                    <div class="Ad_fildBox">
+                                        Patient Name:<strong> {{ claimDetailsList?.patientName }}</strong>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                            <div class="lightGrayBox ms-0 ms-2 mt-2">
+                                <div class="py-1 ps-2">
+                                    <div class="Ad_fildBox">
+                                        Procedure Name: <strong>{{ claimDetailsList?.procedureName }}</strong>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                            <div class="lightGrayBox ms-0 ms-2 me-2 mt-2">
+                                <div class="py-1 ps-2">
+                                    <div class="Ad_fildBox">
+                                        ICD Code: <strong>{{ claimDetailsList?.icdCode }}</strong>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                            <div class="lightGrayBox ms-0 ms-2 me-2 mt-2">
+                                <div class="py-1 ps-2">
+                                    <div class="Ad_fildBox">
+                                        Decision: <strong [ngClass]="{'success_alert': claimDetailsList?.adjudicationStatus === 'APPROVED',
+                                        'danger_alert': claimDetailsList?.adjudicationStatus === 'REJECTED',
+                                        'warning_alert': claimDetailsList?.adjudicationStatus === 'QUERY'}">{{
+                                            claimDetailsList?.adjudicationStatus
+                                        }}</strong>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                            <div class="float-start me-2 mt-2"
+                                 *ngIf="claimDetailsList && claimDetailsList.claimRerun && hideRerun">
+                                <div class=" me-0 floatLeft">
+                                    <div class="Buttonlinkbox">
+                                        <a class="primaryBtn floatRight py-1 px-2 me-0" type="button"
+                                           href="javascript:void(0)" (click)="reRunPopUpShow()">
+                                            ReRun Claim
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="float-start mt-2">
+                                <app-change-decision
+                                        (refreshClaimDataEvent)="refreshClaimData($event)"
+                                        (pushToMaxRequestEvent)="pushToMaxButtonEvent($event)"></app-change-decision>
+                                <app-push-to-maximus></app-push-to-maximus>
+                            </div>
+                            <!-- <button (click)="openExcel()">Open Excel</button> -->
+                            <div class="float-start me-2 mt-2">
+                                <div class=" me-0 floatLeft">
+                                    <div class="Buttonlinkbox">
+                                        <a class="primaryBtn floatRight py-1 px-2 me-2" type="button"
+                                           href="javascript:void(0)"
+                                           [ngClass]="{'disabled': claimDetailsList?.status === 'ENHANCEMENT_IN_PROGRESS'
+                                            || this.claimDetailsList?.receivedReverseFeed}"
+                                           (click)="openEditClaimModal($event)">Edit Claim</a>
+                                    </div>
+                                </div>
+                            </div>                               
+                        </div>
+                    </div>
+                    <div class="col-md-auto">
+                    </div>
+                </div>
+                <div class="row gx-0 z-999">
+                    <div class="col text-end">
+                        <a href="javascript:void(0);" class="detailsBtn" [ngClass]="{'arrowMove': !isCollapsed }"
+                           (click)="toggleVisibility()">
+                            {{ isCollapsed ? 'Show More' : 'Show Less' }}
+                            <i class="ms-1 fa fa-chevron-down"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="row gx-2 animateDown" *ngIf="claimDetailsShow">
+                    <div class="col-sm-12 col-md-6 col-lg-4">
+                        <div class="PatientDetails w-100">
+                            <table class="table">
+                                <tr>
+                                    <td width="40%">
+                                        <span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.CLAIM_INTIMATION_NO' | translate }}
+                                        </span>
+                                    </td>
+                                    <td class="text-normal" style="max-width: 150px; overflow-wrap: break-word;">{{
+                                            claimDetailsList?.intimationNumber
+                                        }}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable"> {{ 'CLAIM_SUMMARY.POLICY_NO' | translate }}
+                                        </span>
+                                    </td>
+                                    <td>{{ claimDetailsList?.policyNumber }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td>
+                                        <span class="floatRight lable"> {{ 'CLAIM_SUMMARY.PATIENT_NAME' | translate }}
+                                        </span>
+                                    </td>
+                                    <td>{{ claimDetailsList?.patientName }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">{{
+                                            'CLAIM_SUMMARY.PRODUCT_CODE' | translate
+                                        }}</span>
+                                    </td>
+                                    <td>{{ claimDetailsList?.productCode }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.PROCEDURE_CODE' | translate }}</span></td>
+                                    <td>{{ claimDetailsList?.procedureCode }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.ROOM_TYPE' | translate }}
+                                        </span></td>
+                                    <td>{{ claimDetailsList?.roomType }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.BILL_PARSED_ACCURACY' | translate }}
+                                        </span></td>
+                                    <td>
+                                        <span class="ps-0">
+                                            {{
+                                                claimDetailsList.tariffMatchPercentage ?
+                                                    claimDetailsList.tariffMatchPercentage : 0
+                                            }}
+                                            %
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            Scope Hospital
+                                        </span></td>
+                                    <td> <span
+                                            [ngClass]="claimDetailsList?.inScopeHospital === true ? 'success_alert_text ps-0' : 'danger_alert_text ps-0'">
+                                            {{
+                                            claimDetailsList?.inScopeHospital === true ? 'In Scope Hospital' : 'Out of Scope Hospital'
+                                        }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            Scope Policy
+                                        </span></td>
+                                    <td> <span
+                                            [ngClass]="claimDetailsList?.inScopePolicy === true ? 'success_alert_text ps-0' : 'danger_alert_text ps-0'">
+                                            {{ claimDetailsList?.inScopePolicy === true ? 'In Scope Policy' : 'Out of Scope Policy' }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            Scope Procedure
+                                        </span></td>
+                                    <td><span
+                                            [ngClass]="claimDetailsList?.inScopeProcedure === true ? 'success_alert_text ps-0' : 'danger_alert_text ps-0'">
+                                            {{ claimDetailsList?.inScopeProcedure === true ? 'In Scope Procedure' : 'Out of Scope Procedure' }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            Safeguard
+                                        </span></td>
+                                    <td>
+                                         <span class="ps-0"
+                                               [ngClass]="claimDetailsList?.claimRiderDetails?.safeguard === true ? 'success_alert_text' : 'text-black'">
+                                            {{ claimDetailsList?.claimRiderDetails?.safeguard === true ? 'Y' : 'N/A' }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            Safeguard Plus
+                                        </span></td>
+                                    <td>
+                                        <span class="ps-0"
+                                              [ngClass]="claimDetailsList?.claimRiderDetails?.safeguardPlus === true ? 'success_alert_text' : 'text-black'">
+                                            {{ claimDetailsList?.claimRiderDetails?.safeguardPlus === true ? 'Y' : 'N/A' }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            Refill Flag
+                                        </span></td>
+                                    <td>
+                                        <span class="ps-0"
+                                              [ngClass]="claimDetailsList?.claimRiderDetails?.refillFlagPolicy === true ? 'success_alert_text' : 'text-black'">
+                                            {{ claimDetailsList?.claimRiderDetails?.refillFlagPolicy === true ? 'Y' : 'N/A' }}</span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-lg-8">
+                        <div class="PatientDetails w-100">
+                            <table class="table">
+                                <tr>
+                                    <td width="40%"><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.PROCEDURE_NAME' | translate }}</span>
+                                    </td>
+                                    <td>{{ claimDetailsList?.procedureName }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.HOSPITAL_NAME' | translate }}</span></td>
+                                    <td>{{ claimDetailsList?.hospitalName }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.HOSPITAL_CODE' | translate }}</span></td>
+                                    <td>{{ claimDetailsList?.hospitalCode }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable"> {{
+                                            'CLAIM_SUMMARY.DATA_OF_ADMISSION' | translate
+                                        }} </span>
+                                    </td>
+                                    <td>{{ claimDetailsList?.dateOfAdmission | date }}</td>
+                                </tr>
+
+                                <tr>
+                                    <td><span class="floatRight lable"> {{
+                                            'CLAIM_SUMMARY.DATA_OF_DISCHARGE' | translate
+                                        }} </span>
+                                    </td>
+                                    <td>{{ claimDetailsList?.dateOfDischarge | date }}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.CLAIM_DETAILS_SEND' | translate }}
+                                        </span>
+                                    </td>
+                                    <td><span class="lable">{{ claimDetailsList?.dateCreated | date }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.DIGITIZATION_DATA' | translate }}
+                                        </span>
+                                    </td>
+                                    <td><span class="lable">{{ claimDetailsList?.dateUpdated | date }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.LAST_RE_RUN' | translate }}
+                                        </span></td>
+                                    <td><span class="lable">{{ claimDetailsList?.dateUpdated | date }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.CLAIM_STATUS' | translate }}
+                                        </span></td>
+                                    <td>
+                                        <span class="ps-0" [ngClass]="{'success_alert': claimDetailsList?.adjudicationStatus === 'APPROVED',
+                                        'danger_alert': claimDetailsList?.adjudicationStatus === 'REJECTED',
+                                        'warning_alert': claimDetailsList?.adjudicationStatus === 'QUERY'}">
+                                            {{ claimDetailsList?.adjudicationStatus }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            {{ 'CLAIM_SUMMARY.CLAIM_STAGE' | translate }}
+                                        </span></td>
+                                    <td><span class="success_alert ps-0">{{ claimDetailsList?.claimStatus }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            Reassure Flag
+                                        </span></td>
+                                    <td>
+                                        <span class="ps-0"
+                                              [ngClass]="claimDetailsList?.claimRiderDetails?.reassureBenefitAmount === true ? 'success_alert_text' : 'text-black'">
+                                            {{ claimDetailsList?.claimRiderDetails?.reassureBenefitAmount === true ? 'Y' : 'N/A' }}</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span class="floatRight lable">
+                                            Policy Ported
+                                        </span></td>
+                                    <td>
+                                        <span class="ps-0"
+                                              [ngClass]="claimDetailsList?.claimRiderDetails?.policyPorted === true ? 'success_alert_text' : 'text-black'">
+                                            {{ claimDetailsList?.claimRiderDetails?.policyPorted === true ? 'Y' : 'N/A' }}</span>
+                                    </td>
+                                </tr>
+                                <tr class="Tatal">
+                                    <td class="Tatal"><span class="floatRight f14">
+                                            {{ 'CLAIM_SUMMARY.DEDUCTIONS' | translate }}
+                                        </span></td>
+                                    <td><span class="Total_amount ps-0">₹ {{ claimDetailsList.savings | number }}
+                                        ({{ claimDetailsList.amountDeductedInPercent }}%)</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ng-container *ngIf="claimDetailsList?.claimRejectionReason">
+        <div class="row gx-3">
+            <div class="col mb-2 mb-2">
+                <div class="alert alert-danger text-center"
+                     style="word-wrap: break-word; white-space: pre-wrap; margin-bottom:0 !important;">
+                    <strong>Rejection Reason:</strong> {{ claimDetailsList?.claimRejectionReason }}
+                </div>
+            </div>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="claimDetailsList?.errorMessageLogsList?.length">
+        <div class="alert alert-danger text-center p-2"
+             style="cursor:pointer; white-space:pre-line;"
+             (click)="isNiva && copyToClipboard(combinedHoverMessage, $event)"
+             (mouseenter)="isNiva && showTooltip($event)"
+             (mousemove)="isNiva && updateTooltip($event)"
+             (mouseleave)="isNiva && hideTooltip()">
+            <span *ngIf="isNiva" class="error-message">
+               Claim sent via email channel, Kindly process manually
+            </span>
+            <span *ngIf="!isNiva" class="error-message">
+                {{ combinedHoverMessage }}
+            </span>
+        </div>
+        <div *ngIf="tooltipVisible && isNiva"
+             class="hover-tooltip"
+             [ngStyle]="{ top: tooltipY + 'px', left: tooltipX + 'px' }">
+            {{ combinedHoverMessage }}
+        </div>
+            <span *ngIf="showCopied && isNiva"
+              class="copied-tooltip"
+              [ngStyle]="{ top: tooltipY + 'px', left: tooltipX + 'px' }">
+               {{ copiedText }}
+            </span>
+    </ng-container>
+    <div class="row gx-2">
+        <div class="col mb-2 mb-2">
+            <ul class="nav nav-pills tabsNav mb-0 mt-1">
+
+                <li class="nav-item me-2">
+                    <a href="#"
+                       [ngClass]="{'active': selectedTab === 'tariff', 'TabDisabled': !claimDetailsList?.tariffData || claimDetailsList?.tariffData.length === 0 }"
+                       (click)="!claimDetailsList?.tariffData || claimDetailsList?.tariffData.length === 0 ? $event.preventDefault() : selectTab($event, 'tariff')"
+                       class="nav-link active">
+                        {{ 'CLAIM_SUMMARY.BILL_LINE_ITEM' | translate }}
+                    </a>
+                </li>
+
+                <li class="nav-item me-2">
+                    <a href="#"
+                       [ngClass]="{'active': selectedTab === 'medical-admissibility', 'TabDisabled': isVneuronDataPending()}"
+                       [class.disabled]="isVneuronDataPending()" (click)="selectTab($event,'medical-admissibility')"
+                       class="nav-link">{{ 'CLAIM_SUMMARY.MEDICAL_ADMISSIBILITY' | translate }}</a>
+                </li>
+
+                <li class="nav-item me-2">
+                    <a href="#"
+                       [ngClass]="{'active': selectedTab === 'policy-rules',
+                    'TabDisabled': !claimDetailsList?.tariffPmlDataMerged || claimDetailsList?.tariffPmlDataMerged.length === 0}"
+                       [class.disabled]="!claimDetailsList?.tariffPmlDataMerged || claimDetailsList?.tariffPmlDataMerged.length === 0"
+                       (click)="!claimDetailsList?.tariffPmlDataMerged || claimDetailsList?.tariffPmlDataMerged.length === 0 ? $event.preventDefault() : selectTab($event,'policy-rules')"
+                       class="nav-link">{{ 'CLAIM_SUMMARY.POLICY_RULES' | translate }}</a>
+                </li>
+                <li class="nav-item me-2">
+                    <a href="#"
+                       [ngClass]="{'active': selectedTab === 'claim-summary', 'TabDisabled': !claimDetailsList?.tariffPmlDataMerged || claimDetailsList?.tariffPmlDataMerged.length === 0 }"
+                       [class.disabled]="!claimDetailsList?.tariffPmlDataMerged || claimDetailsList?.tariffPmlDataMerged.length === 0"
+                       (click)="!claimDetailsList?.tariffPmlDataMerged || claimDetailsList?.tariffPmlDataMerged.length === 0 ? $event.preventDefault() : selectTab($event,'claim-summary')"
+                       class="nav-link">{{ 'CLAIM_SUMMARY.SUMMARY' | translate }}</a>
+                </li>
+                <li class="nav-item me-2">
+                    <a href="#"
+                       [ngClass]="{'active': selectedTab === 'claim-document',
+                    'TabDisabled': !claimDetailsList?.claimDocumentMaster || claimDetailsList?.claimDocumentMaster.length === 0}"
+                       [class.disabled]="!claimDetailsList?.claimDocumentMaster || claimDetailsList?.claimDocumentMaster.length === 0"
+                       (click)="!claimDetailsList?.claimDocumentMaster || claimDetailsList?.claimDocumentMaster.length === 0 ? $event.preventDefault() : selectTab($event,'claim-document')"
+                       class="nav-link">{{ 'CLAIM_SUMMARY.CLAIM_DOCUMENTS' | translate }}</a>
+                </li>
+                <li class="nav-item me-2">
+                    <span class="nav-link riders-box"
+                          *ngIf="ridersList.length" [attr.data-title]="ridersTooltip"
+                          [ngClass]="'riders-green'">Riders Applied
+                    </span>
+                    <span class="nav-link riders-box no-hover" *ngIf="!ridersList.length"
+                          [ngClass]="'riders-red'"> No Riders Applied
+                    </span>
+                </li>
+
+                <li class="nav-item me-2 remarks-item" *ngIf="claimDetailsList?.ucrApplied">
+                    (Recommended) UCR Applied at pre-auth
+                </li>
+            </ul>
+        </div>
+
+        <div class="col float-end pt-1 me-1 col-md-auto">
+            <div class="tatGrayBox pt-1 ms-0 me-1">
+                <div class="py-1 ps-2">
+                    <div class="Ad_fildBox">
+                        Initial TAT: <strong class="tatGreenColor"> <i class="fa fa-clock"></i>
+                        {{ claimDetailsList?.initialTat | timeFormat }}</strong>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+            <div class="tatGrayBox pt-1 ms-0" *ngIf="claimDetailsList?.dischargeTat">
+                <div class="py-1 ps-2">
+                    <div class="Ad_fildBox">
+                        Discharge TAT: <strong class="tatRedColor"> <i class="fa fa-clock"></i>
+                        {{ claimDetailsList?.dischargeTat | timeFormat }}</strong>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- @if (false) {-->
+     @if(sharedservice.saveToggle){
+    <app-tariff-new *ngIf="selectedTab === 'tariff' && claimDetailsList" [claimData]="claimDetailsList"
+                (splitViewEvent)="selectCompareTariffTab($event, 'claim-compare-tariff')"
+                (refreshClaimDataEvent)="refreshClaimData($event)"></app-tariff-new>
+     }
+     @else{
+ <app-tariff-old *ngIf="selectedTab === 'tariff' && claimDetailsList" [claimData]="claimDetailsList"
+                (splitViewEvent)="selectCompareTariffTab($event, 'claim-compare-tariff')"
+                (refreshClaimDataEvent)="refreshClaimData($event)"></app-tariff-old>
+     }
+
+
+                   
+
+                
+    <app-medical-admissibility *ngIf="selectedTab === 'medical-admissibility'"></app-medical-admissibility>
+    <app-policy-rules *ngIf="selectedTab === 'policy-rules' && claimDetailsList"
+                      [claimData]="claimDetailsList"
+                      (refreshClaimDataEvent)="refreshClaimData($event)"></app-policy-rules>
+    <app-claim-summary *ngIf="selectedTab === 'claim-summary'"></app-claim-summary>
+    <app-claim-documents *ngIf="selectedTab === 'claim-document'"></app-claim-documents>
+    <!--} @else {
+        <app-pdf-view></app-pdf-view>
+    }-->
+
+
+    <div class="offcanvas offcanvas-end ClaimStatusRightBox_H_O SideShow ClaimStatusRightBox" [ngClass]="{
+            'SideShow': isSideShow,
+            'ClaimStatusRightBox': isClaimStatusBox,
+            'topFixed': addTopFixedClass
+          }">
+        <a id="slid" class="sidearrowbtn" (click)="toggleClasses()"><span></span> </a>
+
+        <div class="row gx-3">
+            <div class="col-sm-12 col-md-12 col-lg-12"><span class="f14 claimStatusTitle">Timeline</span>
+            </div>
+        </div>
+        <ul class="timeline timeLineOverFlow">
+            <li *ngFor="let claimTransition of claimDetailsList?.claimTransitions; let i = index">
+                <div class="direction-r">
+                    <div class="flag-wrapper">
+                        <span class="hexa {{i == 0 ? 'Current' : ''}}"></span>
+                        <span class="flag f12 text-start">{{ claimTransition.status }}</span>
+                    </div>
+                    <div class="desc f10">
+                        <span class="time "><i class="fa fa-calendar light-gray-text"></i> {{
+                                claimTransition.dateCreated | date: 'MMM d, y HH:mm'
+                            }}</span>
+                    </div>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+</div>
+<div class="modal fade show" tabindex="-1" *ngIf="claimEditPopUpShowHide">
+    <div class="PopUpOverflow"></div>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 class="modal-title f14 " id="">Edit Claim</h5>
+                <button type="button" class="btn-close" (click)="claimEditPopupHide()"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="claimEditSubmitForm">
+                    <!--                        <pre>{{ claimEditSubmitForm.value | json }}</pre>-->
+                    <div class="row gy-1 gx-3 overflow-hidden">
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Procedure</label>
+                            <select class="form-control gray-text f12 fildbg_popup" formControlName="procedure">
+                                <option>Procedure 1</option>
+                                <option>Procedure 2</option>
+                                <option>Procedure 3</option>
+                                <option>Procedure 4</option>
+                            </select>
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['procedure'].invalid &&
+                                    (claimEditSubmitForm.controls['procedure'].dirty ||
+                                    !claimEditSubmitForm.controls['procedure'].untouched)" class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['procedure'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Room Type</label>
+                            <select class="form-control gray-text f12 fildbg_popup" formControlName="roomType">
+                                <option>Room 1</option>
+                                <option>Room 2</option>
+                                <option>Room 3</option>
+                                <option>Room 4</option>
+                            </select>
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['roomType'].invalid &&
+                                    (claimEditSubmitForm.controls['roomType'].dirty ||
+                                    !claimEditSubmitForm.controls['roomType'].untouched)" class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['roomType'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Reason for Hospitalisation</label>
+                            <select class="form-control gray-text f12 fildbg_popup"
+                                    formControlName="reasonHospitalisation">
+                                <option>Accident</option>
+                                <option>Illness</option>
+                                <option>Emergency</option>
+                                <option>Intentional self injury</option>
+                            </select>
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['roomType'].invalid &&
+                                    (claimEditSubmitForm.controls['roomType'].dirty ||
+                                    !claimEditSubmitForm.controls['roomType'].untouched)" class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['roomType'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Pre Existing Diseases</label>
+                            <select class="form-control gray-text f12 fildbg_popup"
+                                    formControlName="preExistingDiseases">
+                                <option>Pre Existing Diseases</option>
+                                <option>Pre Existing Diseases</option>
+                                <option>Pre Existing Diseases</option>
+                                <option>Pre Existing Diseases self injury</option>
+                            </select>
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['roomType'].invalid &&
+                                    (claimEditSubmitForm.controls['roomType'].dirty ||
+                                    !claimEditSubmitForm.controls['roomType'].untouched)" class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['roomType'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Illness</label>
+                            <select class="form-control gray-text f12 fildbg_popup" formControlName="illness">
+                                <option>Illness 1</option>
+                                <option>Illness 2</option>
+                                <option>Illness 3</option>
+                                <option>Illness 4</option>
+                            </select>
+
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['illness'].invalid &&
+                                    (claimEditSubmitForm.controls['illness'].dirty ||
+                                    !claimEditSubmitForm.controls['illness'].untouched)" class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['illness'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Bill Filename</label>
+                            <select class="form-control gray-text f12 fildbg_popup" formControlName="billFilename">
+                                <option>Bill Filename 1</option>
+                                <option>Bill Filename 2</option>
+                                <option>Bill Filename 3</option>
+                                <option>Bill Filename 4</option>
+                            </select>
+
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['billFilename'].invalid &&
+                                    (claimEditSubmitForm.controls['billFilename'].dirty ||
+                                    !claimEditSubmitForm.controls['billFilename'].untouched)" class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['billFilename'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Detailed Bill Pages</label>
+                            <input type="text" class="form-control gray-text f12 fildbg_popup"
+                                   formControlName="detailedBillPages" placeholder="Detailed Bill Pages">
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['detailedBillPages'].invalid &&
+                                    (claimEditSubmitForm.controls['detailedBillPages'].dirty ||
+                                    !claimEditSubmitForm.controls['detailedBillPages'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['detailedBillPages'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Summary Bill Pages</label>
+                            <input type="text" class="form-control gray-text f12 fildbg_popup"
+                                   formControlName="SummaryBillPages" placeholder="Summary Bill Pages">
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['SummaryBillPages'].invalid &&
+                                    (claimEditSubmitForm.controls['SummaryBillPages'].dirty ||
+                                    !claimEditSubmitForm.controls['SummaryBillPages'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['SummaryBillPages'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Data of Admission</label>
+                            <input type="datetime-local" class="form-control gray-text f12 fildbg_popup"
+                                   formControlName="dataOfAdmission" placeholder="0">
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['dataOfAdmission'].invalid &&
+                                    (claimEditSubmitForm.controls['dataOfAdmission'].dirty ||
+                                    !claimEditSubmitForm.controls['dataOfAdmission'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['dataOfAdmission'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-lg-6 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Data of Discharge</label>
+                            <input type="datetime-local" class="form-control gray-text f12 fildbg_popup"
+                                   formControlName="dataOfDischarge" placeholder="0">
+                            <div *ngIf="
+                                    claimEditSubmitForm.controls['dataOfDischarge'].invalid &&
+                                    (claimEditSubmitForm.controls['dataOfDischarge'].dirty ||
+                                    !claimEditSubmitForm.controls['dataOfDischarge'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="claimEditSubmitForm.controls['dataOfDischarge'].errors">
+                                    {{ 'FORM.VALIDATION_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class=" col-sm-12 col-lg-12 my-2 mt-3">
+                            <button type="submit" class="btn f12 primaryBtn floatRight px-4">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Modal End -->
+
+<!-- Modal start -->
+<div class="modal fade show" id="exampleModal" tabindex="-1" *ngIf="reRunPopupShowHide">
+    <div class="PopUpOverflow"></div>
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 class="modal-title f14 " id="exampleModalLabel">Claim Re Run
+                </h5>
+                <button type="button" class="btn-close" (click)="reRunPopupHide()"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row gy-1 overflow-hidden">
+                    <form class="animateDown" [formGroup]="claimReRunSubmitForm" (ngSubmit)="submitForm()">
+                        <div class="col-sm-12 col-lg-12 mb-0 loginfilds mb-3">
+                            <label class="gray-text f12 mb-0">Select</label>
+                            <select class="form-control gray-text f12" formControlName="claimRunIdentifier">
+                                <option value="" disabled>Select</option>
+                                <option value="CLAIM_RERUN">CLAIM RERUN</option>
+                                <option value="RERUN_BILL_TARIFF_PML">RERUN BILL TARIFF PML</option>
+                                <option value="RERUN_PML">RERUN PML</option>
+                                <option value="RERUN_VNEURON">RERUN VNEURON</option>
+                            </select>
+                        </div>
+                        <div class=" col-sm-12 col-lg-12">
+                            <button type="submit" class="btn primaryBtn floatRight px-4"
+                                    [disabled]="claimReRunSubmitForm.invalid">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal End -->
+
+
+<div class="container-fluid footerSpace autofit" *ngIf="compareTariffShow">
+    <app-compare-tariff *ngIf="selectedTab === 'claim-compare-tariff'" [claimData]="claimDetailsList"
+                        (backBtnPressed)="backBtnClicked($event)"
+                        (refreshClaimDataEvent)="refreshClaimData($event)"></app-compare-tariff>
+</div>
+
+<!-- Modal for edit claim start -->
+<div class="modal fade" id="claimEditModel" tabindex="-1" aria-labelledby="claimEditModelLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 class="modal-title f14 " id="claimEditModelLabel">Edit Claim</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                        #closeModal (click)="clearForm()"></button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="editClaimForm" (ngSubmit)="editClaimMethod($event)">
+                    <div class="row gy-1 overflow-hidden">
+                        <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Procedure</label>
+                            <select class="form-control fildbg_popup  gray-text f12"
+                                    formControlName="procedure" (change)="fetchIllnesses($event)">
+                                <option selected disabled value="">Select Procedure</option>
+                                <option *ngFor="let procedure of claimDetailsList?.procedureList"
+                                        [value]="procedure.id">
+                                    {{ procedure.name }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Icd code</label>
+                            <select class="form-control fildbg_popup  gray-text f12"
+                                    formControlName="icdCode">
+                                <option selected disabled value="">Select Icd code</option>
+                                <option *ngFor="let icdCode of icdCodeList" [value]="icdCode.defaultIcdCode">
+                                    {{ icdCode.defaultIcdCode }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">Room type</label>
+                            <select class="form-control fildbg_popup  gray-text f12"
+                                    formControlName="roomType">
+                                <option selected disabled value="">Select Room type</option>
+                                <option *ngFor="let roomType of claimDetailsList?.hospitalServiceTypeList"
+                                        [value]="roomType.hospitalRoomName">
+                                    {{ roomType.hospitalRoomName }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12 col-lg-4 mb-0">
+                            <label class="gray-text f12 mb-0">Date of admission</label>
+                            <div class="input-group dataCal">
+                                <input class="form-control dataPick loginfildform gray-text f12"
+                                       type="datetime-local"
+                                       name="trip-start"
+                                       [value]="claimDetailsList?.dateOfAdmission | date:'yyyy-MM-ddTHH:mm'"
+                                       min="1947-01-01" max="2050-12-31"
+                                       formControlName="dateOfAdmission"/>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-lg-4 mb-0">
+                            <label class="gray-text f12 mb-0">Date of discharge</label>
+                            <div class="input-group dataCal">
+                                <input class="form-control dataPick loginfildform gray-text f12"
+                                       type="datetime-local"
+                                       name="trip-start"
+                                       [value]="claimDetailsList?.dateOfDischarge | date:'yyyy-MM-ddTHH:mm'"
+                                       min="1947-01-01" max="2050-12-31"
+                                       formControlName="dateOfDischarge"/>
+                            </div>
+                        </div>
+                        <div class=" col-sm-12 col-lg-12">
+                            <button type="submit" class="btn f12 primaryBtn floatRight px-4"
+                                    [disabled]="!isFormValid()">
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<ng-template #noRecord>
+    <div class="row gx-2 ps-1 pe-1">
+        <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+            <div class="whiteBox shadow w-100 py-2 px-3">
+                <div class="float-start w-100 py-5 text-center">
+                    Claim is under process.
+                    <!--<img src="assets/images/no_data.gif" width="456px" alt="">-->
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-template>
+
+@if(isShowCalculatorModal){
+<app-vt-calculator></app-vt-calculator>
+}
+
+

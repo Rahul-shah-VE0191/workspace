@@ -1,0 +1,77 @@
+<!-- dynamic-form.component.html -->
+<div class="animateDown mt-3" >
+  <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="dynamic-form">
+    <!-- Iterate through sections -->
+    @if(toShowFromSection){
+      <div *ngFor="let sectionName of getSectionNames()" class="form-section">
+        <!-- Iterate through fields in section -->
+        <div *ngFor="let field of getFieldsForSection(sectionName)"
+             class="form-field"
+             [hidden]="!isFieldVisible(field.fieldName)">
+        
+        <label [for]="field.fieldName"  class="gray-text f12 mb-0">
+          {{ field.label }}
+          <span *ngIf="isFieldMandatory(field)" class="required-mark">*</span>
+        </label>
+
+        <!-- Dropdown Field -->
+        <!-- <select 
+          *ngIf="field.type === 'DROPDOWN'"
+          [id]="field.fieldName"
+          [formControlName]="field.fieldName"
+         class="form-control gray-text f12 fildbg_popup"
+          [class.error]="hasError(field.fieldName)">
+          <option value="" disabled>Select {{ field.label }}</option>
+          <option *ngFor="let option of field.possibleAnswers" 
+                  [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select> -->
+
+           <app-vt-ng-select
+             *ngIf="field.type === 'DROPDOWN'"
+                  id="{{field.fieldName}} "
+                  formControlName="{{field.fieldName}}"
+                  [items]="field.possibleAnswers || []"
+                  bindLabel="label"
+                  bindValue="value"           
+                  placeholder="Select {{ field.label }}"
+                  [searchable]="true"
+                  [clearable]="true"
+                  class="w-100 mt-2">
+                </app-vt-ng-select>
+
+        <!-- Text Field -->
+        <input 
+          *ngIf="field.type === 'FREETEXT'"
+          type="text"
+          [id]="field.fieldName"
+          [formControlName]="field.fieldName"
+          [placeholder]="'Enter ' + field.label"
+        class="form-control gray-text f12 fildbg_popup"
+          [class.error]="hasError(field.fieldName)">      
+
+        <!-- Info Text -->
+        <small *ngIf="field.infoText" class="info-text">
+          {{ field.infoText }}
+        </small>
+
+        <!-- Error Message -->
+        <div *ngIf="hasError(field.fieldName)" class="text-danger f12 mt-1">          
+          {{ getErrorMessage(field.fieldName) }}
+        </div>
+      </div>
+    </div>
+  }
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="submit" class="btn primaryBtn floatRight px-4" [disabled]="
+    toShowFromSection
+      ? !(formGroup.valid && !isChangesDecisonFromValid)
+      : isChangesDecisonFromValid
+  ">Submit</button>
+      <button type="button" (click)="onReset()" class="btn whitebutton  floatRight px-4">Reset</button>
+    </div>
+  </form>
+</div>

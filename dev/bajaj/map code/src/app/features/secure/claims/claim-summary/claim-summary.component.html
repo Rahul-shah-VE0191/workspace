@@ -1,0 +1,273 @@
+<div class="row gx-3">
+    <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+        <div class="whiteBox shadow w-100 py-2 px-2">
+            <div class="row mb-1 mt-1 gx-1">
+                <div class=" col-sm-12 col-md-12 col-lg-3 mb-1">
+                    <div class="AmountMainBox p-2">
+                        <div class="floatLeft w-100 f16 text-white">
+                          ₹ {{ (claimDetails.claimBillAmountRequested ? claimDetails.claimBillAmountRequested : 0).toLocaleString('en-IN') }}
+                        </div>
+                        <div class="floatLeft w-100 f12 text-white ">
+                            {{ 'CLAIM_SUMMARY.CLAIM_BILL_AMOUNT' | translate }}
+                        </div>
+                    </div>
+                </div>
+                <div class=" col-sm-12 col-md-12 col-lg-3 mb-1">
+                    <div class="AmountMainBox p-2">
+                        <div class="floatLeft w-100 f16 text-white">
+                            ₹ {{ ((claimDetails.amountAfterTariffApplication) ? (claimDetails.amountAfterTariffApplication) : 0).toLocaleString('en-IN') }}
+                        </div>
+                        <div class="floatLeft w-100 f12 text-white ">
+                            {{ 'CLAIM_SUMMARY.AMOUNT_AFTER_TARIFF' | translate }}
+                        </div>
+                    </div>
+                </div>
+                <div class=" col-sm-12 col-md-12 col-lg-3 mb-1">
+                    <div class="AmountMainBox p-2">
+                        <div class="floatLeft w-100 f16 text-white">
+                           ₹  {{ ((claimDetails.amountAfterPolicyrulesApplication) ? (claimDetails.amountAfterPolicyrulesApplication) : 0).toLocaleString('en-IN') }}
+                        </div>
+                        <div class="floatLeft w-100 f12 text-white ">
+                            {{ 'CLAIM_SUMMARY.AMOUNT_AFTER_POLICY_RULES' | translate }}
+                        </div>
+                    </div>
+                </div>
+                <div class=" col-sm-12 col-md-12 col-lg-3 mb-1">
+                    <div class="AmountMainBox GreenAmount p-2">
+                        <div class="floatLeft w-100 f16 text-white">
+                            ₹ {{ ((claimDetails.amountAfterMedicalAdmissibility) ? (claimDetails.amountAfterMedicalAdmissibility) : 0).toLocaleString('en-IN') }}
+                        </div>
+                        <div class="floatLeft w-100 f12 text-white ">
+                            {{ 'CLAIM_SUMMARY.AMOUNT_AFTER_MEDICAL_ADMISS' | translate }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <app-table
+                    [columns]="claimListHeader"
+                    [data]="pmlTariffMergedData"
+                    [totalRecords]="totalRecords"
+                    [pageSize]="pageSize"
+                    [currentPage]="pageNo"
+                    (onActionClick)="onActionClick()"
+                    (onFetchData)="onTableFetchData($event)"
+                    (pageChange)="onClaimListPageChange($event)"
+                    [pagingShow]="tablePagingShowHide"
+                    [footerData]="footerData"
+            >
+            </app-table>
+        </div>
+    </div>
+</div>
+<div class="row gx-2 pe-1 mobilefull">
+    <div class="col-sm mb-2 mt-0">
+        <div class="whiteBox shadow w-100">
+            <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft">
+                        <img src="../../../assets/images/adminssion.svg" class="img-fluid">
+                    </span>
+                <div class="showDateBox">
+                    <div class="lable">{{ 'CLAIM_SUMMARY.DATA_OF_ADMISSION' | translate }}</div>
+                    <div class="showTime"><i class="fa fa-calendar"></i> {{ claimDetails.dateOfAdmission | date:'dd/MM/yyyy'}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm mb-2 mt-0">
+        <div class="whiteBox shadow w-100">
+            <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft">
+                        <img src="../../../assets/images/diagnosis.svg" class="img-fluid">
+                    </span>
+                <div class="showDateBox">
+                    <div class="lable">{{ 'CLAIM_SUMMARY.DATA_OF_FIRST_DIAGNOSIS' | translate }}</div>
+                    <div class="showTime"><i class="fa fa-calendar"></i> {{ claimDetails.dateOfFirstDiagnosis | date:'dd/MM/yyyy' }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm mb-2 mt-0">
+        <div class="whiteBox shadow w-100">
+            <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft">
+                        <img src="../../../assets/images/inception.svg" class="img-fluid">
+                    </span>
+                <div class="showDateBox">
+                    <div class="lable">{{ 'CLAIM_SUMMARY.POLICY_INCEPTION_DATA' | translate }}</div>
+                    <div class="showTime"><i class="fa fa-calendar"></i> {{ claimDetails.policyInceptionDate | date:'dd/MM/yyyy' }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm mb-2 mt-0">
+        <div class="whiteBox shadow w-100">
+            <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft">
+                        <img src="../../../assets/images/policy_start.svg" class="img-fluid">
+                    </span>
+                <div class="showDateBox">
+                    <div class="lable">{{ 'CLAIM_SUMMARY.POLICY_START_DATE' | translate }}</div>
+                    <div class="showTime"><i class="fa fa-calendar"></i> {{ claimDetails.policyStartDate | date:'dd/MM/yyyy'}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm mb-2 mt-0 pe-0">
+        <div class="whiteBox shadow w-100">
+            <div class="DateShowBox p-2">
+                    <span class="date_icon_bg floatLeft align-items-center justify-content-center">
+                        <img src="../../../assets/images/policy_end.svg" class="img-fluid">
+                    </span>
+                <div class="showDateBox">
+                    <div class="lable">{{ 'CLAIM_SUMMARY.POLICY_END_DATE' | translate }}</div>
+                    <div class="showTime"><i class="fa fa-calendar"></i> {{ claimDetails.policyEndDate | date:'dd/MM/yyyy'}}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row gx-3">
+    <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+        <div class="whiteBox shadow w-100 py-2 px-3">
+            <div class="row justify-content-between">
+                <div class="col-12">
+                    <div class="title text-black mb-2 ">{{ 'Claim Status' | translate }}</div>
+                </div>
+                <div class="col-12">
+                    <!--                    int_normalText-->
+                    <table class="table mb-0">
+                        <colgroup>
+                            <col style="width:30%">
+                            <col style="width:70%">
+                        </colgroup>
+                        <tbody>
+                        <tr>
+                            <td>{{ 'CLAIM_SUMMARY.DECISION' | translate }} :</td>
+                            <td [ngClass]="{'success_alert': claimDetails?.adjudicationStatus === 'APPROVED',
+                                        'danger_alert': claimDetails?.adjudicationStatus === 'REJECTED',
+                                        'warning_alert': claimDetails?.adjudicationStatus === 'QUERY'}"
+                                style="background: white !important;">
+                                {{
+                                    claimDetails.adjudicationStatus
+                                        ? claimDetails.adjudicationStatus
+                                        : (claimDetails.preAuthInsurerDecision ? claimDetails.preAuthInsurerDecision : null)
+                                }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>{{ 'CLAIM_SUMMARY.COMMENT' | translate }} :</td>
+                            <td>
+                                <ol>
+                                    <li *ngFor="let remark of getRemarks(claimDetails?.adjudicationStatus )">
+                                        {{ remark }}
+                                    </li>
+                                </ol>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="col-sm-12 col-md-6 col-lg-6 mb-2">
+        <div class="whiteBox shadow w-100 py-2 px-3">
+            <div class="row justify-content-between">
+                <div class="col-12">
+                    <div class="title text-black mb-2 ">{{ 'CLAIM_SUMMARY.MEDICAL_ADMISSIBILITY' | translate }}</div>
+                </div>
+                <div class="col-12">
+                    <table class="table int_normalText mb-0">
+                        <colgroup>
+                            <col style="width:30%">
+                            <col style="width:70%">
+                        </colgroup>
+                        <tbody>
+                        <tr>
+                            <td>{{ 'CLAIM_SUMMARY.DECISION' | translate }} :</td>
+                            <td>
+                                <span [ngClass]="{'success_alert': claimDetails?.vneuronDecision === 'APPROVED',
+                                        'danger_alert': claimDetails?.vneuronDecision === 'REJECTED',
+                                        'warning_alert': claimDetails?.vneuronDecision === 'QUERY'}"
+                                      style="background: white !important;">
+                                            {{ claimDetails.vneuronDecision ? claimDetails.vneuronDecision : "Pending" }}
+                                        </span>
+                              
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>{{ 'CLAIM_SUMMARY.COMMENT' | translate }} :</td>
+                            <td>{{ getVneuronRemarks() }}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="col-sm-12 col-md-12 col-lg-12 mb-2"
+         *ngIf="claimDetails.pmlClaimResult && claimDetails.pmlClaimResult.coverageFailedReasons
+         && claimDetails.pmlClaimResult.coverageFailedReasons.length > 0">
+        <div class="whiteBox shadow w-100 py-2 px-3">
+            <div class="row justify-content-between">
+                <div class="col-12">
+                    <div class="title text-black mb-2 ">Applicable Policy Clause for
+                        Rejections
+                    </div>
+                </div>
+                <div class="col-12">
+                    <ol class="PNText">
+                        <li class="text-red f14"
+                            *ngFor="let reason of claimDetails.pmlClaimResult.coverageFailedReasons">{{ reason }}
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12 col-md-12 col-lg-12 mb-2"
+         *ngIf="claimDetails.pmlClaimResult && claimDetails.pmlClaimResult.coverageFailedReasons
+         && claimDetails.pmlClaimResult.coverageFailedReasons.length > 0 && false">
+        <div class="whiteBox shadow w-100 py-2 px-3">
+            <div class="row justify-content-between">
+                <div class="col-12">
+                    <div class="title text-black mb-2 ">Applicable Policy Clause for
+                        Rejections
+                    </div>
+                </div>
+                <div class="col-12">
+                    <ol class="PNText">
+                        <li class="text-red f14"
+                            *ngFor="let reason of claimDetails.pmlClaimResult.coverageFailedReasons">{{ reason }}
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-12 mb-2" *ngIf="claimDetails.pmlClaimResult
+            && claimDetails.pmlClaimResult.coverageReasons
+            && claimDetails.pmlClaimResult.coverageReasons.length > 0">
+        <div class="whiteBox shadow w-100 py-2 px-3">
+            <div class="row justify-content-between">
+                <div class="col-12">
+                    <div class="title text-black "> {{ 'CLAIM_SUMMARY.POLICY_COVERAGE_RESULTS' | translate }}</div>
+                    <hr class="mt-1">
+                </div>
+                <div class="col-12">
+                    <ol class="PNText">
+                        <li class="text-green f14" *ngFor="let reason of claimDetails.pmlClaimResult.coverageReasons">
+                            {{ reason }}
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

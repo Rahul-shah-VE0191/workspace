@@ -1,0 +1,14 @@
+<div class="pdf-container">
+  <h2>PDF Viewer</h2>
+
+  <div class="pdf-viewer">
+    <ngx-extended-pdf-viewer [src]="pdfSrc" [showHighlightEditor]="true" [showDrawEditor]="true" [showTextEditor]="true"
+      [showStampEditor]="true" [showSidebarButton]="true" [showFindButton]="true" [showPagingButtons]="true"
+      [showZoomButtons]="true" [showPresentationModeButton]="true" [showOpenFileButton]="true" [showPrintButton]="true"
+      [showDownloadButton]="true" [height]="'90vh'" [textLayer]="true" (pageRendered)="onPageRendered($event)"
+      (pdfLoaded)="onPdfLoaded($event)" (pdfLoadingFailed)="onPdfLoadingFailed($event)">
+    </ngx-extended-pdf-viewer>
+  </div>
+
+ 
+</div>

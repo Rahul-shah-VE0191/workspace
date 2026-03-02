@@ -1,0 +1,15 @@
+
+  <div class="modal-container">
+    <div class="modal-header">
+      <h2 class="modal-heading">{{ heading }}</h2>     
+    </div>
+    
+    <div class="modal-body">
+      <h3 class="modal-title" *ngIf="title">{{ title }}</h3>
+      <p class="modal-message">{{ message }}</p>
+    </div>
+    
+    <div class="modal-footer">     
+      <button  type="button" class="second_button floatRight py-1 px-2" (click)="confirmAction()"> {{ buttonText }} </button>
+    </div>
+  </div>

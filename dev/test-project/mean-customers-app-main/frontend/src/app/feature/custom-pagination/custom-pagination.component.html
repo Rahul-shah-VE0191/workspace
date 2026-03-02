@@ -1,0 +1,156 @@
+<!-- foodbanks.component.html (Updated for API) -->
+<div class="foodbanks-container">
+  <!-- Controls -->
+  <div class="controls">
+    <div class="search-container">
+      <input type="text" [formControl]="searchControl" class="search-input"
+        placeholder="Search foodbanks by name, location, postcode or network...">
+      <div class="search-icon">🔍</div>
+    </div>
+
+    <div class="limit-container">
+      <label>Show: </label>
+      <select [formControl]="pageSizeControl" class="limit-select">
+        <option [value]="5">5 per page</option>
+        <option [value]="10">10 per page</option>
+        <option [value]="25">25 per page</option>
+        <option [value]="50">50 per page</option>
+        <option [value]="100">All</option>
+      </select>
+    </div>
+
+    <div class="results-info">
+      Showing {{ startItem }}-{{ endItem }} of {{ totalItems }} results
+      <span class="loading" *ngIf="loading$ | async">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Summary Table -->
+  <div class="table-container">
+    <div class="loading-overlay" *ngIf="loading$ | async">
+      <div class="spinner"></div>
+    </div>
+
+    <table class="foodbanks-table">
+      <thead>
+        <tr>
+          <th>Foodbank</th>
+          <th>Location</th>
+          <th>Postcode</th>
+          <th>Phone</th>
+          <th>Network</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let foodbank of foodbanks">
+          <td>{{ foodbank.name }}</td>
+          <td>{{ foodbank.address }}</td>
+          <td>{{ foodbank.postcode }}</td>
+          <td>{{ foodbank.phone || 'N/A' }}</td>
+          <td>{{ foodbank.network }}</td>
+          <td>
+            <button class="btn-view" (click)="openModal(foodbank)">
+              View Details
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="!(loading$ | async) && foodbanks.length === 0">
+          <td colspan="6" class="no-data">No foodbanks found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-container" *ngIf="totalPages > 1 && !(loading$ | async)">
+    <div class="pagination">
+      <button class="page-btn" (click)="onPageChange(1)" [disabled]="currentPage === 1 || (loading$ | async) === true">
+        First
+      </button>
+
+      <button class="page-btn" (click)="onPageChange(currentPage - 1)"
+        [disabled]="currentPage === 1 || (loading$ | async) === true">
+        ← Previous
+      </button>
+
+      <button *ngFor="let page of getPageNumbers()" class="page-btn" [class.active]="page === currentPage"
+        (click)="onPageChange(page)" [disabled]="loading$ | async">
+        {{ page }}
+      </button>
+
+      <button class="page-btn" (click)="onPageChange(totalPages)"
+        [disabled]="(currentPage === totalPages) || (loading$ | async)">
+        Last
+      </button>
+
+      <button class="page-btn" (click)="onPageChange(currentPage + 1)"
+        [disabled]="currentPage === totalPages || (loading$ | async) === true">
+        Next →
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal (same as before) -->
+  <!-- Modal -->
+  <div class="modal-overlay" *ngIf="selectedFoodbank" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ selectedFoodbank.name }}</h2>
+        <button class="close-btn" (click)="closeModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="foodbank-image" *ngIf="selectedFoodbank.image">
+          <img [src]="selectedFoodbank.image" [alt]="selectedFoodbank.name">
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Network</label>
+            <p>{{ selectedFoodbank.network }}</p>
+          </div>
+
+          <div class="info-item">
+            <label>Location</label>
+            <p>{{ selectedFoodbank.address }}</p>
+            <p>{{ selectedFoodbank.postcode }}</p>
+            <p *ngIf="selectedFoodbank.lat_lng">
+              <a [href]="'https://www.google.com/maps/search/?api=1&query=' + selectedFoodbank.lat_lng"
+                target="_blank">View on Map</a>
+            </p>
+          </div>
+
+          <div class="info-item" *ngIf="selectedFoodbank.phone">
+            <label>Phone</label>
+            <p>{{ selectedFoodbank.phone }}</p>
+          </div>
+
+          <div class="info-item" *ngIf="selectedFoodbank.email">
+            <label>Email</label>
+            <p><a [href]="'mailto:' + selectedFoodbank.email">{{ selectedFoodbank.email }}</a></p>
+          </div>
+
+          <div class="info-item" *ngIf="selectedFoodbank.homepage">
+            <label>Website</label>
+            <p><a [href]="selectedFoodbank.homepage" target="_blank">Visit Website</a></p>
+          </div>
+
+          <div class="info-item full-width" *ngIf="selectedFoodbank.needs">
+            <label>Needs</label>
+            <p>{{ selectedFoodbank.needs }}</p>
+          </div>
+
+          <div class="info-item full-width" *ngIf="selectedFoodbank.shopping_list">
+            <label>Shopping List</label>
+            <p><a [href]="selectedFoodbank.shopping_list" target="_blank">View Shopping List</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="container-fluid mt-4">
+  <h4 class="text-center mb-3">Request and Response Log Report</h4>
+
+  <!-- Filter Section -->
+  <app-request-response-filter (search)="onSearch($event)"></app-request-response-filter>
+
+  <!-- Table Section -->
+  <div class="card mt-3">
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle mb-0">
+        <thead class="table-light text-center">
+          <tr>
+            <th>Intimation Number</th>
+            <th>User ID</th>
+            <th (click)="sortTable('createTime')">
+              Creation Date
+              <span class="sort-icon">
+                <ng-container *ngIf="sortColumn === 'createTime'">
+                  {{ sortDirection['createTime'] === 'asc' ? '▲' : '▼' }}
+                </ng-container>
+              </span>
+            </th>
+            <th (click)="sortTable('updateTime')">
+              Updated Date
+              <span class="sort-icon">
+                <ng-container *ngIf="sortColumn === 'updateTime'">
+                  {{ sortDirection['updateTime'] === 'asc' ? '▲' : '▼' }}
+                </ng-container>
+              </span>
+            </th>
+            <th (click)="sortTable('status')">
+              Status
+              <span class="sort-icon">
+                <ng-container *ngIf="sortColumn === 'status'">
+                  {{ sortDirection['status'] === 'asc' ? '▲' : '▼' }}
+                </ng-container>
+              </span>
+            </th>
+            <th>Request</th>
+            <th>Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="data.length === 0">
+            <td colspan="5" class="text-center text-muted">No records to display</td>
+          </tr>
+          <ng-container *ngIf="data.length > 0 && isRefreshTable">
+            <tr *ngFor="let row of data" class="text-center">
+              <td>{{ row.intimationNumber }} </td>
+              <td>{{row?.userId}}</td>
+              <td>{{ row?.createTime
+                | date: 'MMM d, y HH:mm:ss' }}</td>
+              <td>{{ row?.updateTime | date: 'MMM d, y HH:mm:ss' }}</td>
+
+              <td>{{ row.status ?? 'N/A' }}</td>
+              <td class="top-align">
+                <app-json-viewer [data]="row.request" ></app-json-viewer>
+              </td>
+              <td class="top-align">
+                <app-json-viewer [data]="row.response" ></app-json-viewer>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

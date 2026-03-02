@@ -1,0 +1,203 @@
+<div class="claim-reassignments-container">
+  <div class="header">
+    <h2>Claim Reassignments</h2>
+    <div class="claim-info">
+      <span><strong>Claim Intimation Number:</strong> {{ claimInfo?.claim_intimation_number }}</span>   
+    </div>
+  </div>
+
+  <div class="tables-grid">
+    <!-- Bill Re-assignments -->
+    <div class="table-section" *ngIf="claimInfo?.bill_re_assignments">
+      <h3>Bill Re-assignments</h3>
+      <div class="rows-info" *ngIf="claimInfo?.bill_re_assignments?.reassigned_rows?.length > 0">
+        <span class="reassigned-rows-badge">
+         Total Reassigned Rows: {{ claimInfo?.bill_re_assignments?.reassigned_rows?.length }}
+        </span>
+      </div>
+      <div class="table-container" >
+        <table class="reassignment-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Reassignment Reason</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let reason of claimInfo?.bill_re_assignments?.reasons; let i = index; trackBy: trackByIndex">
+              <td class="index-cell">{{ i + 1 }}</td>
+              <td class="reason-cell">{{ formatReason(reason.reassignment_reason) }}</td>
+              <td class="remark-cell">
+                <span *ngIf="reason.remark; else noRemark">{{ reason.remark }}</span>
+                <ng-template #noRemark><span class="no-remark">N/A</span></ng-template>
+              </td>
+            </tr>
+            <tr *ngIf="claimInfo?.bill_re_assignments?.reasons.length === 0">
+              <td colspan="3" class="no-data">No reassignment reasons available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tariff Re-assignments -->
+    <div class="table-section" *ngIf="claimInfo?.tariff_re_assignments">
+      <h3>Tariff Re-assignments</h3>
+      <div class="rows-info"  *ngIf="claimInfo?.tariff_re_assignments?.reassigned_rows.length > 0">
+        <span class="reassigned-rows-badge">
+          Total Reassigned Rows: {{ claimInfo?.tariff_re_assignments?.reassigned_rows.length }}
+        </span>
+      </div>
+      <div class="table-container" >
+        <table class="reassignment-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Reassignment Reason</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let reason of claimInfo?.tariff_re_assignments?.reasons; let i = index; trackBy: trackByIndex">
+              <td class="index-cell">{{ i + 1 }}</td>
+              <td class="reason-cell">{{ formatReason(reason.reassignment_reason) }}</td>
+              <td class="remark-cell">
+                <span *ngIf="reason.remark; else noRemark">{{ reason.remark }}</span>
+                <ng-template #noRemark><span class="no-remark">N/A</span></ng-template>
+              </td>
+            </tr>
+            <tr *ngIf="claimInfo?.tariff_re_assignments?.reasons.length === 0">
+              <td colspan="3" class="no-data">No reassignment reasons available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <!-- PCD Re-assignments -->
+    <div class="table-section" *ngIf="claimInfo?.pcd_re_assignments">
+      <h3>PCD Re-assignments</h3>
+      <div class="rows-info"  *ngIf="claimInfo?.pcd_re_assignments?.reassigned_rows.length > 0">
+        <span class="reassigned-rows-badge">
+          Total Reassigned Rows: {{ claimInfo?.pcd_re_assignments?.reassigned_rows.length }}
+        </span>
+      </div>
+      <div class="table-container" >
+        <table class="reassignment-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Reassignment Reason</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let reason of claimInfo?.pcd_re_assignments?.reasons; let i = index; trackBy: trackByIndex">
+              <td class="index-cell">{{ i + 1 }}</td>
+              <td class="reason-cell">{{ formatReason(reason.reassignment_reason) }}</td>
+              <td class="remark-cell">
+                <span *ngIf="reason.remark; else noRemark">{{ reason.remark }}</span>
+                <ng-template #noRemark><span class="no-remark">N/A</span></ng-template>
+              </td>
+            </tr>
+            <tr *ngIf="claimInfo?.pcd_re_assignments?.reasons.length === 0">
+              <td colspan="3" class="no-data">No reassignment reasons available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VNeuron Re-assignment -->
+    <div class="table-section" *ngIf="claimInfo?.vneuron_re_assignments">
+      <h3>VNeuron Re-assignment</h3>
+      <!-- <div class="rows-info">
+        <span class="reassigned-rows-badge">
+          Reassigned Rows: {{ claimInfo?.vneuron_re_assignments?.reassigned_rows.join(', ') }}
+        </span>
+      </div> -->
+      <div class="table-container" >
+        <table class="reassignment-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Reassignment Reason</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let reason of claimInfo?.vneuron_re_assignments?.reasons; let i = index; trackBy: trackByIndex">
+              <td class="index-cell">{{ i + 1 }}</td>
+              <td class="reason-cell">{{ formatReason(reason.reassignment_reason) }}</td>
+              <td class="remark-cell">
+                <span *ngIf="reason.remark; else noRemark">{{ reason.remark }}</span>
+                <ng-template #noRemark><span class="no-remark">N/A</span></ng-template>
+              </td>
+            </tr>
+            <tr *ngIf="claimInfo?.vneuron_re_assignments?.reasons.length === 0">
+              <td colspan="3" class="no-data">No reassignment reasons available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PML Re-assignment -->
+    <div class="table-section" *ngIf="claimInfo?.pml_re_assignments">
+      <h3>PML Re-assignment</h3>
+      <!-- <div class="rows-info">
+        <span class="reassigned-rows-badge">
+          Reassigned Rows: {{ claimInfo?.pml_re_assignments?.reassigned_rows.join(', ') }}
+        </span>
+      </div> -->
+      <div class="table-container" >
+        <table class="reassignment-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Reassignment Reason</th>
+              <th>Remark</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let reason of claimInfo?.pml_re_assignments?.reasons; let i = index; trackBy: trackByIndex">
+              <td class="index-cell">{{ i + 1 }}</td>
+              <td class="reason-cell">{{ formatReason(reason.reassignment_reason) }}</td>
+              <td class="remark-cell">
+                <span *ngIf="reason.remark; else noRemark">{{ reason.remark }}</span>
+                <ng-template #noRemark><span class="no-remark">N/A</span></ng-template>
+              </td>
+            </tr>
+            <tr *ngIf="claimInfo?.pml_re_assignments?.reasons.length === 0">
+              <td colspan="3" class="no-data">No reassignment reasons available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons"
+   >
+    <button type="button" class="btn btn-cancel" (click)="onCancel()">
+      <span class="btn-icon">✕</span>
+      Cancel
+    </button>
+    <button
+      *ngIf="!isShowResolveBtn  && (authService.getUserRole() == APP_CONSTANT.IFRAME_USER || authService.getUserRole() == APP_CONSTANT.USER_ROLE_ADMIN)"
+      type="button" class="btn btn-submit" (click)="onSubmit()">
+      <span class="btn-icon">✓</span>
+      Submit Reassignment
+    </button>
+
+    <button
+      *ngIf="isShowResolveBtn && (authService.getUserRole() == APP_CONSTANT.USER_ROLE_EDITOR || authService.getUserRole() == APP_CONSTANT.USER_ROLE_ADMIN)"
+      type="button" class="btn btn-submit" (click)="onResolveReassignment()">
+      <span class="btn-icon">✓</span>
+      Resolve Reassignment
+    </button>
+  </div>
+</div>

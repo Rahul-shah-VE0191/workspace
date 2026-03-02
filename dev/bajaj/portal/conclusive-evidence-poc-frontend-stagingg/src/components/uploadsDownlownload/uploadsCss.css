@@ -1,0 +1,51 @@
+.entityLinksBox{
+    display: flex;
+    /* flex-direction: row; */
+    margin-top: 10px;
+    padding-left: 10px;
+   
+}
+.headerBox{
+    margin: 10px 0px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+.entityLinksNotSetected{
+    font-family: 'Actor';
+    font-style: normal;
+    font-weight: 400;  
+    cursor: pointer;
+    color: #a39f9f;
+    text-decoration: none !important; 
+   
+    
+}
+.entityLinksSelected{
+    font-family: 'Actor';
+    font-style: normal;
+    font-weight: 400;
+    color: #000000;
+   
+}
+a{
+    text-decoration: underline;
+}
+.HeadContainer{
+    /* display: grid;
+    grid-auto-flow: column; */
+    display: flex;
+    justify-content:space-between;
+    align-content: space-around;
+}
+.metaHeaders{
+    font-family: Actor;
+font-size: 14px;
+font-weight: 400;
+margin:2px;
+letter-spacing: 0em;
+color: rgba(69, 69, 69, 0.875);
+
+}
+
+  

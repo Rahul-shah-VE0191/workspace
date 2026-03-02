@@ -1,0 +1,22 @@
+<div class="container-fluid footerSpace">
+    <div class="row ColP_less ps-2 pe-2">
+        <div class="col col-sm-12 col-md-12 col-lg-12 mb-2">
+            <div class="whiteBox shadow w-100 py-2 px-3 position-relative">
+                <div class="row justify-content-between mt-1 mb-2">
+                    <div class="col-sm-12 col-md-auto align-content-center">
+                        <div class="title text-black"> {{ 'REPORT.CLAIM_PROCESSING_REPORT' | translate }}</div>
+                    </div>
+                </div>
+                <app-table
+                        [columns]="processingReportListHeader"
+                        [data]="processingReportData"
+                        [totalRecords]="totalRecords"
+                        [pageSize]="pageSize"
+                        [currentPage]="pageNo"
+                        (onFetchData)="onTableFetchData($event)"
+                        (pageChange)="onClaimListPageChange($event)">
+                </app-table>
+            </div>
+        </div>
+    </div>
+</div>

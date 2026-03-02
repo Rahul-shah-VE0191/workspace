@@ -1,0 +1,58 @@
+@if (pdfUrl && documentFetched) {
+<div class="pdf-toolbar">
+    <span id="pdf-title" class="w-40 text-ellipsis" title="{{ fileName }}">{{ fileName }}</span>
+
+    <div class="pdf-controls">
+        <button (click)="zoomOut()" [disabled]="zoomBtnDisable">
+            <svg width="16" height="16" viewBox="0 0 16 16" class="">
+                <path d="M3 8c0-.28.22-.5.5-.5h9a.5.5 0 010 1h-9A.5.5 0 013 8z"></path>
+            </svg>
+        </button>
+        <span class="pageNumber">{{ Math.floor(currentScale * 100) }}%</span>
+        <button (click)="zoomIn()" [disabled]="zoomBtnDisable">
+            <svg width="16" height="16" viewBox="0 0 16 16" class="">
+                <path d="M8 2.5a.5.5 0 00-1 0V7H2.5a.5.5 0 000 1H7v4.5a.5.5 0 001 0V8h4.5a.5.5 0 000-1H8V2.5z">
+                </path>
+            </svg>
+        </button>
+        | <span class="pageNumber">{{ currentPage }} / {{ totalPages }}</span>
+        <button (click)="downloadPdf()">⬇ Download</button>
+    </div>
+</div>
+<div class="col-sm-12 col-md-12 col-lg-12 col-md-auto mb-2 align-center">
+    <!-- Normal width PDF container -->
+    <div [ngClass]="{'doc-loader': !isDocLoaded, 'hidden': doublePageWidth}" #pdfContainerNormal
+        class="billPdfContainer" [ngStyle]="{ width: width, height: height }">
+    </div>
+
+    <!-- Double width PDF container -->
+    <div [ngClass]="{'doc-loader': !isDocLoaded, 'hidden': !doublePageWidth}" #pdfContainerDouble
+        class="billPdfContainer" [ngStyle]="{ width: width, height: height }">
+    </div>
+
+    <div [ngClass]="{'doc-loader': isDocLoaded}" class="loader-gif" [ngStyle]="{ width: 200, height: height }">
+        <img src="assets/images/DZkl78886F.gif" alt="Loading animation" class="gif-image" width="200" height="200" />
+    </div>
+
+</div>
+}@else if(!docAvailable){
+    <div class="col-sm-12 col-md-12 col-lg-12 col-md-auto mb-2">
+        <div #pdfContainer [ngStyle]="{
+                 display: 'block',
+                 textAlign: 'center',
+                 padding: '1rem'
+               }" class="">
+            <h4 class="text-danger mb-2">{{docAvailableText ? docAvailableText : 'Document is not accessible as per NBHI/Infosec guidelines'}}</h4>
+        </div>
+    </div>
+} @else {
+<div class="col-sm-12 col-md-12 col-lg-12 col-md-auto mb-2">    
+    <div #pdfContainerNormal [ngStyle]="{
+                 display: 'block',
+                 textAlign: 'center',
+                 padding: '1rem'
+               }" class="">
+        <h4 class="text-danger mb-2">Unable to Access PDF</h4>
+    </div>
+</div>
+}

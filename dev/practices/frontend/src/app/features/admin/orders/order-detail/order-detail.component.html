@@ -1,0 +1,124 @@
+<div class="page-container fade-in" *ngIf="order">
+    <div class="page-header">
+        <div>
+            <div class="header-top">
+                <a routerLink="/admin/orders" class="back-link">← Back to Orders</a>
+                <span class="order-id">#{{ order._id | slice:-6 }}</span>
+            </div>
+            <h1>Order Details</h1>
+            <p class="subtitle">{{ order.createdAt | date:'medium' }}</p>
+        </div>
+        <div class="status-actions">
+            <span class="badge" [ngClass]="getStatusClass(order.status)">{{ order.status }}</span>
+
+            <div class="btn-group" *ngIf="order.status !== 'DELIVERED' && order.status !== 'CANCELLED'">
+                <button *ngIf="order.status === 'PENDING'" class="btn btn-primary"
+                    (click)="updateStatus('CONFIRMED')">Confirm Order</button>
+                <button *ngIf="order.status === 'CONFIRMED'" class="btn btn-primary"
+                    (click)="updateStatus('PREPARING')">Start Preparing</button>
+                <button *ngIf="order.status === 'PREPARING'" class="btn btn-primary"
+                    (click)="updateStatus('READY')">Mark Ready</button>
+                <button *ngIf="order.status === 'READY'" class="btn btn-primary"
+                    (click)="updateStatus('OUT_FOR_DELIVERY')">Send for Delivery</button>
+                <button *ngIf="order.status === 'OUT_FOR_DELIVERY'" class="btn btn-success"
+                    (click)="updateStatus('DELIVERED')">Mark Delivered</button>
+                <button class="btn btn-danger" (click)="updateStatus('CANCELLED')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-grid">
+        <!-- Items -->
+        <div class="card items-card">
+            <div class="card-header">
+                <h2>Order Items</h2>
+            </div>
+            <div class="items-list">
+                <div *ngFor="let item of order.items" class="order-item">
+                    <div class="item-details">
+                        <span class="item-qty">{{ item.quantity }}x</span>
+                        <div class="item-info">
+                            <h4>{{ item.menuItem.name }}</h4>
+                            <p *ngIf="item.modifiers?.length" class="modifiers">
+                                <span *ngFor="let mod of item.modifiers">{{ mod.name }}: {{ mod.selectedOptions[0].name
+                                    }}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <span class="item-price">₹{{ item.price * item.quantity }}</span>
+                </div>
+            </div>
+            <div class="order-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹{{ order.subtotal }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax</span>
+                    <span>₹{{ order.tax }}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Fee</span>
+                    <span>₹{{ order.deliveryFee }}</span>
+                </div>
+                <div class="summary-row" *ngIf="order.discount > 0">
+                    <span>Discount</span>
+                    <span class="text-success">-₹{{ order.discount }}</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>₹{{ order.total }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer & Delivery -->
+        <div class="side-panel">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Customer</h2>
+                </div>
+                <div class="info-group">
+                    <label>Name</label>
+                    <p>{{ order.user.name }}</p>
+                </div>
+                <div class="info-group">
+                    <label>Phone</label>
+                    <p>{{ order.user.phone || 'N/A' }}</p>
+                </div>
+                <div class="info-group">
+                    <label>Email</label>
+                    <p>{{ order.user.email }}</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Delivery Address</h2>
+                </div>
+                <div class="address-box">
+                    <p>{{ order.deliveryAddress.street }}</p>
+                    <p>{{ order.deliveryAddress.city }}, {{ order.deliveryAddress.state }}</p>
+                    <p>{{ order.deliveryAddress.postcode }}</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Payment</h2>
+                </div>
+                <div class="info-group">
+                    <label>Method</label>
+                    <p class="capitalize">{{ order.paymentMethod }}</p>
+                </div>
+                <div class="info-group">
+                    <label>Status</label>
+                    <span class="badge" [class.badge-success]="order.paymentStatus === 'COMPLETED'"
+                        [class.badge-warning]="order.paymentStatus === 'PENDING'">
+                        {{ order.paymentStatus }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

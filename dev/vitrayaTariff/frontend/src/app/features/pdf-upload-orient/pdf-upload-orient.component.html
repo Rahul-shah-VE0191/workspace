@@ -1,0 +1,115 @@
+<div class="pdf-upload-wrapper">
+  <h2 class="title">PDF Orientation Fixer</h2>
+  <p class="subtitle">Upload a PDF to auto-detect and fix incorrect page orientations, then download the corrected file.</p>
+
+  <!-- Drop Zone -->
+  <div
+    class="drop-zone"
+    [class.dragging]="isDragging"
+    [class.has-file]="selectedFile"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave()"
+    (drop)="onDrop($event)"
+    (click)="fileInput.click()"
+  >
+    <input #fileInput type="file" accept="application/pdf" hidden (change)="onFileSelect($event)" />
+
+    <ng-container *ngIf="!selectedFile">
+      <div class="drop-icon">📄</div>
+      <p class="drop-text">Drag & drop your PDF here</p>
+      <p class="drop-sub">or <span class="browse-link">browse to upload</span></p>
+      <p class="drop-hint">Only PDF files are supported</p>
+    </ng-container>
+
+    <ng-container *ngIf="selectedFile">
+      <div class="file-info">
+        <div class="file-icon">📋</div>
+        <div class="file-meta">
+          <span class="file-name">{{ selectedFile.name }}</span>
+          <span class="file-size">{{ formatBytes(selectedFile.size) }}</span>
+        </div>
+        <button class="remove-btn" (click)="$event.stopPropagation(); reset()">✕</button>
+      </div>
+    </ng-container>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-box" *ngIf="error">
+    <span>⚠️ {{ error }}</span>
+  </div>
+
+  <!-- Upload Button -->
+  <button
+    class="upload-btn"
+    [disabled]="!selectedFile || isUploading"
+    (click)="upload()"
+  >
+    <span *ngIf="!isUploading">🔍 Analyze & Fix Orientation</span>
+    <span *ngIf="isUploading">Processing...</span>
+  </button>
+
+  <!-- Progress Bar -->
+  <div class="progress-container" *ngIf="isUploading">
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+    </div>
+    <span class="progress-text">{{ uploadProgress }}%</span>
+  </div>
+
+  <!-- Results -->
+  <div class="results" *ngIf="result">
+    <div class="result-header">
+      <div class="result-icon">✅</div>
+      <div>
+        <h3>Processing Complete</h3>
+        <p>{{ result.message }}</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-value">{{ result.totalPages }}</span>
+        <span class="stat-label">Total Pages</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ result.pageResults | pagesFixed }}</span>
+        <span class="stat-label">Pages Fixed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ result.totalPages - (result.pageResults | pagesFixed) }}</span>
+        <span class="stat-label">Correct Already</span>
+      </div>
+    </div>
+
+    <!-- Page-by-page table -->
+    <div class="page-table-wrapper">
+      <table class="page-table">
+        <thead>
+          <tr>
+            <th>Page</th>
+            <th>Detected Orientation</th>
+            <th>Rotation Applied</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let page of result.pageResults" [class.corrected]="page.corrected">
+            <td>{{ page.page }}</td>
+            <td>{{ page.detectedOrientation }}</td>
+            <td>{{ page.rotationApplied === 0 ? '—' : page.rotationApplied + '°' }}</td>
+            <td>
+              <span class="badge" [class.badge-fixed]="page.corrected" [class.badge-ok]="!page.corrected">
+                {{ page.corrected ? '🔄 Fixed' : '✅ OK' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button class="download-btn" (click)="downloadFixedPdf()">
+      ⬇️ Download Fixed PDF
+    </button>
+    <button class="reset-link" (click)="reset()">Upload another file</button>
+  </div>
+</div>

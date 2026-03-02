@@ -1,0 +1,86 @@
+<div class="page-container fade-in">
+    <div class="page-header">
+        <div>
+            <h1>Menu Management</h1>
+            <p class="subtitle">Manage categories, items, and modifiers</p>
+        </div>
+        <button class="btn btn-primary" (click)="activeTab === 'categories' ? null : addItem()">
+            ➕ Add {{ activeTab === 'categories' ? 'Category' : 'Item' }}
+        </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab" [class.active]="activeTab === 'categories'" (click)="setTab('categories')">
+            📂 Categories
+        </button>
+        <button class="tab" [class.active]="activeTab === 'items'" (click)="setTab('items')">
+            🍕 Items
+        </button>
+    </div>
+
+    <!-- Categories Tab -->
+    <div *ngIf="activeTab === 'categories'" class="tab-content">
+        <div *ngIf="loading" class="loading-state">
+            <div class="spinner"></div>
+        </div>
+
+        <div *ngIf="!loading && categories.length > 0" class="category-list">
+            <div *ngFor="let category of categories" class="category-card">
+                <div class="category-header">
+                    <h3>{{ category.name }}</h3>
+                    <span class="badge badge-info">{{ category.order }}</span>
+                </div>
+                <p class="category-description">{{ category.description || 'No description' }}</p>
+                <div class="category-footer">
+                    <button class="btn btn-sm btn-secondary">✏️ Edit</button>
+                    <button class="btn btn-sm btn-danger" (click)="deleteCategory(category._id)">🗑️</button>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="!loading && categories.length === 0" class="empty-state">
+            <div class="empty-icon">📂</div>
+            <h3>No Categories Yet</h3>
+            <p>Start organizing your menu by creating categories</p>
+        </div>
+    </div>
+
+    <!-- Items Tab -->
+    <div *ngIf="activeTab === 'items'" class="tab-content">
+        <div *ngIf="loading" class="loading-state">
+            <div class="spinner"></div>
+        </div>
+
+        <div *ngIf="!loading && items.length > 0" class="items-grid">
+            <div *ngFor="let item of items" class="item-card">
+                <div class="item-image">
+                    <span *ngIf="!item.images?.length">{{ item.name.charAt(0) }}</span>
+                    <img *ngIf="item.images?.length" [src]="item.images[0]" [alt]="item.name" />
+                </div>
+                <div class="item-body">
+                    <div class="item-header">
+                        <h4>{{ item.name }}</h4>
+                        <span class="item-price">₹{{ item.price }}</span>
+                    </div>
+                    <p class="item-description">{{ item.description || 'No description' }}</p>
+                    <div class="item-tags">
+                        <span class="badge badge-success" *ngIf="item.isVeg">🌱 Veg</span>
+                        <span class="badge badge-error" *ngIf="!item.isVeg">🍖 Non-Veg</span>
+                        <span class="badge badge-warning" *ngIf="item.spiceLevel">🌶️ Spicy</span>
+                    </div>
+                </div>
+                <div class="item-footer">
+                    <button class="btn btn-sm btn-secondary" (click)="editItem(item)">✏️ Edit</button>
+                    <button class="btn btn-sm btn-danger" (click)="deleteItem(item._id)">🗑️</button>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="!loading && items.length === 0" class="empty-state">
+            <div class="empty-icon">🍕</div>
+            <h3>No Items Yet</h3>
+            <p>Add your first menu item to get started</p>
+        </div>
+    </div>
+</div>

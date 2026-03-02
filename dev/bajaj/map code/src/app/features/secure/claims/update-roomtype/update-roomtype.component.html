@@ -1,0 +1,23 @@
+<form [formGroup]="roomForm" class="p-3">
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Select Room Type</label>
+
+    <app-vt-ng-select formControlName="icdCode" [items]="roomTariffList" bindLabel="roomType" bindValue="roomType"
+      placeholder="Select Select Room Type" [searchable]="true" [clearable]="true"
+      [class.is-invalid]="isInvalid('icdCode')" class="w-100">
+    </app-vt-ng-select>
+
+    <div *ngIf="isInvalid('icdCode')" class="text-danger small mt-1">
+      Please select Room Type.
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-end  gap-2 mt-3">
+    <button type="button" class="btn btn-primary btn-sm" (click)="updateRoom()" [disabled]="roomForm.invalid">
+      Update Room
+    </button>
+
+    <button type="button" class="btn btn-secondary btn-sm" (click)="cancel()">
+      Cancel </button>
+  </div>
+</form>

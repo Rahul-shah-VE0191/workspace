@@ -1,0 +1,116 @@
+<!--<div class="row gx-2 ps-1 pe-1">-->
+<!--    <div class="col-sm-12 col-md-12 col-lg-12 mb-2">-->
+<!--        <div class="whiteBox shadow w-100 py-2 px-3">-->
+<!--            <div class="row justify-content-between mt-1 mb-1">-->
+<!--                <div class="col-sm-12 col-md-auto">sdfdsfdsfsdfsdfsf-->
+<!--                    <div class="title text-black">{{'TARIFF.TARIFF_TITLE' | translate}}</div>-->
+<!--                </div>-->
+<!--                <div class="col-sm-12 col-md-auto">-->
+<!--                    <nav aria-label="Page navigation example " class="table_pageing">-->
+<!--                        <ul class="pagination justify-content-end mb-1">-->
+<!--                            <li><a class="second_button floatRight me-2 py-1 px-2" type="button">{{'BUTTON.BUTTON_SHOW_REMOVED' | translate}} </a></li>-->
+<!--                            <li><a class="second_button floatRight me-2 py-1 px-2" type="button">{{'BUTTON.BUTTON_SHOW_ALL' | translate}} </a></li>-->
+<!--                            <li><a class="primaryBtn floatRight py-1 px-2">{{'BUTTON.BUTTON_RERUN_SEPARATE' | translate}}</a></li>-->
+<!--                        </ul>-->
+<!--                    </nav>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <app-table-->
+<!--                    [columns]="tariffEditListHeader"-->
+<!--                    [data]="claimListData"-->
+<!--                    [totalRecords]="totalRecords"-->
+<!--                    [pageSize]="pageSize"-->
+<!--                    [currentPage]="pageNo"-->
+<!--                    [pagingShow]="tablePagingShowHide"-->
+<!--                    (onRowClick)="viewClaimDetails($event.claimDetail, $event.index)"-->
+<!--                    (onFetchData)="onTableFetchData($event)"-->
+<!--                    (pageChange)="onClaimListPageChange($event)"-->
+<!--                    [isEditable]="isEditable"-->
+<!--                    [selectedClaim]="selectedClaim"-->
+<!--            >-->
+<!--            </app-table>-->
+<!--            <div class="col-sm-12 col-lg-12 floatLeft mt-2 mb-2">-->
+
+<!--                <a class="primaryBtn floatRight py-1 px-2 me-2" type="button"-->
+<!--                   data-bs-toggle="modal" data-bs-target="#exampleModal">{{'BUTTON.BUTTON_SAVE_RERUN' | translate}} </a>-->
+<!--            </div>-->
+
+
+<!--            &lt;!&ndash; Modal start &ndash;&gt;-->
+<!--            <div class="modal show overLayOpacity" *ngIf="addNewRowPopUp" id="exampleModal" tabindex="-1"-->
+<!--                 aria-labelledby="exampleModalLabel" aria-hidden="true">-->
+<!--                <div class="modal-dialog">-->
+<!--                    <div class="modal-content">-->
+<!--                        <div class="modal-header py-2">-->
+<!--                            <h5 class="modal-title f14 " id="exampleModalLabel">{{'TARIFF.ADD_NEW_ROW' | translate}}</h5>-->
+<!--                            <a type="button" class="popUpClose" (click)="closeNewRowPopUp()">-->
+<!--                                <img src="assets/images/close_popup.svg" width="16" alt="">-->
+<!--                            </a>-->
+<!--                        </div>-->
+<!--                        <div class="modal-body">-->
+<!--                            <form>-->
+<!--                                <div class="row gy-1 overflow-hidden">-->
+<!--                                    <div class="col-sm-12 col-lg-12 mb-0 loginfilds">-->
+<!--                                        <label class="gray-text f12 mb-0">{{'TARIFF.BILL_LINE_ITEM' | translate}}</label>-->
+<!--                                        <input type="text" class="form-control gray-text f12 fildbg_popup"-->
+<!--                                               placeholder="Enter Bill Line Item Description">-->
+<!--                                    </div>-->
+<!--                                    <div class="col-sm-12 col-lg-12 mb-0 loginfilds">-->
+<!--                                        <label class="gray-text f12 mb-0">{{'TARIFF.MASTER_CATEGORY' | translate}}</label>-->
+<!--                                        <input type="text"-->
+<!--                                               class="form-control gray-text f12 fildbg_popup"-->
+<!--                                               placeholder="Taxes & Miscellaneous Charges">-->
+<!--                                    </div>-->
+<!--                                    <div class="col-sm-12 col-lg-6 mb-0 loginfilds">-->
+<!--                                        <label class="gray-text f12 mb-0">{{'TARIFF.UNITS' | translate}} </label>-->
+<!--                                        <input type="text"-->
+<!--                                               class="form-control gray-text f12 fildbg_popup"-->
+<!--                                               placeholder="Enter No. of Units">-->
+<!--                                    </div>-->
+<!--                                    <div class="col-sm-12 col-lg-6 mb-0 loginfilds">-->
+<!--                                        <label class="gray-text f12 mb-0">{{'TARIFF.UNIT_AMOUNT' | translate}} </label>-->
+<!--                                        <input type="text"-->
+<!--                                               class="form-control gray-text f12 fildbg_popup"-->
+<!--                                               placeholder="0">-->
+<!--                                    </div>-->
+<!--                                    <div class="col-sm-12 col-lg-6 mb-0 loginfilds">-->
+<!--                                        <label class="gray-text f12 mb-0">{{'TARIFF.ENTER_YOUR_EMAIL' | translate}}</label>-->
+<!--                                        <input type="text"-->
+<!--                                               class="form-control gray-text f12 fildbg_popup"-->
+<!--                                               placeholder="Tariff Amount per Unit by Tariff">-->
+<!--                                    </div>-->
+<!--                                    <div class="col-sm-12 col-lg-6 mb-0 loginfilds">-->
+<!--                                        <label class="gray-text f12 mb-0">{{'TARIFF.ENTER_YOUR_EMAIL' | translate}}</label>-->
+<!--                                        <input type="text"-->
+<!--                                               class="form-control gray-text f12 fildbg_popup"-->
+<!--                                               placeholder="Enter your Email">-->
+<!--                                    </div>-->
+<!--                                    <div class="col-sm-12 col-lg-12 mb-3 loginfilds">-->
+<!--                                        <div class="floatRight">-->
+<!--                                            <input type="checkbox"-->
+<!--                                                   class="form-check-input floatLeft mt-1 me-1 ">-->
+<!--                                            <label class="form-check-label f12 gray-text ">-->
+<!--                                                {{'TARIFF.IRDAI_NON_PAYABLE' | translate}}-->
+<!--                                            </label>-->
+<!--                                        </div>-->
+<!--                                        <label class="gray-text f12 mb-0">{{'TARIFF.REMARKS' | translate}}</label>-->
+<!--                                        <input type="text" class="form-control gray-text f12 fildbg_popup"-->
+<!--                                               placeholder="Enter Remarks">-->
+<!--                                    </div>-->
+<!--                                    <div class=" col-sm-12 col-lg-12">-->
+<!--                                        <button type="submit" class="btn primaryBtn floatRight px-4">-->
+<!--                                            {{'BUTTON.BUTTON_SUBMIT' | translate}}Submit</button>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </form>-->
+<!--                        </div>-->
+<!--                        <div class="noteShow py-1 px-2 rounded-bottom">-->
+<!--                            {{'TARIFF.NOTE' | translate}}: <span class="gray-text">{{'TARIFF.IRDAI_PAYABLE_IS_DEFAULT' | translate}} </span>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            &lt;!&ndash; Modal End &ndash;&gt;-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->

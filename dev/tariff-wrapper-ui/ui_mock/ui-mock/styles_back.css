@@ -1,0 +1,100 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+h1, h2 {
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  vertical-align: top;
+}
+
+th {
+  background: #f5f5f5;
+}
+
+tr:hover {
+  background: #fafafa;
+}
+
+.page.hidden {
+  display: none;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.back-btn {
+  margin-bottom: 10px;
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.status.mapped {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.unmapped {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.tariff-input {
+  width: 100%;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.dropdown {
+  list-style: none;
+  border: 1px solid #ddd;
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 4px 0 0 0;
+  padding: 0;
+  background: #fff;
+}
+
+.dropdown li {
+  padding: 6px;
+  cursor: pointer;
+}
+
+.dropdown li:hover {
+  background: #f0f0f0;
+}
+
+.hidden {
+  display: none;
+}

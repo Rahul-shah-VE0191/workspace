@@ -1,0 +1,249 @@
+<button class="primaryBtn floatRight py-1 px-2 me-2 border-0 {{
+    buttonVisible ? 'disabled' : ''
+  }}" type="button" [disabled]="buttonVisible" (click)="changeDecisionClick()" [ngClass]="{
+    disabled: !(
+      claimDetailsList &&
+      shareClaimdataService.isUserPerform &&
+      claimDetailsList?.status !== 'UNDER_REVIEW' &&
+      claimDetailsList?.status !== 'ADJUDICATION_IN_PROGRESS'
+    )
+  }">
+  {{ "BUTTON.BUTTON_CHANGE_DECISION" | translate }}
+</button>
+
+<!-- Modal start -->
+<div class="modal show overLayOpacity" *ngIf="changeDecisionPopUp" id="exampleModal" tabindex="-1"
+  aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header py-2">
+        <h5 class="modal-title f14" id="exampleModalLabel">
+          {{ "MEDICAL_ADMISSIBILITY.CHANGE_DECISION" | translate }}
+        </h5>
+        <a type="button" class="popUpClose" (click)="closeNewRowPopUp()">
+          <img src="assets/images/close.svg" width="16" alt="" />
+        </a>
+      </div>
+      <div class="modal-body scroll-container">
+        <form class="animateDown" [formGroup]="changeDecisionForm" (ngSubmit)="submitForm()">
+          <div class="row gy-2">
+
+            <!-- DECISION DROPDOWN -->
+            <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+              <label class="gray-text f12 mb-0">{{ "MEDICAL_ADMISSIBILITY.DECISION" | translate }}</label>
+
+              <app-vt-ng-select
+                formControlName="decision"
+                [items]="decisionList"
+                bindLabel=""
+                bindValue=""
+                placeholder="Select Decision"
+                [searchable]="false"
+                [clearable]="false"
+                class="w-100">
+              </app-vt-ng-select>
+
+              <div *ngIf="
+                  changeDecisionForm.controls['decision'].invalid &&
+                  (changeDecisionForm.controls['decision'].dirty ||
+                    !changeDecisionForm.controls['decision'].untouched)
+                " class="invalid-feedback">
+                <div *ngIf="changeDecisionForm.controls['decision'].errors">
+                  {{ "MEDICAL_ADMISSIBILITY.DECISION" | translate }}
+                  {{ "COMMON.IS_REQUIRED" | translate }}
+                </div>
+              </div>
+            </div>
+
+            @if(changeDecisionForm.value.decision === "Approve"){
+
+            <!-- AUTO REMARKS -->
+            <div formArrayName="approvedAutoRemarks" *ngIf="approvedAutoRemarks.length > 0">
+              <div *ngFor="let remark of approvedAutoRemarks.controls; let i = index"
+                [formGroupName]="i" class="remark-card mb-2 p-2 border rounded position-relative">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label class="gray-text f12 mt-3 mb-1">Authorization Description</label>
+                  <div><span class="badge bg-primary f12 px-2 py-1">{{ remark.value.authorizationCode }}</span></div>
+                </div>
+
+                <textarea formControlName="authorizationDescription"
+                  class="form-control gray-text f12 fildbg_popup approved-disabled" rows="3"
+                  placeholder="Enter description">
+                </textarea>
+
+              </div>
+            </div>
+
+            <!-- SELECTED REMARKS -->
+            <div formArrayName="selectedRemarks" *ngIf="selectedRemarks.length > 0">
+              <div *ngFor="let item of selectedRemarks.controls; let i = index"
+                [formGroupName]="i" class="remark-card p-2 border rounded position-relative">
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <label class="gray-text f12 mb-0">Selected Authorization</label>
+                  <a type="button" class="primaryBtn btn-outline-danger py-1 px-2" (click)="removeSelected(i)">Remove</a>
+                </div>
+
+                <div class="separator my-3"></div>
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label class="gray-text f12 mb-1">Authorization Description</label>
+                  <span class="badge bg-primary f12 px-2 py-1">{{ item.value.authorizationCode }}</span>
+                </div>
+
+                <textarea formControlName="authorizationDescription"
+                  class="form-control gray-text f12 fildbg_popup" rows="3"
+                  placeholder="Enter description">
+                </textarea>
+
+              </div>
+            </div>
+
+            <!-- MANUAL SELECT AUTHORIZATION -->
+            <div class="remark-card mb-2 p-2 border rounded position-relative my-2">
+              <label class="gray-text f12 mb-1">Select Authorization Description</label>
+
+              <div class="loginfilds">
+                <app-vt-ng-select
+                  formControlName="selectedCode"
+                  [items]="approvedDropdownList"
+                  bindLabel="authorizationDescription"
+                  bindValue="authorizationCode"
+                  (valueChange)="addSelected()"
+                  placeholder="Select Authorization"
+                  [searchable]="true"
+                  [clearable]="true"
+                  class="w-100">
+                </app-vt-ng-select>
+              </div>
+
+              <div class="text-end mt-2">
+                <a type="button" class="primaryBtn btn-primary py-1 px-3" (click)="addSelected()">+ Add Remark</a>
+              </div>
+            </div>
+            }
+
+            <!-- DECISION REMARKS -->
+            <div formArrayName="decisionRemarks" *ngIf="showFormArray">
+              <div *ngFor="let remark of decisionRemarks.controls; let i = index"
+                [formGroupName]="i" class="remark-card mb-2 p-2 border rounded position-relative">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label class="gray-text f12 mb-0">
+                    {{
+                      changeDecisionForm.value.decision === "Repudiation"
+                      ? "Select Clause Description"
+                      : "Decision Remark"
+                    }}
+                    <span class="required-mark">*</span>
+                  </label>
+
+                  <div *ngIf="remark.value.clauseCode">
+                    <span class="badge bg-primary f12 px-2 py-1">{{ remark.value.clauseCode }}</span>
+                  </div>
+
+                  @if(i > 0){
+                  <a type="button" class="primaryBtn btn-outline-danger py-1 px-2" (click)="removeRemark(i)">Remove</a>
+                  }
+                </div>
+
+                <div class="loginfilds   d-flex flex-column mb-2">
+
+                  <!-- MASTER REMARK -->
+                  <app-vt-ng-select
+                    formControlName="decisionRemark"
+                    [items]="getFilteredMasterRemarks(i)"
+                    bindLabel=""
+                    bindValue=""
+                    (valueChange)="onMasterRemarkSelect(i)"
+                    placeholder="Select Remark"
+                    [searchable]="true"
+                    [clearable]="true"
+                    class="w-100">
+                  </app-vt-ng-select>
+
+                  <!-- DETAILED REMARK -->
+                  <app-vt-ng-select
+                    *ngIf="showDetailedRemarkDropdown(i)"
+                    formControlName="detailedRemarkSelection"
+                    [items]="getDetailedRemarkOptions(i)"
+                    bindLabel=""
+                    bindValue=""
+                    (valueChange)="onDetailedRemarkSelect(i)"
+                    placeholder="Select Detailed Remark"
+                    [searchable]="true"
+                    [clearable]="true"
+                    class="w-100 mt-2">
+                  </app-vt-ng-select>
+
+                </div>
+
+                <label class="gray-text f12 mb-0">
+                  {{
+                    changeDecisionForm.value.decision === "Repudiation"
+                    ? "Update Clause Description"
+                    : "Additional Remark"
+                  }}
+                </label>
+
+                <textarea formControlName="additionalRemark"
+                  class="form-control gray-text f12 fildbg_popup" rows="3"
+                  placeholder="Detailed remark"></textarea>
+
+                <!-- REPUDIATION SECTION -->
+                @if(changeDecisionForm.value.decision === "Repudiation"){
+                <div class="sep my-2"></div>
+   <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label class="gray-text f12 mb-1">Select Denial Clause</label>
+                  <div><span class="badge bg-primary f12 px-2 py-1">{{ remark.value.denialCode }}</span></div>
+   </div>
+               
+
+                <app-vt-ng-select
+                  formControlName="denialDescription"
+                  [items]="changeDecisionOption?.denialRemarks"
+                  bindLabel="denialDescription"
+                  bindValue="denialDescription"
+                  (valueChange)="onDenialDescriptionSelect(i)"
+                  placeholder="Select Denial Remark"
+                  [searchable]="true"
+                  [clearable]="true"
+                  class="w-100 mt-2">
+                </app-vt-ng-select>
+
+                <label class="gray-text f12 mb-0">Update Denial Description</label>
+                <textarea formControlName="denialRemarks"
+                  class="form-control gray-text f12 fildbg_popup" rows="3"
+                  placeholder="Denial Remarks"></textarea>
+                }
+
+              </div>
+
+              <div class="text-end mt-2">
+                <a type="button" class="primaryBtn btn-primary py-1 px-3" (click)="addRemark()">+ Add Remark</a>
+              </div>
+
+            </div>
+
+            <!-- QUERY REMARK -->
+            <div *ngIf="isShowQueryRemark" class="col-sm-12 col-lg-12 mb-0 loginfilds">
+              <label for="additionalRemark" class="gray-text f12 mb-0">
+                {{ getLabels(changeDecisionForm.value.decision).queryLabel }}
+              </label>
+              <textarea formControlName="additionalRemark" placeholder="Enter here" id="additionalRemark"
+                class="form-control gray-text f12 fildbg_popup ms-2" rows="5" cols="50"></textarea>
+            </div>
+
+          </div>
+        </form>
+
+        <app-closer-reason [toShowFromSection]="isShowCloserInputs"
+          [isChangesDecisonFromValid]="!changeDecisionForm.valid"
+          (submitForm)="submitFormFromCloser($event)">
+        </app-closer-reason>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal End -->

@@ -1,0 +1,29 @@
+<!-- <button class="primaryBtn floatRight py-1 px-2 me-2 border-0 " type="button" (click)="showModal = true"
+  data-bs-toggle="modal" data-bs-target="#claimFormModal">Submit Claim Details
+</button>
+
+<div class="modal fade" id="claimFormModal" [class.show]="showModal" [style.display]="showModal ? 'block' : 'none'"
+  tabindex="-1" aria-labelledby="claimFormModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5  class="modal-header bg-primary text-white">Claim Attribute Details</h5>
+        <button type="button" class="btn-close btn-close-white" (click)="showModal = false" data-bs-dismiss="modal"
+          aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+      
+    </div>
+  </div>
+</div> -->
+
+<!-- Modal backdrop -->
+
+
+<div class="container-fluid">
+  <div>
+    <h5  class="modal-header bg-primary text-white">Claim Attribute Details</h5>
+  </div>
+   <app-dynamic-form [formJson]="defultdisbaledKeys" [sectionId]="1"  [hideSubmitButton]="false" ></app-dynamic-form>
+     <app-dynamic-form [formJson]="formJson" [sectionId]="2" [hideSubmitButton]="true" (closeDynamicForm)="closeDynamicForm($event) " (submitAdjudicationData)="handleAdjudicationData($event)"></app-dynamic-form>
+      </div>

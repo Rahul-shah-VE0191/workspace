@@ -1,0 +1,167 @@
+<ul class="navbar-nav Nav_bg-primary sidebar sidebar-dark accordion showicon" id="accordionSidebar" [ngClass]="{'toggled': isSidebarOpen}">
+    
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" (click)="navigateClaim()"  href="javascript:void(0)">
+        <div class="sidebar-brand-icon rotate-n-15">
+            <img class="img-fluid" src="assets/images/logo_icon.svg">
+        </div>
+        <div class="sidebar-brand-text mx-2"><img src="assets/images/logo.svg" class="img-fluid"></div>
+    </a>
+<!--    <li class="nav-item ">-->
+<!--        <a class="nav-link collapsed" routerLink="/dashboard" href="javascript:void(0)" data-toggle="collapse">-->
+<!--            <i class="fas fa-tachometer-alt"></i>-->
+<!--            <span>Dashboard</span></a>-->
+<!--    </li>-->
+
+    <li class="nav-item">
+        <a class="nav-link collapsed" href="javascript:void(0)" (click)="navigateClaim()"  data-toggle="collapse">
+            <i class="fas fa-fw fa-cog"></i>
+            <span>Claim List</span>
+        </a>
+        <!-- <div id="collapseTwo" class="collapse">
+            <div class="SubMenu collapse-inner rounded">
+                <a routerLink="/secure/claim" class="collapse-item" href="javascript:void(0)">
+                    <i class="fas fa-angle-right me-2"></i>
+                    Claim List</a>
+                <a *ngIf="environment.CREATE_CLAIM_AVAILABLE" routerLink="claim/create-claim" class="collapse-item" href="javascript:void(0)">
+                    <i class="fas fa-angle-right me-2"></i>
+                    Create Claim</a>
+            </div>
+        </div> -->
+    </li>
+    <!--<li class="nav-item ">
+        <a class="nav-link collapsed" routerLink="/support" href="javascript:void(0)" data-toggle="collapse">
+            <i class="fas fa-headphones"></i>
+            <span>Support</span></a>
+    </li>-->
+    <li class="nav-item " *ngIf="loggedin_userrole == 'ADMIN'">
+        <a class="nav-link collapsed" routerLink="./setting/user-dashboard" href="javascript:void(0)" data-toggle="collapse">
+            <i class="fas fa-users"></i>
+            <span>Users</span></a>
+    </li>
+      <li class="nav-item " *ngIf="loggedin_userrole == 'ADMIN' || loggedin_userrole == 'EDITOR'">
+        <a class="nav-link collapsed" routerLink="./reportResponse/log" href="javascript:void(0)" data-toggle="collapse">
+            <i class="fas fa-solid fa-database "></i>          
+            <span>Logs</span></a>
+    </li>
+     <li class="nav-item " *ngIf="loggedin_userrole == 'ADMIN' || loggedin_userrole == 'EDITOR'">
+        <a class="nav-link collapsed" routerLink="/secure/analytics" href="javascript:void(0)" data-toggle="collapse">
+           <i class="fas fa-solid fa-chart-area"></i>        
+            <span>Claim Saving</span></a>
+    </li>
+     <li class="nav-item " *ngIf="loggedin_userrole == 'ADMIN' || loggedin_userrole == 'EDITOR'">
+        <a class="nav-link collapsed" routerLink="/secure/analytics/claim-analytics" href="javascript:void(0)" data-toggle="collapse">
+           <i class="fas fa-solid fa-map"></i>         
+            <span>Claim Summary</span></a>
+    </li>
+
+<!--    <li class="nav-item">-->
+
+<!--        <a class="nav-link collapsed" href="javascript:void(0)" data-toggle="collapse" data-target="#reportSub"-->
+<!--           aria-expanded="false" aria-controls="reportSub">-->
+<!--            <i class="fas fa-fw fa-wrench"></i>-->
+<!--            <span>Reports</span>-->
+<!--        </a>-->
+
+<!--        <div id="reportSub" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">-->
+<!--            <div class="SubMenu collapse-inner rounded">-->
+<!--                <a routerLink="report/processing-report" class="collapse-item" href="javascript:void(0)">-->
+<!--                    <i class="fas fa-angle-right me-2"></i>-->
+<!--                    Claim Processing Report</a>-->
+<!--                <a routerLink="report/response-log-report" class="collapse-item" href="javascript:void(0)">-->
+<!--                    <i class="fas fa-angle-right me-2"></i>-->
+<!--                    Request & Response Log Report</a>-->
+<!--                <a routerLink="report/business-report" class="collapse-item" href="javascript:void(0)">-->
+<!--                    <i class="fas fa-angle-right me-2"></i>-->
+<!--                    Business Report</a>-->
+<!--                <a routerLink="report/tariff-testing" class="collapse-item" href="javascript:void(0)">-->
+<!--                    <i class="fas fa-angle-right me-2"></i>-->
+<!--                    Tariff Testing Report</a>-->
+<!--                <a routerLink="report/tariff-line-report" class="collapse-item" href="javascript:void(0)">-->
+<!--                    <i class="fas fa-angle-right me-2"></i>-->
+<!--                    Tariff Line-item level Report</a>-->
+<!--                <a routerLink="report/claim-report" class="collapse-item" href="javascript:void(0)">-->
+<!--                    <i class="fas fa-angle-right me-2"></i>-->
+<!--                    Claim Report</a>-->
+<!--                <a routerLink="report/stage-wise-report" class="collapse-item" href="javascript:void(0)">-->
+<!--                    <i class="fas fa-angle-right me-2"></i>-->
+<!--                    Stage-wise Claims Report</a>-->
+
+<!--            </div>-->
+<!--        </div>-->
+<!--    </li>-->
+
+
+<!--    <div class="text-center d-none d-md-inline">-->
+<!--        <button class="SideMenuArrow border-0" id="sidebarToggle" (click)="toggleSidebar()"></button>-->
+<!--    </div>-->
+</ul>
+
+
+
+<!--<ul class="navbar-nav Nav_bg-primary sidebar accordion" id="accordionSidebar" [ngClass]="{'toggled': isSidebarOpen}">-->
+<!--    <a class="sidebar-brand d-flex align-items-center justify-content-start" href="javascript:void(0);">-->
+<!--        <div class="sidebar-brand-icon rotate-n-15">-->
+<!--            <img class="img-fluid" src="assets/images/logo_icon.svg" alt="">-->
+<!--        </div>-->
+<!--        <div class="sidebar-brand-text mx-2 "><img src="assets/images/logo.svg" class="img-fluid"></div>-->
+<!--    </a>-->
+<!--    &lt;!&ndash; Nav Item - Dashboard &ndash;&gt;-->
+<!--    <li *ngFor="let menuItem of menuListData" class="nav-item ">-->
+<!--        <ng-container *ngIf="menuItem.parentMenuId === 0">-->
+<!--            <ng-container *ngIf=menuItem.locked>-->
+<!--                <div class="lock text-end align-content-center pe-2" (click)="isLocked(menuItem)">-->
+<!--                    <img src="assets/images/lock.svg" alt=" ">-->
+<!--                </div>-->
+<!--            </ng-container>-->
+<!--            <a *ngIf="!subMenuMap.has(menuItem.menuText)" href="javascript:void(0);" class="nav-link collapsed">-->
+<!--                <span><img src="{{menuItem.icon}}" alt=""> </span>-->
+<!--                <span>{{ menuItem.menuText }}</span></a>-->
+<!--            <ng-container *ngIf="subMenuMap.has(menuItem.menuText)">-->
+<!--                <a href="javascript:void(0);" class="nav-link collapsed" data-toggle="collapse"-->
+<!--                   data-target="#collapseTwoo"-->
+<!--                   aria-expanded="false">-->
+<!--                    <span><img src="{{menuItem.icon}}" alt=""> </span>-->
+<!--                    <span>{{ menuItem.menuText }}</span></a>-->
+<!--                <div id="collapseTwoo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">-->
+<!--                    <div class="SubMenu collapse-inner rounded">-->
+<!--                        <a *ngFor="let subMenu of subMenuMap.get(menuItem.menuText)" class="collapse-item"-->
+<!--                           routerLink="{{subMenu.contextPath}}">-->
+<!--                            <i class="fas fa-angle-right me-2"></i>-->
+<!--                            {{ subMenu.menuText }}</a>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </ng-container>-->
+<!--        </ng-container>-->
+<!--    </li>-->
+<!--    <div class="text-center d-none d-md-inline">-->
+<!--        <button class="SideMenuArrow border-0" id="sidebarToggle" (click)="toggleSidebar()"></button>-->
+<!--    </div>-->
+<!--</ul>-->
+
+
+<!--&lt;!&ndash; Modal &ndash;&gt;-->
+<!--<div class="modal fade show overLayOpacity" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"-->
+<!--     aria-hidden="true" *ngIf="sideMenuPopUp">-->
+<!--    <div class="modal-dialog" role="document">-->
+<!--        <div class="modal-content">-->
+<!--            <div class="modal-header modalHeader py-2 px-1">-->
+<!--                <h5 class="modal-title ps-2 f12 text-white">-->
+<!--                    {{ 'COMMON.GET_IN_TOUCH' | translate }}-->
+<!--                </h5>-->
+<!--                <a type="button" class="popUpClose" (click)="closeSideMenuPopUp()">-->
+<!--                    <img src="assets/images/close_popup.svg" width="16" alt="">-->
+<!--                </a>-->
+<!--            </div>-->
+<!--            <div class="modal-body pb-0">-->
+<!--                <div class="col-sm-12 col-md-12 col-lg-12">-->
+<!--<span class="w-100 floatLeft m-auto f20 fw-bold text-center pb-1 pt-2">-->
+<!--    {{ 'COMMON.WE_WELL_GET_TOUCH' | translate }}-->
+<!--  </span>-->
+<!--                </div>-->
+<!--                <div class="col-sm-12 col-md-12 col-lg-12">-->
+<!--                    <img src="assets/images/get_in_touch.png" alt="" class="img-fluid">-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->

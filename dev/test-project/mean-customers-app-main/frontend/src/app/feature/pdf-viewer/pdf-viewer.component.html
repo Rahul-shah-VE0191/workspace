@@ -1,0 +1,48 @@
+<div class="pdf-container">
+  <h2>PDF Viewer</h2>
+  <div class="pdf-viewer">
+    <!-- <ngx-extended-pdf-viewer [src]="pdfSrc" [height]="'800px'" [showSidebarButton]="true" [showFindButton]="true"
+        [showHighlightEditor]="true"
+  [showDrawEditor]="true"
+  [showTextEditor]="true"
+
+  [showStampEditor]="true"
+      [showPagingButtons]="true" [showZoomButtons]="true" [useInlineScripts]="false" [showPresentationModeButton]="true"
+      [showOpenFileButton]="true" [showPrintButton]="true" useBrowserLocale="true" [showBorders]="false"
+      [showDownloadButton]="true" (pagesLoaded)="onPagesLoaded($event)">
+    </ngx-extended-pdf-viewer> -->
+
+    <!-- <ngx-extended-pdf-viewer
+  [src]="pdfSrc"
+  [showHighlightEditor]="true"
+  [showDrawEditor]="true"
+  [showTextEditor]="true"
+
+  [showStampEditor]="true"
+>
+</ngx-extended-pdf-viewer> -->
+
+ <!-- <ngx-extended-pdf-viewer
+      #pdfViewer
+      [src]="pdfSrc"
+      [showHighlightEditor]="true"
+      [showDrawEditor]="true"
+      [showTextEditor]="true"
+      [showStampEditor]="true"
+      (pagesLoaded)="onPagesLoaded($event)"
+    >
+    </ngx-extended-pdf-viewer> -->
+     <div class="pdf-container">
+      <ngx-extended-pdf-viewer
+        [src]="pdfSrc"
+        [showHighlightEditor]="true"
+        [showDrawEditor]="true"
+        [showTextEditor]="true"
+        [showStampEditor]="true"
+        (pageRendered)="onPageRendered($event)"
+        [height]="'90vh'"
+      >
+      </ngx-extended-pdf-viewer>
+    </div>
+  </div>
+</div>

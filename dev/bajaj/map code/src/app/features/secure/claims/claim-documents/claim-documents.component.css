@@ -1,0 +1,4 @@
+.word-wrap {
+    display   : flex;
+    word-break: break-all;
+}

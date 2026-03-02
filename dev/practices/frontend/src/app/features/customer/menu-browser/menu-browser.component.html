@@ -1,0 +1,48 @@
+<div *ngIf="restaurant" class="restaurant-header fade-in">
+    <div class="banner" [style.backgroundImage]="'url(' + (restaurant.banner || 'assets/placeholder-food.jpg') + ')'">
+        <div class="overlay"></div>
+        <div class="header-content">
+            <h1>{{ restaurant.name }}</h1>
+            <p>{{ restaurant.description }}</p>
+            <div class="meta">
+                <span>📍 {{ restaurant.address.city }}</span>
+                <span>⭐ 4.5 (500+ ratings)</span>
+                <span>🕒 {{ restaurant.settings.deliveryRadius }}km delivery</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="menu-container fade-in">
+    <!-- Categories -->
+    <div class="categories-nav">
+        <button class="cat-pill" [class.active]="activeCategory === 'all'" (click)="activeCategory = 'all'">
+            All Items
+        </button>
+        <button *ngFor="let cat of categories" class="cat-pill" [class.active]="activeCategory === cat._id"
+            (click)="activeCategory = cat._id">
+            {{ cat.name }}
+        </button>
+    </div>
+
+    <!-- Items Grid -->
+    <div class="items-grid">
+        <div *ngFor="let item of filteredItems" class="menu-item-card">
+            <div class="item-info">
+                <div class="item-header">
+                    <span class="veg-icon" [class.non-veg]="!item.isVeg">
+                        {{ item.isVeg ? '🟢' : '🔴' }}
+                    </span>
+                    <h3>{{ item.name }}</h3>
+                </div>
+                <div class="price">₹{{ item.price }}</div>
+                <p class="description">{{ item.description }}</p>
+            </div>
+
+            <div class="item-image-container">
+                <div class="placeholder-img">🍔</div>
+                <button class="btn-add" (click)="addToCart(item)">ADD +</button>
+            </div>
+        </div>
+    </div>
+</div>

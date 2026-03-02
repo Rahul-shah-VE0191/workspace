@@ -1,0 +1,17 @@
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+/* .navbar.fixed-top {
+    z-index: 1030;
+} */
+
+

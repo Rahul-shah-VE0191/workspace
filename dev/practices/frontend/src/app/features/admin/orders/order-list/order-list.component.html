@@ -1,0 +1,90 @@
+<div class="page-container fade-in">
+    <div class="page-header">
+        <div>
+            <h1>Orders</h1>
+            <p class="subtitle">Manage and track all orders</p>
+        </div>
+    </div>
+
+    <!-- Status Filters -->
+    <div class="status-filters">
+        <button *ngFor="let filter of statusFilters" class="filter-btn" [class.active]="selectedStatus === filter.value"
+            (click)="filterByStatus(filter.value)">
+            {{ filter.label }}
+        </button>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Orders List -->
+    <div *ngIf="!loading && orders.length > 0" class="orders-list">
+        <div *ngFor="let order of orders" class="order-card">
+            <div class="order-header">
+                <div>
+                    <h3>{{ order.orderNumber || order._id }}</h3>
+                    <span class="order-time">{{ order.createdAt | date:'short' }}</span>
+                </div>
+                <span class="badge" [ngClass]="getStatusClass(order.status)">
+                    {{ order.status | titlecase }}
+                </span>
+            </div>
+
+            <div class="order-body">
+                <div class="order-info">
+                    <div class="info-row">
+                        <span class="label">Customer:</span>
+                        <span class="value">{{ order.userId?.name || 'N/A' }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Order Type:</span>
+                        <span class="value">{{ order.orderType | titlecase }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Items:</span>
+                        <span class="value">{{ order.items?.length || 0 }} items</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Total:</span>
+                        <span class="value amount">₹{{ order.total || 0 }}</span>
+                    </div>
+                </div>
+
+                <div class="order-items">
+                    <div *ngFor="let item of order.items?.slice(0, 3)" class="order-item">
+                        <span class="item-qty">{{ item.qty }}x</span>
+                        <span class="item-name">{{ item.name }}</span>
+                    </div>
+                    <span *ngIf="order.items?.length > 3" class="more-items">
+                        +{{ order.items.length - 3 }} more...
+                    </span>
+                </div>
+            </div>
+
+            <div class="order-footer">
+                <button class="btn btn-sm btn-secondary" *ngIf="order.status === 'pending'"
+                    (click)="updateStatus(order._id, 'accepted')">
+                    ✅ Accept
+                </button>
+                <button class="btn btn-sm btn-primary" *ngIf="order.status === 'accepted'"
+                    (click)="updateStatus(order._id, 'in_progress')">
+                    👨‍🍳 Start Preparing
+                </button>
+                <button class="btn btn-sm btn-success" *ngIf="order.status === 'in_progress'"
+                    (click)="updateStatus(order._id, 'ready')">
+                    ✅ Mark Ready
+                </button>
+                <button class="btn btn-sm btn-secondary">📝 View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && orders.length === 0" class="empty-state">
+        <div class="empty-icon">📦</div>
+        <h3>No Orders Found</h3>
+        <p>{{ selectedStatus === 'all' ? 'No orders yet' : 'No orders with this status' }}</p>
+    </div>
+</div>

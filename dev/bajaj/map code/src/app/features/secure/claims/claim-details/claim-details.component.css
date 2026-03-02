@@ -1,0 +1,22 @@
+/* .flag-hover:hover {
+  color: aliceblue;
+  background-color: #00c3ff;
+  cursor: pointer;
+} */
+
+app-claim-detail-error-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1050;
+}
+
+btn-width {
+  width: 310px;
+}
+
+.timelineAccordionBtn{
+  padding: 10px
+}

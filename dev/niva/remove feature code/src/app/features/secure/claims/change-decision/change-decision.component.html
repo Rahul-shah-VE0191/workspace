@@ -1,0 +1,117 @@
+<!--<a class="primaryBtn floatRight py-1 px-2 me-0 {{buttonVisible}}" type="button" (click)="changeDecisionClick()"-->
+<!--   href="javascript:void(0)">-->
+<!--    {{ 'BUTTON.BUTTON_CHANGE_DECISION' | translate }}-->
+<!--</a>-->
+
+<button
+        class="primaryBtn floatRight py-1 px-2 me-2 border-0 {{buttonVisible ? 'disabled' : ''}}"
+        type="button"
+        [disabled]="buttonVisible"
+        (click)="changeDecisionClick()">
+    {{ 'BUTTON.BUTTON_CHANGE_DECISION' | translate }}
+</button>
+
+
+
+<!-- Modal start -->
+<div class="modal show overLayOpacity" *ngIf="changeDecisionPopUp" id="exampleModal" tabindex="-1"
+     aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h5 class="modal-title f14 "
+                    id="exampleModalLabel">{{ 'MEDICAL_ADMISSIBILITY.CHANGE_DECISION' | translate }}</h5>
+                <a type="button" class="popUpClose" (click)="closeNewRowPopUp()">
+                    <img src="assets/images/close.svg" width="16" alt="">
+                </a>
+            </div>
+            <div class="modal-body">
+                <form class="animateDown" [formGroup]="changeDecisionForm" (ngSubmit)="submitForm()">
+                    <div class="row gy-2">
+                        <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">{{ 'MEDICAL_ADMISSIBILITY.DECISION' | translate }}</label>
+                            <select class="form-control gray-text f12 fildbg_popup"
+                                    formControlName="decision">
+                                <option disabled>{{ 'COMMON.SELECT_OPTIONS' | translate }}</option>
+                                <option *ngFor="let decision of decisionList"
+                                        [value]="decision">{{ decision }}
+                                </option>
+                            </select>
+                            <div *ngIf="changeDecisionForm.controls['decision'].invalid &&
+                                        (changeDecisionForm.controls['decision'].dirty ||
+                                        !changeDecisionForm.controls['decision'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="changeDecisionForm.controls['decision'].errors">
+                                    {{ 'MEDICAL_ADMISSIBILITY.DECISION' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Conditional Amount Field -->
+                        <div *ngIf="isApprovedDecision" class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">{{ 'MEDICAL_ADMISSIBILITY.AMOUNT' | translate }}</label>
+                            <input type="number" [appMaxAmount]=MAX_AMOUNT class="form-control gray-text f12 fildbg_popup"
+                                   placeholder="Enter Amount" formControlName="amount" />
+                            <div *ngIf="changeDecisionForm.controls['amount'].invalid &&
+                        (changeDecisionForm.controls['amount'].dirty ||
+                         !changeDecisionForm.controls['amount'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="changeDecisionForm.controls['amount'].errors">
+                                    {{ 'MEDICAL_ADMISSIBILITY.AMOUNT' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngIf="isQueryDecision" class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">{{ 'MEDICAL_ADMISSIBILITY.QUERY' | translate }}</label>
+                            <textarea id="comments" class="form-control gray-text f12 fildbg_popup" formControlName="queryText"
+                                      rows="4" placeholder="Enter your comments here..."></textarea>
+                            <!--                            <input type="text" class="form-control gray-text f12 fildbg_popup"-->
+<!--                                   placeholder="Enter Amount" formControlName="queryText" />-->
+                            <div *ngIf="changeDecisionForm.controls['queryText'].invalid &&
+                        (changeDecisionForm.controls['queryText'].dirty ||
+                         !changeDecisionForm.controls['queryText'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="changeDecisionForm.controls['queryText'].errors">
+                                    {{ 'MEDICAL_ADMISSIBILITY.QUERY' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-lg-12 mb-0 loginfilds">
+                            <label class="gray-text f12 mb-0">{{ 'MEDICAL_ADMISSIBILITY.REMARKS' | translate }}</label>
+                            <select class="form-control gray-text f12 fildbg_popup" placeholder="Enter your Email" formControlName="decisionRemark">
+                                <option selected disabled>Select Remark</option>
+                                <option>Adjudication Decision is not correct</option>
+                                <option>Authorization or Regulatory Requirement</option>
+                                <option>Incomplete or Incorrect Documentation</option>
+                                <option>Medical Necessity or Clinical Judgment not Acceptable</option>
+                                <option>Policy or Eligibility Issue</option>
+                                <option>System Error or Exceptional Case</option>
+                            </select>
+
+<!--                            <textarea type="text" rows="4"-->
+<!--                                      class=""-->
+<!--                                      ></textarea>-->
+                            <div *ngIf=" changeDecisionForm.controls['decisionRemark'].invalid &&
+                                         (changeDecisionForm.controls['decisionRemark'].dirty ||
+
+                                         !changeDecisionForm.controls['decisionRemark'].untouched)"
+                                 class="invalid-feedback">
+                                <div *ngIf="changeDecisionForm.controls['decisionRemark'].errors">
+                                    {{ 'MEDICAL_ADMISSIBILITY.REMARKS' | translate }} {{ 'COMMON.IS_REQUIRED' | translate }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class=" col-sm-12 col-lg-12 mt-3">
+                            <button type="submit" class="btn primaryBtn floatRight px-4">
+                                {{ 'BUTTON.BUTTON_SUBMIT' | translate }}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal End -->

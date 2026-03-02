@@ -1,0 +1,62 @@
+<div class="row gx-2">
+    <div class="col-sm-12 col-md-12 col-lg-12 mb-2">
+        <div class="whiteBox shadow w-100 py-2 px-3">
+            <div class="row justify-content-between mt-1 mb-2">
+                <div class="col-sm-12 col-md-auto">
+                    <div class="title text-black">{{ 'CLAIM_DOCUMENT.TRANSACTION_DOC' | translate }}</div>
+                </div>
+            </div>
+            <div class="row mb-2 g-3">
+                 <div class="col-sm-12 col-md-12 col-lg-6">
+                    <div class="BillBox w-100 floatLeft p-2">
+                        <div class="tab-content accordion" id="myTabContent">
+                            <div class="tab-pane fade show active accordion-item">
+                                <div class="accordion-collapse collapse show d-lg-block">
+                                    <span class="iframe-holder">                                        
+                                    <app-pdf [pdfUrl]="fileUrl" [width]="'100%'" [height]="'800px'"
+                                             [fileName]="fileName">
+                                    </app-pdf>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-6">
+                    <div class="accordion AccordionMedical">
+                        <div class="accordion-item DarkGray floatLeft w-100 mb-1"
+                             *ngFor="let claimDoc of claimDocumentList | keyvalue : customOrder">
+                            <a href="javascript:void(0)" class="f12 accordion-button collapsed" type="button"
+                               (click)="selectAccordian(claimDoc.key)">
+                                {{ valueList[keyList.indexOf(claimDoc.key)] }}
+                            </a>
+                            <div class="SubFileBox accordion-collapse collapse"
+                                 [ngClass]="{ 'show': selectedTab === claimDoc.key }"
+                                 data-bs-parent="#accordionExample" [id]="'collapse' + claimDoc.key">
+                                <ul class="nav w-100 word-wrap" role="tablist" id="myTab">
+                                    <li *ngFor="let subMenu of claimDoc.value; let subIndex = index"
+                                        class="nav-item w-100 floatLeft" role="presentation">
+                                        <a class="nav-link" href="javascript:void(0)"
+                                           [id]="keyList.indexOf(claimDoc.key)+'.'+subIndex"
+                                           [ngClass]="{active: selectedIndex === keyList.indexOf(claimDoc.key)+'.'+subIndex}"
+                                           [ngStyle]="{'color': selectedIndex === keyList.indexOf(claimDoc.key)+'.'+subIndex ?'#2A5EB4':'#FFF'}"
+                                           (click)="pdfLoad(subMenu.preSignedUrl, claimDoc.key, keyList.indexOf(claimDoc.key)+'.'+subIndex, subMenu.fileName)"
+                                           #menuItem>
+                                            {{ subMenu.fileName }}
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div *ngIf="shareClaimdataService.claimEditPage">
+                        <app-creating-claim [hospitalCode]="claimId" (submitAdjudicationData)="submitAdjudicationData($event)"></app-creating-claim>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </div>
+</div>

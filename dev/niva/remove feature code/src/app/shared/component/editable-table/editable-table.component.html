@@ -1,0 +1,259 @@
+<div class="table-container" #tableContainer tabindex="0">
+    <!-- Sort Dropdown -->
+    <div class="table-header">
+        @if (shareClaimdataService.isUserPerform) {
+            <a href="javascript:void(0)" class=" mr-2" (click)="addNewRow()" title="Add Bill Line Item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="blue" class="bi bi-plus-square"
+                     viewBox="0 0 16 16">
+                    <path
+                            d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/>
+                    <path
+                            d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                </svg>
+            </a>
+        }
+    </div>
+    <table class="advanced-table" *ngIf="sortedData.length > 0">
+        <colgroup>
+            <col style="max-width: 20px; width: 20px"/>
+            <col style="max-width:60px; width: 60px"/>
+            <col style="max-width: 140px; width: 140px"/>
+            <col style="max-width: 1600px; width: 160px"/>
+            <!-- @if(authService.hasRole([APP_CONSTANT.USER_ROLE_EDITOR])){
+                <col style="max-width: 120px; width: 120px" />
+            } -->
+            <col style="max-width: 60px; width: 60px"/>
+            <col style="max-width: 90px; width: 90px"/>
+            <col style="max-width: 90px; width: 90px"/>
+            <col style="max-width: 90px; width: 90px"/>
+            <col style="max-width: 90px; width: 90px"/>
+            <!--            <col style="max-width: 120px; width: 120px" />-->
+            <col style="max-width: 90px; width: 90px"/>
+            <!--            @if (authService.hasRole([APP_CONSTANT.USER_ROLE_EDITOR])) {-->
+            <!--                <col style="max-width: 180px; width: 180px"/>-->
+            <!--            }-->
+            <col *ngIf="isaddRow" style="max-width: 20px; width: 20px"/>
+        </colgroup>
+        <thead>
+        <tr class="main-header">
+
+            <th colspan="2">Payables</th>
+            <th (click)="onSortChange('insurer_cover_master')">
+                Master Category<span>{{ getSortIcon("insurer_cover_master") }}</span>
+            </th>
+            <th (click)="onSortChange('bill_line_item')">
+                Bill Line Item <span>{{ getSortIcon("bill_line_item") }}</span>
+            </th>
+            <th (click)="onSortChange('insurer_unit')">
+                Unit<span>{{ getSortIcon("insurer_unit") }}</span>
+            </th>
+            <th (click)="onSortChange('insurer_unit_amount')">
+                Unit Amt.<span>{{ getSortIcon("insurer_unit_amount") }}</span>
+            </th>
+            <th (click)="onSortChange('insurer_bill_amount')">
+                Total Bill<span>{{ getSortIcon("insurer_bill_amount") }}</span>
+            </th>
+            <th (click)="onSortChange('insurer_tariff_rate')">
+                Tariff Rate<span>{{ getSortIcon("insurer_tariff_rate") }}</span>
+            </th>
+            <th (click)="onSortChange('insurer_tariff_amount')">
+                Tariff Amt.<span>{{ getSortIcon("insurer_tariff_amount") }}</span>
+            </th>
+            <th (click)="onSortChange('insurer_savings')">
+                Savings<span>{{ getSortIcon("insurer_savings") }}</span>
+            </th>
+            <th>Remarks</th>
+            <th *ngIf="isaddRow">X</th>
+        </tr>
+        </thead>
+        <tbody>
+        <ng-container *ngFor="let row of sortedData; let i = index">
+            <!-- First Sub-Row -->
+            <tr class="main-row" [ngClass]="{'disbaled-table': !shareClaimdataService.isUserPerform}"
+                [ngStyle]="{background:row.color}">
+                <!-- Toggle Controls Column (spans both sub-rows visually) -->
+                <td [class.selected-cell]="
+                    selectedCell.rowIndex === i &&
+                    selectedCell.subRow === 0 &&
+                    selectedCell.columnIndex === 1
+                  " class="reassignement-controls" (dragstart)="onDragStart($event, row, i)"
+                    (dragend)="onDragEnd($event)">
+                    @if (!row.isNewRow) {
+                        <input type="checkbox" [id]="editType.category+ uniqueId + i" [checked]="row.checked"
+                               (click)="togglecheckBoxReassign($event,i, 'checked')" class="cell-input row-selector "/>
+                    }
+                </td>
+                <td [class.selected-cell]="
+                    selectedCell.rowIndex === i &&
+                    selectedCell.subRow === 1 &&
+                    selectedCell.columnIndex === 0
+                  " (dragstart)="onDragStart($event, row, i)" (dragend)="onDragEnd($event)">
+                    <div class="toggle-controls">
+                        <div class="PayableBgBox me-2 form-check form-switch PayableButton_compare" style="margin-left: 5px">
+<!--                <span class="w-100 float-start">IRDAI-->
+                  <input class="form-check-input" [attr.aria-valuenow]="row.insurer_irdai_payable ?? row.irdai_payable"
+                         [checked]="row.insurer_irdai_payable ?? row.irdai_payable" type="checkbox" role="switch"
+                         [id]="'IRDAIPayable'+editType.category+ i"
+                         (click)="toggleButton(i, 'insurer_irdai_payable', $event)"/>
+<!--                </span>-->
+                        </div>
+                    </div>
+                </td>
+
+                <td class="dropdown-wrapper enable-row" [class.selected-cell]="
+                                selectedCell.rowIndex === i &&
+                                selectedCell.subRow === 0 &&
+                                selectedCell.columnIndex === 0
+                              " [title]="getItemByValue(row.master_category ?? '')">
+                    <input type="text" [value]="row.master_category ?? ''" (click)="toggleCoverMasterList(i, $event)"
+                           [ngClass]="{'disbaled-table': !shareClaimdataService.isUserPerform}" readonly
+                           (blur)="toggleCoverMasterListBlure(i)" [attr.tabindex]="(i * 6) + 6" class="cell-input"
+                           placeholder="Master category..."/>
+                    <ul *ngIf="showCoverMasterList && showCoverMasterId == i" class="dropdown-list" [ngStyle]="coverMasterDropdownStyle">
+                        <li *ngFor="let option of insurerCoverMasterList"
+                            (mousedown)="selectCoverMasterOption(i, 'master_category', option)">
+                            {{ option }}
+                        </li>
+                    </ul>
+                </td>
+                <!-- Bill Line Item -->
+                <td class="dropdown-wrapper enable-row" [class.selected-cell]="
+                    selectedCell.rowIndex === i &&
+                    selectedCell.subRow === 0 &&
+                    selectedCell.columnIndex === 0
+                  "
+                    [title]="row.bill_line_item ? row.bill_line_item : (row.bill_line_item ?? row.master_category)"
+                    (click)="focusOnBillLine(row)">
+                    <input type="text" [ngClass]="{'disbaled-table': !shareClaimdataService.isUserPerform}"
+                           [value]="row.bill_line_item ?? ''" (blur)="toggleListblure(i)" (click)="toggleList(i, $event)"
+                           (keydown.enter)="onEnter(i)" (blur)="onCellChange(i, 'bill_line_item', $event, row)"
+                           [attr.tabindex]="(i * 6) + 1" class="cell-input"
+
+                           (keydown.enter)="onInput(i, 'bill_line_item', $event)"
+                           placeholder="Search or create Bill Line Item..."/>
+                </td>
+
+
+                <!-- Unit -->
+                <td [class.selected-cell]="
+                    selectedCell.rowIndex === i &&
+                    selectedCell.subRow === 0 &&
+                    selectedCell.columnIndex === 1
+                  ">
+                    <input type="number" [(ngModel)]="row.insurer_unit" min="1" step="1" [attr.tabindex]="(i * 6) + 3"
+                           (blur)="onCellChange(i, 'insurer_unit', $event, row)"
+                           [ngClass]="{ 'inputError': row.colorLine == false }"
+                           class="cell-input"/>
+
+                </td>
+
+                <!-- Unit Amount -->
+                <td [class.selected-cell]="
+                    selectedCell.rowIndex === i &&
+                    selectedCell.subRow === 0 &&
+                    selectedCell.columnIndex === 2
+                  ">
+                    <input type="number" [(ngModel)]="row.insurer_unit_amount" [attr.tabindex]="(i * 6) + 4"
+                           (blur)="onCellChange(i, 'insurer_unit_amount', $event, row)" min="1" step="1"
+                           [ngClass]="{ 'inputError': row.colorLine == false }" class="cell-input"/>
+
+                </td>
+
+                <!-- Total Bill -->
+                <td [class.selected-cell]="
+                    selectedCell.rowIndex === i &&
+                    selectedCell.subRow === 0 &&
+                    selectedCell.columnIndex === 3
+                  " (dragstart)="onDragStart($event, row, i)" (dragend)="onDragEnd($event)">
+                    <input type="number" [(ngModel)]="row.insurer_bill_amount"
+                           (blur)="onCellChange(i, 'insurer_bill_amount', $event, row)" min="1" step="1"
+                           class="cell-input"
+                           [attr.tabindex]="-1" [ngClass]="{ 'field-disabled': true }">
+
+                </td>
+                <!-- Tariff Rate -->
+                <td [class.selected-cell]="
+                    selectedCell.rowIndex === i &&
+                    selectedCell.subRow === 0 &&
+                    selectedCell.columnIndex === 4
+                  ">
+                    <input type="number" step="0.01" [(ngModel)]="row.insurer_tariff_rate" [attr.tabindex]="(i * 6) + 5"
+                           (blur)="onCellChange(i, 'insurer_tariff_rate', $event, row)" min="1" step="1"
+                           [ngClass]="{ 'inputError': row.colorLine == false }" class="cell-input"/>
+
+                </td>
+
+                <!-- Tariff Amount -->
+                <td [class.selected-cell]="
+                    selectedCell.rowIndex === i &&
+                    selectedCell.subRow === 1 &&
+                    selectedCell.columnIndex === 4
+                  " (dragstart)="onDragStart($event, row, i)" (dragend)="onDragEnd($event)">
+                    <input type="number" [(ngModel)]="row.insurer_tariff_amount"
+                           (blur)="onCellChange(i, 'insurer_tariff_amount', $event, row)" class="cell-input"
+                           [ngClass]="{ 'field-disabled': true }"/>
+
+                </td>
+
+                <!-- Savings -->
+                <td [class.selected-cell]="
+                    selectedCell.rowIndex === i &&
+                    selectedCell.subRow === 1 &&
+                    selectedCell.columnIndex === 1
+                  " (dragstart)="onDragStart($event, row, i)" (dragend)="onDragEnd($event)">
+                    <input type="number" [(ngModel)]="row.insurer_savings"
+                           (blur)="onCellChange(i, 'row.insurer_savings', $event, row)" class="cell-input"
+                           [ngClass]="{ 'field-disabled': true }"/>
+                </td>
+                <!-- Remarks -->
+                <td class="dropdown-wrapper enable-row" [class.selected-cell]="
+                                selectedCell.rowIndex === i &&
+                                selectedCell.subRow === 0 &&
+                                selectedCell.columnIndex === 0
+                              " [title]="row.remarks">
+                    <input type="text" [value]="row.remarks ?? ''" (click)="toggleRemarksList(i, $event)"
+                           [ngClass]="{'disbaled-table': !shareClaimdataService.isUserPerform}" readonly
+                           (blur)="toggleRemarksListBlure(i)" [attr.tabindex]="(i * 6) + 6" class="cell-input"
+                           placeholder="Select Remarks..."/>
+                    <ul *ngIf="showRemarksList && showRemarksId == i" class="dropdown-list" [ngStyle]="remarksDropdownStyle">
+                        <li *ngFor="let option of remarksList"
+                            (mousedown)="selectRemarksOption(i, 'remarks', option)">
+                            {{ option }}
+                        </li>
+                    </ul>
+                </td>
+                <td *ngIf="row.isNewRow || row.isAdded" class="edit-icon">
+                    <a href="javascript:void(0)" title="Remove bill Line Item" (click)="deleteRow(i, row)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="red" class="bi bi-trash"
+                             viewBox="0 0 16 16" title="Remove bill Line Item">
+                            <path
+                                    d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                            <path
+                                    d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                        </svg>
+                    </a>
+                </td>
+            </tr>
+        </ng-container>
+        <tr *ngIf="sortedData.length === 0">
+            <td colspan="11" class="no-data">No data available</td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+@if (isShowWarn) {
+    <app-modal-popup [show]="isShowWarn" (close)="closeModalBox()">
+        <app-modal-warn [heading]="alertHeading" [title]="alertTitle" (onConfirm)="closeModalBox()">
+        </app-modal-warn>
+    </app-modal-popup>
+}
+
+@if (isShowConfirm) {
+    <app-modal-popup [show]="isShowConfirm" (close)="closeModalBox()">
+        <app-confirm-modal [isVisible]="isShowConfirm" [config]="modalConfig" (modalClosed)="closeModalBox()"
+                           (buttonClicked)="confirmClicked($event)">
+        </app-confirm-modal>
+    </app-modal-popup>
+} 

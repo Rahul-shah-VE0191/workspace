@@ -1,0 +1,21 @@
+export interface ClinicalAttributesVneuron {
+    "name": string,
+    "entityId": string,
+    "valueFound": number[],
+    "unitFound": string,
+    "standardName": string,
+    "operator": string,
+    "valuesToFind": number[],
+    "valueType": string,
+    "documentUrl": string,
+    "referenceToDocument": number,
+    "pageNumber": number,
+    "x": number,
+    "y": number,
+    "width": number,
+    "height": number,
+    "pageWidth": number,
+    "pageHeight": number,
+    "found": boolean,
+    "conditionResult": boolean
+}
